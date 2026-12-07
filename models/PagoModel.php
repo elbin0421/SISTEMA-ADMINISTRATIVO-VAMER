@@ -1,6 +1,8 @@
 <?php
 // ============================================================
 //  SOLDYMEG — PagoModel  (Fase 3)
+//  MULTIEMPRESA: todas las consultas filtran por empresa activa
+//  (config/empresa.php). Nunca se lee empresa_id de la petición.
 // ============================================================
 require_once __DIR__ . '/../config/db.php';
 
@@ -11,7 +13,7 @@ class PagoModel {
             SELECT p.*, u.nombre AS usuario
             FROM pagos_clientes p
             JOIN usuarios u ON u.id_usuario = p.usuario_id
-            WHERE p.factura_id = ?
+            WHERE p.factura_id = ? AND " . filtroEmpresa('p') . "
             ORDER BY p.fecha DESC
         ");
         $stmt->execute([$factura_id]);
@@ -19,10 +21,10 @@ class PagoModel {
     }
 
     public static function listar(string $mes = '', string $anio = ''): array {
-        $where  = '';
+        $where  = "WHERE " . filtroEmpresa('p');
         $params = [];
         if ($mes && $anio) {
-            $where  = "WHERE MONTH(p.fecha) = ? AND YEAR(p.fecha) = ?";
+            $where  .= " AND MONTH(p.fecha) = ? AND YEAR(p.fecha) = ?";
             $params = [(int)$mes, (int)$anio];
         }
         $stmt = getDB()->prepare("
@@ -48,11 +50,12 @@ class PagoModel {
 
         $pdo->prepare("
             INSERT INTO pagos_clientes
-              (factura_id, cliente_id, usuario_id, fecha, monto,
+              (empresa_id, factura_id, cliente_id, usuario_id, fecha, monto,
                retencion_isr, retencion_isv, monto_neto,
                metodo_pago, referencia, concepto, estado)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,'aplicado')
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'aplicado')
         ")->execute([
+            empresaActiva(),
             (int)$d['factura_id'],
             (int)$d['cliente_id'],
             $usuario_id,
@@ -72,7 +75,7 @@ class PagoModel {
         // El total "pagado" para efectos de saldo es el monto bruto declarado,
         // independientemente de las retenciones (que son cobros parciales reconocidos)
         $stmt = getDB()->prepare(
-            "SELECT COALESCE(SUM(monto), 0) FROM pagos_clientes WHERE factura_id = ? AND estado = 'aplicado'"
+            "SELECT COALESCE(SUM(monto), 0) FROM pagos_clientes WHERE factura_id = ? AND estado = 'aplicado' AND " . filtroEmpresa()
         );
         $stmt->execute([$factura_id]);
         return (float)$stmt->fetchColumn();
@@ -84,7 +87,7 @@ class PagoModel {
                    COALESCE(SUM(retencion_isv),0) AS total_isv,
                    COALESCE(SUM(monto_neto),0)    AS total_neto
             FROM pagos_clientes
-            WHERE factura_id = ? AND estado = 'aplicado'
+            WHERE factura_id = ? AND estado = 'aplicado' AND " . filtroEmpresa() . "
         ");
         $stmt->execute([$factura_id]);
         return $stmt->fetch();
@@ -96,7 +99,7 @@ class PagoModel {
      * Lista todos los pagos con filtros opcionales.
      */
     public static function listarCompleto(array $filtros = []): array {
-        $where  = ["p.estado = 'aplicado'"];
+        $where  = [filtroEmpresa('p'), "p.estado = 'aplicado'"];
         $params = [];
 
         if (!empty($filtros['cliente_id'])) {
@@ -151,7 +154,7 @@ class PagoModel {
                 COALESCE(SUM(retencion_isr), 0)       AS total_isr,
                 COALESCE(SUM(retencion_isv), 0)       AS total_isv
             FROM pagos_clientes
-            WHERE estado = 'aplicado'
+            WHERE estado = 'aplicado' AND " . filtroEmpresa() . "
               AND MONTH(fecha) = ? AND YEAR(fecha) = ?
         ");
         $stmt->execute([$mes, $anio]);
@@ -165,10 +168,10 @@ class PagoModel {
             FROM facturas f
             LEFT JOIN (
                 SELECT factura_id, SUM(monto) AS pagado
-                FROM pagos_clientes WHERE estado = 'aplicado'
+                FROM pagos_clientes WHERE estado = 'aplicado' AND " . filtroEmpresa() . "
                 GROUP BY factura_id
             ) pg ON pg.factura_id = f.id_factura
-            WHERE f.estado IN ('emitida','pendiente')
+            WHERE f.estado IN ('emitida','pendiente') AND " . filtroEmpresa('f') . "
         ");
         $stmt2->execute();
         $cxc = $stmt2->fetch();
@@ -180,7 +183,7 @@ class PagoModel {
      * Cuentas por cobrar: facturas con saldo pendiente por cliente.
      */
     public static function cuentasPorCobrar(int $cliente_id = 0): array {
-        $where  = "WHERE f.estado IN ('emitida','pendiente')";
+        $where  = "WHERE f.estado IN ('emitida','pendiente') AND " . filtroEmpresa('f');
         $params = [];
         if ($cliente_id) {
             $where  .= ' AND f.cliente_id = ?';
@@ -209,7 +212,7 @@ class PagoModel {
                        SUM(monto)         AS pagado,
                        SUM(retencion_isr) AS ret_isr,
                        SUM(retencion_isv) AS ret_isv
-                FROM pagos_clientes WHERE estado = 'aplicado'
+                FROM pagos_clientes WHERE estado = 'aplicado' AND " . filtroEmpresa() . "
                 GROUP BY factura_id
             ) pg ON pg.factura_id = f.id_factura
             $where
@@ -233,7 +236,7 @@ class PagoModel {
             JOIN facturas f ON f.id_factura = p.factura_id
             JOIN usuarios u ON u.id_usuario = p.usuario_id
             WHERE p.cliente_id = ?
-             AND p.estado <> 'anulado'
+             AND p.estado <> 'anulado' AND " . filtroEmpresa('p') . "
             ORDER BY p.fecha DESC, p.id_pago DESC
         ");
         $stmt->execute([$cliente_id]);
@@ -245,7 +248,7 @@ class PagoModel {
      */
     public static function anular(int $id, int $usuario_id): bool {
         $pdo  = getDB();
-        $stmt = $pdo->prepare("SELECT * FROM pagos_clientes WHERE id_pago = ?");
+        $stmt = $pdo->prepare("SELECT * FROM pagos_clientes WHERE id_pago = ? AND " . filtroEmpresa());
         $stmt->execute([$id]);
         $pago = $stmt->fetch();
         if (!$pago) throw new Exception('Pago no encontrado.');
@@ -253,19 +256,19 @@ class PagoModel {
 
         $pdo->beginTransaction();
         try {
-            $pdo->prepare("UPDATE pagos_clientes SET estado='anulado' WHERE id_pago=?")
+            $pdo->prepare("UPDATE pagos_clientes SET estado='anulado' WHERE id_pago=? AND " . filtroEmpresa())
                 ->execute([$id]);
 
             // Recalcular saldo de la factura y revertir estado si ya estaba pagada
             $pagado_nuevo = self::totalPagadoPorFactura((int)$pago['factura_id']);
-            $fStmt = $pdo->prepare("SELECT total FROM facturas WHERE id_factura=?");
+            $fStmt = $pdo->prepare("SELECT total FROM facturas WHERE id_factura=? AND " . filtroEmpresa());
             $fStmt->execute([$pago['factura_id']]);
             $factura = $fStmt->fetch();
 
             if ($factura) {
                 $nuevo_estado = ($pagado_nuevo >= (float)$factura['total'] - 0.01)
                     ? 'pagada' : 'pendiente';
-                $pdo->prepare("UPDATE facturas SET estado=? WHERE id_factura=? AND estado != 'anulada'")
+                $pdo->prepare("UPDATE facturas SET estado=? WHERE id_factura=? AND estado != 'anulada' AND " . filtroEmpresa())
                     ->execute([$nuevo_estado, $pago['factura_id']]);
             }
 

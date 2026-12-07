@@ -1,6 +1,8 @@
 <?php
 // ============================================================
 //  SOLDYMEG — ProveedorModel
+//  MULTIEMPRESA: todas las consultas filtran por empresa activa
+//  (config/empresa.php). Nunca se lee empresa_id de la petición.
 // ============================================================
 require_once __DIR__ . '/../config/db.php';
 
@@ -9,14 +11,14 @@ class ProveedorModel {
     public static function listar(string $estado = 'activo'): array {
         $stmt = getDB()->prepare(
             "SELECT id_proveedor, nombre, rtn, telefono, contacto, estado
-             FROM proveedores WHERE estado = ? ORDER BY nombre"
+             FROM proveedores WHERE estado = ? AND " . filtroEmpresa() . " ORDER BY nombre"
         );
         $stmt->execute([$estado]);
         return $stmt->fetchAll();
     }
 
     public static function obtener(int $id): ?array {
-        $stmt = getDB()->prepare("SELECT * FROM proveedores WHERE id_proveedor = ?");
+        $stmt = getDB()->prepare("SELECT * FROM proveedores WHERE id_proveedor = ? AND " . filtroEmpresa());
         $stmt->execute([$id]);
         return $stmt->fetch() ?: null;
     }
@@ -24,9 +26,10 @@ class ProveedorModel {
     public static function crear(array $d): int {
         $pdo = getDB();
         $pdo->prepare(
-            "INSERT INTO proveedores (nombre, rtn, telefono, direccion, correo, contacto)
-             VALUES (?,?,?,?,?,?)"
+            "INSERT INTO proveedores (empresa_id, nombre, rtn, telefono, direccion, correo, contacto)
+             VALUES (?,?,?,?,?,?,?)"
         )->execute([
+            empresaActiva(),
             trim($d['nombre']),
             trim($d['rtn']       ?? ''),
             trim($d['telefono']  ?? ''),
@@ -41,7 +44,7 @@ class ProveedorModel {
         return getDB()->prepare(
             "UPDATE proveedores
              SET nombre=?, rtn=?, telefono=?, direccion=?, correo=?, contacto=?
-             WHERE id_proveedor=?"
+             WHERE id_proveedor=? AND " . filtroEmpresa()
         )->execute([
             trim($d['nombre']),
             trim($d['rtn']       ?? ''),
@@ -54,7 +57,7 @@ class ProveedorModel {
     }
 
     public static function cambiarEstado(int $id, string $estado): bool {
-        $stmt = getDB()->prepare("UPDATE proveedores SET estado=? WHERE id_proveedor=?");
+        $stmt = getDB()->prepare("UPDATE proveedores SET estado=? WHERE id_proveedor=? AND " . filtroEmpresa());
         return $stmt->execute([$estado, $id]);
     }
 }

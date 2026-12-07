@@ -122,9 +122,9 @@ function listar(): void {
         FROM vacaciones v
         JOIN empleados e ON e.id_empleado = v.empleado_id
         JOIN usuarios  u ON u.id_usuario  = v.usuario_id
-        WHERE 1=1
+        WHERE e.empresa_id = ?
     ";
-    $params = [];
+    $params = [empresaActiva()];
     if ($empId)  { $sql .= " AND v.empleado_id = ?"; $params[] = $empId; }
     if ($estado && $estado !== 'todos') { $sql .= " AND v.estado = ?"; $params[] = $estado; }
     $sql .= " ORDER BY v.fecha_creacion DESC";
@@ -144,8 +144,8 @@ function calcular(): void {
         responder(400, ['error' => 'empleado_id y fecha_inicio requeridos']); return;
     }
 
-    $stmt = getDB()->prepare("SELECT * FROM empleados WHERE id_empleado = ?");
-    $stmt->execute([$empId]);
+    $stmt = getDB()->prepare("SELECT * FROM empleados WHERE id_empleado = ? AND empresa_id = ?");
+    $stmt->execute([$empId, empresaActiva()]);
     $emp = $stmt->fetch();
     if (!$emp) { responder(404, ['error' => 'Empleado no encontrado']); return; }
 
@@ -159,9 +159,9 @@ function obtener(): void {
     $stmt = getDB()->prepare("
         SELECT v.*, CONCAT(e.nombres, ' ', e.apellidos) AS empleado, e.puesto, e.salario_mensual
         FROM vacaciones v JOIN empleados e ON e.id_empleado = v.empleado_id
-        WHERE v.id_vacacion = ?
+        WHERE v.id_vacacion = ? AND e.empresa_id = ?
     ");
-    $stmt->execute([$id]);
+    $stmt->execute([$id, empresaActiva()]);
     $row = $stmt->fetch();
     if (!$row) { responder(404, ['error' => 'Registro no encontrado']); return; }
     responder(200, ['ok' => true, 'data' => $row]);
@@ -169,7 +169,8 @@ function obtener(): void {
 
 // ── RESUMEN por empleado ──────────────────────────────────────
 function resumen(): void {
-    $stmt = getDB()->query("
+    // MULTIEMPRESA: solo empleados de la empresa activa.
+    $stmt = getDB()->prepare("
         SELECT e.id_empleado, CONCAT(e.nombres, ' ', e.apellidos) AS nombre, e.puesto, e.fecha_ingreso, e.salario_mensual,
                COUNT(v.id_vacacion)                                       AS total_registros,
                COALESCE(SUM(CASE WHEN v.tipo='descanso' AND v.estado NOT IN ('anulada') THEN v.dias_correspondientes END),0) AS dias_descanso,
@@ -177,10 +178,11 @@ function resumen(): void {
                COALESCE(SUM(CASE WHEN v.estado NOT IN ('anulada') THEN v.monto_vacaciones END),0)                            AS monto_total_pagado
         FROM empleados e
         LEFT JOIN vacaciones v ON v.empleado_id = e.id_empleado
-        WHERE e.estado = 'activo'
+        WHERE e.estado = 'activo' AND e.empresa_id = ?
         GROUP BY e.id_empleado
         ORDER BY e.apellidos, e.nombres
     ");
+    $stmt->execute([empresaActiva()]);
     $rows = $stmt->fetchAll();
 
     // Calcular días actuales que le corresponden según fecha de ingreso real
@@ -233,8 +235,8 @@ function registrar(array $sesion): void {
     }
 
     $pdo  = getDB();
-    $stmt = $pdo->prepare("SELECT * FROM empleados WHERE id_empleado = ?");
-    $stmt->execute([$empId]);
+    $stmt = $pdo->prepare("SELECT * FROM empleados WHERE id_empleado = ? AND empresa_id = ?");
+    $stmt->execute([$empId, empresaActiva()]);
     $emp  = $stmt->fetch();
     if (!$emp) { responder(404, ['error' => 'Empleado no encontrado.']); return; }
 
@@ -320,13 +322,14 @@ function editar(array $sesion): void {
 
     $pdo = getDB();
     // Obtener registro actual con salario del empleado
+    // MULTIEMPRESA: solo un registro de un empleado de la empresa activa.
     $stmtVac = $pdo->prepare("
         SELECT v.*, e.salario_mensual, e.fecha_ingreso
         FROM vacaciones v
         JOIN empleados e ON e.id_empleado = v.empleado_id
-        WHERE v.id_vacacion = ?
+        WHERE v.id_vacacion = ? AND e.empresa_id = ?
     ");
-    $stmtVac->execute([$id]);
+    $stmtVac->execute([$id, empresaActiva()]);
     $vac = $stmtVac->fetch();
     if (!$vac) { responder(404, ['error' => 'Registro no encontrado.']); return; }
 
@@ -391,6 +394,10 @@ function anular(array $sesion): void {
     $d  = json_decode(file_get_contents('php://input'), true) ?? [];
     $id = (int)($d['id'] ?? 0);
     if (!$id) { responder(400, ['error' => 'ID requerido.']); return; }
+    // MULTIEMPRESA: solo anular un registro de un empleado de la empresa activa.
+    $chk = getDB()->prepare("SELECT 1 FROM vacaciones v JOIN empleados e ON e.id_empleado = v.empleado_id WHERE v.id_vacacion = ? AND e.empresa_id = ?");
+    $chk->execute([$id, empresaActiva()]);
+    if (!$chk->fetch()) { responder(404, ['error' => 'Registro no encontrado.']); return; }
     getDB()->prepare("UPDATE vacaciones SET estado='anulada' WHERE id_vacacion=?")->execute([$id]);
     responder(200, ['ok' => true]);
 }

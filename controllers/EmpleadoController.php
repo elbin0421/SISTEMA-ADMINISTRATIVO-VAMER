@@ -28,8 +28,8 @@ match(true) {
 function listar(): void {
     $estado    = $_GET['estado']    ?? 'activo';
     $ubicacion  = $_GET['ubicacion']  ?? '';
-    $empresa_id = (int)($_GET['empresa_id'] ?? 0);
-    responder(200, ['ok' => true, 'data' => EmpleadoModel::listar($estado, $ubicacion, $empresa_id)]);
+    // MULTIEMPRESA: nunca se lee empresa_id de la petición; siempre la activa.
+    responder(200, ['ok' => true, 'data' => EmpleadoModel::listar($estado, $ubicacion, empresaActiva())]);
 }
 function obtener(): void {
     $id = (int)($_GET['id'] ?? 0);
@@ -65,12 +65,13 @@ function cambiarEstado(array $sesion): void {
     EmpleadoModel::cambiarEstado($id, $estado);
     responder(200, ['ok' => true]);
 }
-function fotoDir(): string { return __DIR__ . '/../assets/uploads/empleados/'; }
+function fotoDir(): string { return __DIR__ . '/../' . empresaUploadPath(empresaActiva(), 'empleados'); }
 
 function borrarFotoActual(int $id): void {
-    $st = getDB()->prepare("SELECT foto FROM empleados WHERE id_empleado = ?"); $st->execute([$id]);
+    // MULTIEMPRESA: solo la foto de un empleado de la empresa activa.
+    $st = getDB()->prepare("SELECT foto FROM empleados WHERE id_empleado = ? AND empresa_id = ?"); $st->execute([$id, empresaActiva()]);
     $f = $st->fetchColumn();
-    if ($f && preg_match('#^(assets/)?uploads/empleados/emp_\d+_\d+\.(jpg|png|webp)$#', $f) && is_file(__DIR__ . '/../' . $f)) @unlink(__DIR__ . '/../' . $f);
+    if ($f && preg_match('#^(assets/)?uploads/(vamer|soldymeg/)?empleados/emp_\d+_\d+\.(jpg|png|webp)$#', $f) && is_file(__DIR__ . '/../' . $f)) @unlink(__DIR__ . '/../' . $f);
 }
 function subirFoto(array $sesion): void {
     requirePermiso($sesion['rol_id'], 'planillas', 'puede_editar');
@@ -83,12 +84,13 @@ function subirFoto(array $sesion): void {
     $info = @getimagesizeFromString($bin);
     $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$info['mime'] ?? ''] ?? null;
     if (!$ext) { responder(400, ['error' => 'El archivo no es una imagen válida']); return; }
-    if (!is_dir(fotoDir()) && !@mkdir(fotoDir(), 0755, true)) { responder(500, ['error' => 'No se pudo crear la carpeta assets/uploads/empleados']); return; }
+    if (!is_dir(fotoDir()) && !@mkdir(fotoDir(), 0755, true)) { responder(500, ['error' => 'No se pudo crear la carpeta de fotos']); return; }
     $nombre = "emp_{$id}_" . time() . ".$ext";
-    if (@file_put_contents(fotoDir() . $nombre, $bin) === false) { responder(500, ['error' => 'No se pudo guardar la foto (revisa permisos de assets/uploads/empleados)']); return; }
+    if (@file_put_contents(fotoDir() . $nombre, $bin) === false) { responder(500, ['error' => 'No se pudo guardar la foto (revisa permisos de assets/uploads)']); return; }
     borrarFotoActual($id);
-    getDB()->prepare("UPDATE empleados SET foto = ? WHERE id_empleado = ?")->execute(["assets/uploads/empleados/$nombre", $id]);
-    responder(200, ['ok' => true, 'foto' => "assets/uploads/empleados/$nombre"]);
+    $rutaFoto = empresaUploadPath(empresaActiva(), 'empleados') . $nombre;
+    getDB()->prepare("UPDATE empleados SET foto = ? WHERE id_empleado = ? AND empresa_id = ?")->execute([$rutaFoto, $id, empresaActiva()]);
+    responder(200, ['ok' => true, 'foto' => $rutaFoto]);
 }
 function quitarFoto(array $sesion): void {
     requirePermiso($sesion['rol_id'], 'planillas', 'puede_editar');
@@ -96,7 +98,7 @@ function quitarFoto(array $sesion): void {
     $id = (int)($d['id'] ?? 0);
     if (!$id) { responder(400, ['error' => 'id requerido']); return; }
     borrarFotoActual($id);
-    getDB()->prepare("UPDATE empleados SET foto = NULL WHERE id_empleado = ?")->execute([$id]);
+    getDB()->prepare("UPDATE empleados SET foto = NULL WHERE id_empleado = ? AND empresa_id = ?")->execute([$id, empresaActiva()]);
     responder(200, ['ok' => true]);
 }
 function responder(int $code, array $data): void {

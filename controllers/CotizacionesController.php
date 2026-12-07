@@ -48,10 +48,11 @@ function listarPorCliente(): void {
         FROM cotizaciones cot
         JOIN clientes cl ON cl.id_cliente = cot.cliente_id
         WHERE cot.cliente_id = ?
+          AND " . filtroEmpresa('cot') . "
           AND cot.estado = 'aprobada'
           AND NOT EXISTS (
               SELECT 1 FROM facturas f
-              WHERE f.cotizacion_id = cot.id_cotizacion AND f.estado != 'anulada'
+              WHERE f.cotizacion_id = cot.id_cotizacion AND f.estado != 'anulada' AND " . filtroEmpresa('f') . "
           )
         ORDER BY cot.fecha DESC, cot.id_cotizacion DESC
     ");

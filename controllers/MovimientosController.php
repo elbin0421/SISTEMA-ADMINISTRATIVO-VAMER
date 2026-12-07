@@ -27,8 +27,8 @@ match(true) {
 };
 
 function motoristas(): void {
-    // Empleados activos de VAMER (empresa_id = 2) para el selector de motorista
-    responder(200, ['ok' => true, 'data' => EmpleadoModel::listar('activo', '', 2)]);
+    // MULTIEMPRESA: empleados activos de la empresa activa (nunca un valor fijo).
+    responder(200, ['ok' => true, 'data' => EmpleadoModel::listar('activo', '', empresaActiva())]);
 }
 
 function validar(array $d): ?string {

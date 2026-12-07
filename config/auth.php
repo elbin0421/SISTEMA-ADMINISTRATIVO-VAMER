@@ -1,7 +1,10 @@
 <?php
 // ============================================================
-//  SOLDYMEG — Middleware de autenticación
-//  Incluir al inicio de cada página protegida
+//  MULTIEMPRESA — Middleware de autenticación
+//  Incluir al inicio de cada página protegida.
+//  La sesión trae la empresa activa (sesiones_admin.
+//  empresa_activa, migración v1). Sin v1 aplicada, la empresa
+//  activa es VAMER por defecto.
 // ============================================================
 
 require_once __DIR__ . '/db.php';
@@ -30,18 +33,36 @@ function verificarSesion(): array {
     }
 
     $pdo = getDB();
-    $stmt = $pdo->prepare("
-        SELECT s.id_sesion, s.usuario_id, s.estado, s.fecha_expiracion,
-               u.nombre, u.usuario, u.estado AS estado_usuario,
-               r.nombre AS rol, u.rol_id
-        FROM sesiones_admin s
-        JOIN usuarios u ON u.id_usuario = s.usuario_id
-        JOIN roles r ON r.id_rol = u.rol_id
-        WHERE s.token = ?
-        LIMIT 1
-    ");
-    $stmt->execute([$token]);
-    $sesion = $stmt->fetch();
+    try {
+        $stmt = $pdo->prepare("
+            SELECT s.id_sesion, s.usuario_id, s.estado, s.fecha_expiracion,
+                   s.empresa_activa,
+                   u.nombre, u.usuario, u.estado AS estado_usuario,
+                   r.nombre AS rol, u.rol_id
+            FROM sesiones_admin s
+            JOIN usuarios u ON u.id_usuario = s.usuario_id
+            JOIN roles r ON r.id_rol = u.rol_id
+            WHERE s.token = ?
+            LIMIT 1
+        ");
+        $stmt->execute([$token]);
+        $sesion = $stmt->fetch();
+    } catch (PDOException $e) {
+        // Migración v1 sin aplicar: sin columna empresa_activa.
+        $stmt = $pdo->prepare("
+            SELECT s.id_sesion, s.usuario_id, s.estado, s.fecha_expiracion,
+                   u.nombre, u.usuario, u.estado AS estado_usuario,
+                   r.nombre AS rol, u.rol_id
+            FROM sesiones_admin s
+            JOIN usuarios u ON u.id_usuario = s.usuario_id
+            JOIN roles r ON r.id_rol = u.rol_id
+            WHERE s.token = ?
+            LIMIT 1
+        ");
+        $stmt->execute([$token]);
+        $sesion = $stmt->fetch();
+        if ($sesion) $sesion['empresa_activa'] = EMPRESA_VAMER;
+    }
 
     if (!$sesion) {
         return ['valido' => false, 'motivo' => 'token_invalido'];
@@ -63,15 +84,22 @@ function verificarSesion(): array {
     $pdo->prepare("UPDATE sesiones_admin SET fecha_ultimo_acceso=NOW() WHERE id_sesion=?")
         ->execute([$sesion['id_sesion']]);
 
+    $empresa_activa = isset($sesion['empresa_activa']) && isset(empresasDisponibles()[(int)$sesion['empresa_activa']])
+        ? (int)$sesion['empresa_activa']
+        : EMPRESA_VAMER;
+
     return [
-        'valido'      => true,
-        'id_sesion'   => $sesion['id_sesion'],
-        'usuario_id'  => $sesion['usuario_id'],
-        'nombre'      => $sesion['nombre'],
-        'usuario'     => $sesion['usuario'],
-        'rol'         => $sesion['rol'],
-        'rol_id'      => $sesion['rol_id'],
-        'token'       => $token,
+        'valido'         => true,
+        'id_sesion'      => $sesion['id_sesion'],
+        'usuario_id'     => $sesion['usuario_id'],
+        'nombre'         => $sesion['nombre'],
+        'usuario'        => $sesion['usuario'],
+        'rol'            => $sesion['rol'],
+        'rol_id'         => $sesion['rol_id'],
+        'token'          => $token,
+        'empresa_activa' => $empresa_activa,
+        'empresa_nombre' => empresaNombre($empresa_activa),
+        'empresas_permitidas' => empresasPermitidas((int)$sesion['usuario_id']),
     ];
 }
 

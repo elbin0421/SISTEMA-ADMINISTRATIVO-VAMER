@@ -14,6 +14,10 @@
         <option value="">— Sin empleado vinculado —</option>
       </select>
     </div>
+    <div class="form-group">
+      <label>Empresas que puede ver</label>
+      <div id="uEmpresas" style="display:flex;gap:16px;flex-wrap:wrap"></div>
+    </div>
     <div class="modal-footer">
       <button class="btn btn-secondary" onclick="cerrarModal('modalUsuario')">Cancelar</button>
       <button class="btn btn-primary" id="btnGuardarUsuario">Guardar</button>

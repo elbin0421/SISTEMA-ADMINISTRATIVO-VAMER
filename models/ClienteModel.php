@@ -1,6 +1,8 @@
 <?php
 // ============================================================
 //  SOLDYMEG — ClienteModel
+//  MULTIEMPRESA: todas las consultas filtran por empresa activa
+//  (config/empresa.php). Nunca se lee empresa_id de la petición.
 // ============================================================
 require_once __DIR__ . '/../config/db.php';
 
@@ -8,14 +10,14 @@ class ClienteModel {
 
     public static function listar(string $estado = 'activo'): array {
         $stmt = getDB()->prepare(
-            "SELECT * FROM clientes WHERE estado = ? ORDER BY nombre"
+            "SELECT * FROM clientes WHERE estado = ? AND " . filtroEmpresa() . " ORDER BY nombre"
         );
         $stmt->execute([$estado]);
         return $stmt->fetchAll();
     }
 
     public static function obtener(int $id): ?array {
-        $stmt = getDB()->prepare("SELECT * FROM clientes WHERE id_cliente = ?");
+        $stmt = getDB()->prepare("SELECT * FROM clientes WHERE id_cliente = ? AND " . filtroEmpresa());
         $stmt->execute([$id]);
         return $stmt->fetch() ?: null;
     }
@@ -25,6 +27,7 @@ class ClienteModel {
         $stmt = getDB()->prepare(
             "SELECT id_cliente, nombre, tipo_cliente, rtn, telefono
              FROM clientes WHERE estado = 'activo'
+             AND " . filtroEmpresa() . "
              AND (nombre LIKE ? OR rtn LIKE ? OR telefono LIKE ?)
              ORDER BY nombre LIMIT 20"
         );
@@ -35,11 +38,12 @@ class ClienteModel {
     public static function crear(array $d): int {
         $pdo  = getDB();
         $stmt = $pdo->prepare(
-            "INSERT INTO clientes (nombre, tipo_cliente, rtn, telefono, telefono2,
+            "INSERT INTO clientes (empresa_id, nombre, tipo_cliente, rtn, telefono, telefono2,
              correo, contacto, dias_credito, direccion)
-             VALUES (?,?,?,?,?,?,?,?,?)"
+             VALUES (?,?,?,?,?,?,?,?,?,?)"
         );
         $stmt->execute([
+            empresaActiva(),
             $d['nombre'], $d['tipo_cliente'] ?? 'empresa',
             $d['rtn'] ?? null, $d['telefono'] ?? null,
             $d['telefono2'] ?? null, $d['correo'] ?? null,
@@ -53,7 +57,7 @@ class ClienteModel {
         $stmt = getDB()->prepare(
             "UPDATE clientes SET nombre=?, tipo_cliente=?, rtn=?, telefono=?,
              telefono2=?, correo=?, contacto=?, dias_credito=?, direccion=?
-             WHERE id_cliente=?"
+             WHERE id_cliente=? AND " . filtroEmpresa()
         );
         return $stmt->execute([
             $d['nombre'], $d['tipo_cliente'],
@@ -66,7 +70,7 @@ class ClienteModel {
     }
 
     public static function cambiarEstado(int $id, string $estado): bool {
-        $stmt = getDB()->prepare("UPDATE clientes SET estado=? WHERE id_cliente=?");
+        $stmt = getDB()->prepare("UPDATE clientes SET estado=? WHERE id_cliente=? AND " . filtroEmpresa());
         return $stmt->execute([$estado, $id]);
     }
 }

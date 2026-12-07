@@ -20,7 +20,10 @@
     </div>
     <div class="section-title">🚗 Unidad / Vehículo</div>
     <div class="form-group">
-      <select id="solVehiculoSel"><option value="">— Seleccione un cliente —</option></select>
+      <div style="display:flex;gap:8px">
+        <select id="solVehiculoSel" style="flex:1"><option value="">— Seleccione un cliente —</option></select>
+        <button type="button" class="btn btn-secondary" style="white-space:nowrap" onclick="solNuevoVehiculo()">+ Nuevo Vehículo</button>
+      </div>
     </div>
 
     <div class="section-title">❓ ¿Qué se solicita?</div>
@@ -65,9 +68,9 @@
       </div>
     </div>
 
-    <div class="modal-actions">
+    <div class="modal-footer">
       <button class="btn btn-secondary" onclick="cerrarModal('modalSolicitud')">Cancelar</button>
-      <button class="btn btn-primary" onclick="guardarSolicitud()">Guardar</button>
+      <button class="btn btn-primary" onclick="guardarSolicitud()">💾 Guardar</button>
     </div>
   </div>
 </div>

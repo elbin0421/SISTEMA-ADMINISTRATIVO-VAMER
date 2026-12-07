@@ -5,6 +5,7 @@
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../models/UsuarioModel.php';
+require_once __DIR__ . '/../models/EmpresaModel.php';
 
 header('Content-Type: application/json');
 
@@ -17,6 +18,7 @@ $method = $_SERVER['REQUEST_METHOD'];
 match(true) {
     $action === 'listar'    && $method === 'GET'  => listar(),
     $action === 'obtener'   && $method === 'GET'  => obtener(),
+    $action === 'empresas'  && $method === 'GET'  => listarEmpresas(),
     $action === 'empleados' && $method === 'GET'  => listarEmpleados(),
     $action === 'crear'     && $method === 'POST' => crear($sesion),
     $action === 'editar'    && $method === 'POST' => editar($sesion),
@@ -36,7 +38,13 @@ function obtener(): void {
     $id  = (int)($_GET['id'] ?? 0);
     $row = UsuarioModel::obtener($id);
     if (!$row) { responder(404, ['error' => 'Usuario no encontrado']); return; }
+    $row['empresas'] = UsuarioModel::listarEmpresas($id);
     responder(200, ['ok' => true, 'data' => $row]);
+}
+
+/** Empresas disponibles para asignar a un usuario. */
+function listarEmpresas(): void {
+    responder(200, ['ok' => true, 'data' => EmpresaModel::listar()]);
 }
 
 function crear(array $sesion): void {
@@ -59,6 +67,8 @@ function crear(array $sesion): void {
         'rol_id'      => $rol_id,
         'empleado_id' => $d['empleado_id'] ?? null,
     ]);
+    // Empresas que puede ver (si no se envían, ambas por defecto).
+    UsuarioModel::guardarEmpresas($id, $d['empresas'] ?? [EMPRESA_SOLDYMEG, EMPRESA_VAMER]);
     responder(201, ['ok' => true, 'id' => $id]);
 }
 
@@ -78,6 +88,9 @@ function editar(array $sesion): void {
         'password'    => $d['password'] ?? '',
         'empleado_id' => $d['empleado_id'] ?? null,
     ]);
+    if (isset($d['empresas'])) {
+        UsuarioModel::guardarEmpresas($id, $d['empresas']);
+    }
     responder(200, ['ok' => true]);
 }
 

@@ -25,22 +25,25 @@ class SolicitudModel {
         LEFT JOIN cotizaciones cot   ON cot.id_cotizacion = COALESCE(s.cotizacion_id, ot.cotizacion_id)";
 
     public static function listar(string $estado = ''): array {
-        $sql = self::SELECT . ($estado !== '' ? " WHERE s.estado = ?" : '') . " ORDER BY s.id_solicitud DESC";
+        // MULTIEMPRESA: solo solicitudes de la empresa activa.
+        $sql = self::SELECT . " WHERE s.empresa_id = ?" . ($estado !== '' ? " AND s.estado = ?" : '') . " ORDER BY s.id_solicitud DESC";
         $st = getDB()->prepare($sql);
-        $st->execute($estado !== '' ? [$estado] : []);
+        $st->execute($estado !== '' ? [empresaActiva(), $estado] : [empresaActiva()]);
         return $st->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public static function obtener(int $id): ?array {
-        $st = getDB()->prepare(self::SELECT . " WHERE s.id_solicitud = ?");
-        $st->execute([$id]);
+        // MULTIEMPRESA: solo una solicitud de la empresa activa.
+        $st = getDB()->prepare(self::SELECT . " WHERE s.id_solicitud = ? AND s.empresa_id = ?");
+        $st->execute([$id, empresaActiva()]);
         return $st->fetch(PDO::FETCH_ASSOC) ?: null;
     }
 
     private static function numero(): string {
         $year = date('Y');
-        $st = getDB()->prepare("SELECT numero_solicitud FROM solicitudes WHERE numero_solicitud LIKE ?");
-        $st->execute(["SOL-$year-%"]);
+        // MULTIEMPRESA: el correlativo es por empresa.
+        $st = getDB()->prepare("SELECT numero_solicitud FROM solicitudes WHERE empresa_id = ? AND numero_solicitud LIKE ?");
+        $st->execute([empresaActiva(), "SOL-$year-%"]);
         $max = 0;
         foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $n) { $max = max($max, (int)substr($n, -3)); }
         return sprintf('SOL-%s-%03d', $year, $max + 1);
@@ -52,6 +55,10 @@ class SolicitudModel {
         $decision  = $d['decision'] ?? '';
         if (!$clienteId) throw new Exception('Selecciona un cliente.');
         if (!in_array($decision, ['ot', 'cotizacion'], true)) throw new Exception('Indica qué se solicita: O.T. o Cotización.');
+        // MULTIEMPRESA: el cliente debe ser de la empresa activa.
+        $chkCli = getDB()->prepare("SELECT 1 FROM clientes WHERE id_cliente=? AND empresa_id=?");
+        $chkCli->execute([$clienteId, empresaActiva()]);
+        if (!$chkCli->fetch()) throw new Exception('Cliente no encontrado.');
 
         // Vehículo (solo si pertenece al cliente)
         $vehiculoId = null;
@@ -88,9 +95,10 @@ class SolicitudModel {
         $pdo = getDB();
         for ($i = 0; $i < 3; $i++) {
             try {
-                $pdo->prepare("INSERT INTO solicitudes (numero_solicitud, fecha, cliente_id, solicitante, descripcion, vehiculo_id, prioridad, decision, items_json, usuario_id)
-                               VALUES (?,?,?,?,?,?,?,?,?,?)")
-                    ->execute([self::numero(), date('Y-m-d'), $cli, $nombreUsuario, $desc, $vehId, $prio, $dec, $items, $uid]);
+                // MULTIEMPRESA: la solicitud nace en la empresa activa.
+                $pdo->prepare("INSERT INTO solicitudes (empresa_id, numero_solicitud, fecha, cliente_id, solicitante, descripcion, vehiculo_id, prioridad, decision, items_json, usuario_id)
+                               VALUES (?,?,?,?,?,?,?,?,?,?,?)")
+                    ->execute([empresaActiva(), self::numero(), date('Y-m-d'), $cli, $nombreUsuario, $desc, $vehId, $prio, $dec, $items, $uid]);
                 return (int)$pdo->lastInsertId();
             } catch (PDOException $e) { if ($e->getCode() != 23000 || $i == 2) throw $e; }
         }
@@ -118,8 +126,8 @@ class SolicitudModel {
         $s = self::obtener($id);
         if (!$s) throw new Exception('Solicitud no encontrada.');
         if ($s['estado'] !== 'pendiente') throw new Exception('Esta solicitud ya fue procesada.');
-        $ok = getDB()->prepare("SELECT 1 FROM ordenes_trabajo WHERE id_orden=? AND cliente_id=?");
-        $ok->execute([$ordenId, $s['cliente_id']]);
+        $ok = getDB()->prepare("SELECT 1 FROM ordenes_trabajo WHERE id_orden=? AND cliente_id=? AND empresa_id=?");
+        $ok->execute([$ordenId, $s['cliente_id'], empresaActiva()]);
         if (!$ok->fetchColumn()) throw new Exception('La O.T. no existe o es de otro cliente.');
         getDB()->prepare("UPDATE solicitudes SET decision='ot', estado='en_ot', orden_id=? WHERE id_solicitud=?")->execute([$ordenId, $id]);
     }
@@ -129,8 +137,8 @@ class SolicitudModel {
         $s = self::obtener($id);
         if (!$s) throw new Exception('Solicitud no encontrada.');
         if ($s['estado'] !== 'pendiente') throw new Exception('Esta solicitud ya fue procesada.');
-        $ok = getDB()->prepare("SELECT 1 FROM cotizaciones WHERE id_cotizacion=? AND cliente_id=?");
-        $ok->execute([$cotId, $s['cliente_id']]);
+        $ok = getDB()->prepare("SELECT 1 FROM cotizaciones WHERE id_cotizacion=? AND cliente_id=? AND empresa_id=?");
+        $ok->execute([$cotId, $s['cliente_id'], empresaActiva()]);
         if (!$ok->fetchColumn()) throw new Exception('La cotización no existe o es de otro cliente.');
         getDB()->prepare("UPDATE solicitudes SET decision='cotizacion', estado='en_cotizacion', cotizacion_id=? WHERE id_solicitud=?")->execute([$cotId, $id]);
     }

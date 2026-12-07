@@ -63,26 +63,27 @@ function crear(array $sesion): void {
     if (!$nombre) { responder(400, ['error' => 'El nombre es requerido.']); return; }
 
     $pdo = getDB();
-    // Código secuencial con verificación de unicidad
+    // Código secuencial con verificación de unicidad (por empresa)
     $last = $pdo->query("
         SELECT codigo FROM materiales
-        WHERE codigo REGEXP '^[0-9]+$'
+        WHERE codigo REGEXP '^[0-9]+$' AND " . filtroEmpresa() . "
         ORDER BY CAST(codigo AS UNSIGNED) DESC LIMIT 1
     ")->fetch();
     $sig    = $last ? (int)$last['codigo'] + 1 : 1;
     $codigo = str_pad($sig, 5, '0', STR_PAD_LEFT);
-    while ($pdo->prepare("SELECT id_material FROM materiales WHERE codigo=?")->execute([$codigo]) &&
-           $pdo->query("SELECT id_material FROM materiales WHERE codigo='$codigo'")->fetch()) {
+    while ($pdo->prepare("SELECT id_material FROM materiales WHERE codigo=? AND " . filtroEmpresa())->execute([$codigo]) &&
+           $pdo->query("SELECT id_material FROM materiales WHERE codigo='$codigo' AND " . filtroEmpresa())->fetch()) {
         $sig++;
         $codigo = str_pad($sig, 5, '0', STR_PAD_LEFT);
     }
 
     $pdo->prepare("
         INSERT INTO materiales
-          (codigo, nombre, descripcion, categoria_id, unidad_medida,
+          (empresa_id, codigo, nombre, descripcion, categoria_id, unidad_medida,
            precio_compra, precio_venta, stock, stock_minimo)
-        VALUES (?,?,?,?,?,?,?,?,?)
+        VALUES (?,?,?,?,?,?,?,?,?,?)
     ")->execute([
+        empresaActiva(),
         $codigo,
         $nombre,
         trim($d['descripcion']   ?? ''),
@@ -100,9 +101,9 @@ function crear(array $sesion): void {
     if ($stockInicial > 0) {
         $pdo->prepare("
             INSERT INTO movimientos_inventario
-              (material_id, tipo, cantidad, costo_unitario, tipo_referencia, usuario_id, observaciones)
-            VALUES (?, 'entrada', ?, ?, 'ajuste_manual', ?, 'Stock inicial')
-        ")->execute([$newId, $stockInicial, (float)($d['precio_compra'] ?? 0), $sesion['usuario_id']]);
+              (empresa_id, material_id, tipo, cantidad, costo_unitario, tipo_referencia, usuario_id, observaciones)
+            VALUES (?,?, 'entrada', ?, ?, 'ajuste_manual', ?, 'Stock inicial')
+        ")->execute([empresaActiva(), $newId, $stockInicial, (float)($d['precio_compra'] ?? 0), $sesion['usuario_id']]);
     }
     responder(201, ['ok' => true, 'id' => $newId]);
 }
@@ -118,7 +119,7 @@ function editar(array $sesion): void {
         UPDATE materiales
         SET nombre=?, descripcion=?, categoria_id=?, unidad_medida=?,
             precio_compra=?, precio_venta=?, stock_minimo=?
-        WHERE id_material=?
+        WHERE id_material=? AND " . filtroEmpresa() . "
     ")->execute([
         $nombre,
         trim($d['descripcion']  ?? ''),
@@ -143,7 +144,7 @@ function ajusteStock(array $sesion): void {
         responder(400, ['error' => 'Datos invalidos.']); return;
     }
     $pdo = getDB();
-    $mat = $pdo->prepare("SELECT stock, nombre FROM materiales WHERE id_material=?");
+    $mat = $pdo->prepare("SELECT stock, nombre FROM materiales WHERE id_material=? AND " . filtroEmpresa());
     $mat->execute([$id]);
     $row = $mat->fetch();
     if (!$row) { responder(404, ['error' => 'Material no encontrado']); return; }

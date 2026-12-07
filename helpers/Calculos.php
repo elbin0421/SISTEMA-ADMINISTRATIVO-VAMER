@@ -79,7 +79,7 @@ class Calculos {
      */
     public static function calcularManoObra(float $dias, float $tarifa_dia): array {
         $costo_base = $dias * $tarifa_dia;
-        $subtotal   = round($costo_base * (1 + self::MARGEN_SOLDYMEG), 2);
+        $subtotal   = round($costo_base, 2);
         return [
             'dias'          => $dias,
             'tarifa_dia'    => $tarifa_dia,

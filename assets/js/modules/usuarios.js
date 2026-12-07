@@ -32,6 +32,7 @@ document.getElementById('btnNuevoUsuario').addEventListener('click', async () =>
   document.getElementById('modalUsuarioTitulo').textContent='Nuevo Usuario'; document.getElementById('modalUsuarioError').style.display='none';
   llenarSelectRoles();
   await cargarEmpleadosSelectUsuario();
+  await cargarEmpresasCheckboxes();
   abrirModal('modalUsuario');
 });
 async function editarUsuario(id) {
@@ -45,7 +46,20 @@ async function editarUsuario(id) {
   document.getElementById('modalUsuarioTitulo').textContent='Editar Usuario'; document.getElementById('modalUsuarioError').style.display='none';
   llenarSelectRoles(u.rol_id);
   await cargarEmpleadosSelectUsuario(u.empleado_id);
+  await cargarEmpresasCheckboxes(u.empresas || []);
   abrirModal('modalUsuario');
+}
+async function cargarEmpresasCheckboxes(selIds = null) {
+  const box = document.getElementById('uEmpresas');
+  if (!box) return;
+  try {
+    const r = await api('controllers/UsuariosController.php?action=empresas');
+    if (!r.ok) { box.innerHTML = '<span style="font-size:12px;color:var(--muted)">No se pudieron cargar las empresas.</span>'; return; }
+    box.innerHTML = r.data.data.map(e => {
+      const checked = selIds === null ? true : selIds.includes(+e.id_empresa);
+      return `<label style="display:flex;gap:6px;align-items:center;font-size:13px;font-weight:400"><input type="checkbox" class="uEmpresaChk" value="${e.id_empresa}" ${checked ? 'checked' : ''}> ${e.nombre}</label>`;
+    }).join('');
+  } catch(e) { box.innerHTML = '<span style="font-size:12px;color:var(--muted)">No se pudieron cargar las empresas.</span>'; }
 }
 function llenarSelectRoles(sel=null) { document.getElementById('uRol').innerHTML=rolesCache.map(r=>`<option value="${r.id_rol}" ${r.id_rol==sel?'selected':''}>${r.nombre}</option>`).join(''); }
 async function cargarEmpleadosSelectUsuario(selId=null) {
@@ -64,10 +78,12 @@ document.getElementById('btnGuardarUsuario').addEventListener('click', async () 
   const usuario=document.getElementById('uUsuario').value.trim(), password=document.getElementById('uPassword').value;
   const rol_id=document.getElementById('uRol').value;
   const empleado_id=document.getElementById('uEmpleadoId').value||null;
+  const empresas=[...document.querySelectorAll('.uEmpresaChk:checked')].map(c=>+c.value);
   const errEl=document.getElementById('modalUsuarioError');
   errEl.style.display='none';
   if (!nombre||!rol_id||(!id&&(!usuario||!password))) { errEl.textContent='Completa todos los campos.'; errEl.style.display='block'; return; }
-  const body=id?{id:+id,nombre,rol_id:+rol_id,password,empleado_id:empleado_id?+empleado_id:null}:{nombre,usuario,password,rol_id:+rol_id,empleado_id:empleado_id?+empleado_id:null};
+  if (!empresas.length) { errEl.textContent='Elige al menos una empresa.'; errEl.style.display='block'; return; }
+  const body=id?{id:+id,nombre,rol_id:+rol_id,password,empleado_id:empleado_id?+empleado_id:null,empresas}:{nombre,usuario,password,rol_id:+rol_id,empleado_id:empleado_id?+empleado_id:null,empresas};
   const r=await api('controllers/UsuariosController.php?action='+(id?'editar':'crear'),{method:'POST',body:JSON.stringify(body)});
   if (r.ok) { cerrarModal('modalUsuario'); toast(id?'Usuario actualizado.':'Usuario creado.','success'); cargarUsuarios(); }
   else { errEl.textContent=r.data.error||'Error.'; errEl.style.display='block'; }

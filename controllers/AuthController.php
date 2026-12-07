@@ -7,10 +7,11 @@ header('Content-Type: application/json');
 $action = $_GET['action'] ?? '';
 
 match($action) {
-    'login'     => login(),
-    'logout'    => logout(),
-    'verificar' => verificar(),
-    default     => responder(400, ['error' => 'Accion no valida'])
+    'login'          => login(),
+    'logout'         => logout(),
+    'verificar'      => verificar(),
+    'cambiar_empresa' => cambiarEmpresa(),
+    default          => responder(400, ['error' => 'Accion no valida'])
 };
 
 function login(): void {
@@ -47,6 +48,14 @@ function login(): void {
         INSERT INTO sesiones_admin (usuario_id, token, ip_address, user_agent, fecha_expiracion)
         VALUES (?, ?, ?, ?, ?)
     ")->execute([$user['id_usuario'], $token, $ip, $ua, $expiracion]);
+    // Empresa inicial de la sesión (migración v1). Sin v1, queda VAMER.
+    $empresa_inicial = empresaDefectoUsuario((int)$user['id_usuario']);
+    try {
+        $pdo->prepare("UPDATE sesiones_admin SET empresa_activa = ? WHERE token = ?")
+            ->execute([$empresa_inicial, $token]);
+    } catch (Throwable $e) {
+        $empresa_inicial = EMPRESA_VAMER;
+    }
     setcookie('sm_token', $token, [
         'expires'  => time() + SESSION_HOURS * 3600,
         'path'     => '/admin',
@@ -54,12 +63,14 @@ function login(): void {
         'samesite' => 'Strict',
     ]);
     responder(200, [
-        'ok'      => true,
-        'token'   => $token,
-        'nombre'  => $user['nombre'],
-        'usuario' => $user['usuario'],
-        'rol'     => $user['rol'],
-        'rol_id'  => $user['rol_id'],
+        'ok'             => true,
+        'token'          => $token,
+        'nombre'         => $user['nombre'],
+        'usuario'        => $user['usuario'],
+        'rol'            => $user['rol'],
+        'rol_id'         => $user['rol_id'],
+        'empresa_activa' => $empresa_inicial,
+        'empresa_nombre' => empresaNombre($empresa_inicial),
     ]);
 }
 
@@ -76,10 +87,48 @@ function logout(): void {
 function verificar(): void {
     $sesion = verificarSesion();
     if ($sesion['valido']) {
-        responder(200, ['ok' => true, 'nombre' => $sesion['nombre'], 'rol' => $sesion['rol']]);
+        responder(200, [
+            'ok'                  => true,
+            'nombre'              => $sesion['nombre'],
+            'rol'                 => $sesion['rol'],
+            'empresa_activa'      => $sesion['empresa_activa'],
+            'empresa_nombre'      => $sesion['empresa_nombre'],
+            'empresas_permitidas' => $sesion['empresas_permitidas'],
+        ]);
     } else {
         responder(401, ['ok' => false, 'motivo' => $sesion['motivo']]);
     }
+}
+
+/**
+ * Cambia la empresa activa SIN cerrar sesión ni pedir la clave.
+ * Solo por POST y solo a una empresa permitida para el usuario.
+ * La empresa NUNCA se lee de la URL: va en el cuerpo JSON.
+ */
+function cambiarEmpresa(): void {
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        responder(405, ['error' => 'Metodo no permitido']);
+    }
+    $sesion = verificarSesion();
+    if (!$sesion['valido']) {
+        responder(401, ['ok' => false, 'motivo' => $sesion['motivo']]);
+    }
+    $data = json_decode(file_get_contents('php://input'), true);
+    $empresa_id = (int)($data['empresa_id'] ?? 0);
+    if (!isset(empresasDisponibles()[$empresa_id])) {
+        responder(400, ['error' => 'Empresa no valida']);
+    }
+    if (!in_array($empresa_id, $sesion['empresas_permitidas'], true)) {
+        responder(403, ['error' => 'No tienes acceso a esa empresa.']);
+    }
+    if (!setEmpresaActiva((int)$sesion['usuario_id'], $empresa_id)) {
+        responder(500, ['error' => 'No se pudo cambiar de empresa. Verifica que la migración v1 esté aplicada.']);
+    }
+    responder(200, [
+        'ok'             => true,
+        'empresa_activa' => $empresa_id,
+        'empresa_nombre' => empresaNombre($empresa_id),
+    ]);
 }
 
 function responder(int $code, array $data): void {

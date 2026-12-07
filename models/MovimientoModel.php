@@ -2,13 +2,15 @@
 // ============================================================
 //  SOLDYMEG — MovimientoModel
 //  Registro de movimientos de transporte (MAERSK / ALPLA)
+//  MULTIEMPRESA: todas las consultas filtran por empresa activa
+//  (config/empresa.php). Nunca se lee empresa_id de la petición.
 // ============================================================
 require_once __DIR__ . '/../config/db.php';
 
 class MovimientoModel {
 
     public static function listar(array $filtros = []): array {
-        $where  = "WHERE 1=1";
+        $where  = "WHERE " . filtroEmpresa('m');
         $params = [];
 
         if (!empty($filtros['tipo']) && $filtros['tipo'] !== 'todos') {
@@ -51,7 +53,7 @@ class MovimientoModel {
             FROM movimientos m
             LEFT JOIN clientes c ON c.id_cliente = m.cliente_id
             LEFT JOIN facturas f ON f.id_factura = m.factura_id
-            WHERE m.id_movimiento = ?
+            WHERE m.id_movimiento = ? AND " . filtroEmpresa('m') . "
             ORDER BY m.id_movimiento DESC
         ");
         $stmt->execute([$id]);
@@ -67,7 +69,7 @@ class MovimientoModel {
         $stmt = getDB()->prepare("
             SELECT m.*
             FROM movimientos m
-            WHERE m.cliente_id = ? AND m.estado = 'pendiente'
+            WHERE m.cliente_id = ? AND m.estado = 'pendiente' AND " . filtroEmpresa('m') . "
             ORDER BY m.fecha ASC, m.id_movimiento ASC
         ");
         $stmt->execute([$cliente_id]);
@@ -76,12 +78,18 @@ class MovimientoModel {
 
     public static function crear(array $d, int $usuario_id): int {
         $pdo = getDB();
+        // El cliente (si se indica) debe existir en la empresa activa
+        if (!empty($d['cliente_id'])) {
+            require_once __DIR__ . '/ClienteModel.php';
+            if (!ClienteModel::obtener((int)$d['cliente_id'])) throw new Exception('Cliente no encontrado.');
+        }
         $pdo->prepare("
             INSERT INTO movimientos
-              (tipo, fecha, hora, periodo, flete, destino, cliente_id, ot, contenedor,
+              (empresa_id, tipo, fecha, hora, periodo, flete, destino, cliente_id, ot, contenedor,
                chasis, motorista_id, motorista, placa, tarifa, estado, observacion, usuario_id)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,'pendiente',?,?)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'pendiente',?,?)
         ")->execute([
+            empresaActiva(),
             $d['tipo'], $d['fecha'], $d['hora'] ?: null, $d['periodo'] ?: null,
             $d['flete'] ?: null, $d['destino'] ?: null, $d['cliente_id'] ?: null, $d['ot'] ?: null,
             $d['contenedor'] ?: null, $d['chasis'] ?: null,
@@ -115,7 +123,7 @@ class MovimientoModel {
                 $ids[] = self::crear($fila, $usuario_id);
             }
             if ($extras) {
-                $up = $pdo->prepare("UPDATE movimientos SET grupo_id = ?, flete_num = ? WHERE id_movimiento = ?");
+                $up = $pdo->prepare("UPDATE movimientos SET grupo_id = ?, flete_num = ? WHERE id_movimiento = ? AND " . filtroEmpresa());
                 foreach ($ids as $i => $id) $up->execute([$ids[0], $i + 1, $id]);
             }
             $pdo->commit();
@@ -133,7 +141,7 @@ class MovimientoModel {
             UPDATE movimientos SET
               tipo=?, fecha=?, hora=?, periodo=?, flete=?, destino=?, cliente_id=?, ot=?,
               contenedor=?, chasis=?, motorista_id=?, motorista=?, placa=?, tarifa=?, observacion=?
-            WHERE id_movimiento=?
+            WHERE id_movimiento=? AND " . filtroEmpresa() . "
         ")->execute([
             $d['tipo'], $d['fecha'], $d['hora'] ?: null, $d['periodo'] ?: null,
             $d['flete'] ?: null, $d['destino'] ?: null, $d['cliente_id'] ?: null, $d['ot'] ?: null,
@@ -150,7 +158,7 @@ class MovimientoModel {
         if ($actual['estado'] === 'facturado') {
             throw new Exception('No se puede anular un movimiento ya facturado. Anule la factura primero.');
         }
-        getDB()->prepare("UPDATE movimientos SET estado='anulado' WHERE id_movimiento=?")->execute([$id]);
+        getDB()->prepare("UPDATE movimientos SET estado='anulado' WHERE id_movimiento=? AND " . filtroEmpresa())->execute([$id]);
     }
 
     /** Marca varios movimientos como facturados y los liga a una factura. Usado dentro de una transacción externa. */
@@ -158,7 +166,7 @@ class MovimientoModel {
         if (empty($ids)) return;
         $in = implode(',', array_fill(0, count($ids), '?'));
         $params = array_merge([$factura_id], $ids);
-        getDB()->prepare("UPDATE movimientos SET estado='facturado', factura_id=? WHERE id_movimiento IN ($in)")
+        getDB()->prepare("UPDATE movimientos SET estado='facturado', factura_id=? WHERE id_movimiento IN ($in) AND " . filtroEmpresa())
                ->execute($params);
     }
 }

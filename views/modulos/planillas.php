@@ -30,11 +30,9 @@
         <h4>📋 Planillas Generadas</h4>
         <div class="btn-group">
           <label style="font-size:12px;color:var(--muted);white-space:nowrap;align-self:center">Empresa:</label>
-          <select id="planFiltroEmpresaLista" onchange="cargarPlanillas()"
+          <select id="planFiltroEmpresaLista" disabled title="Empresa activa (se cambia con el selector del menú)"
             style="padding:7px 10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px">
-            <option value="">Todas</option>
-            <option value="1">SOLDYMEG</option>
-            <option value="2">VAMER</option>
+            <option value=""><?= htmlspecialchars($sesion['empresa_nombre'] ?? 'VAMER') ?></option>
           </select>
           <button class="btn btn-primary" onclick="abrirModalGenerarPlanilla()">+ Generar Planilla</button>
         </div>
@@ -62,10 +60,8 @@
             <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
           </select>
           <select id="resAnio" onchange="cargarResumenMensual()" style="padding:7px 10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px"></select>
-          <select id="resEmpresa" onchange="cargarResumenMensual()" style="padding:7px 10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px">
-            <option value="">Todas las empresas</option>
-            <option value="1">SOLDYMEG</option>
-            <option value="2">VAMER</option>
+          <select id="resEmpresa" disabled title="Empresa activa (se cambia con el selector del menú)" style="padding:7px 10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px">
+            <option value=""><?= htmlspecialchars($sesion['empresa_nombre'] ?? 'VAMER') ?></option>
           </select>
           <button class="btn btn-secondary" onclick="exportarResumenMensualExcel()">⬇️ Excel</button>
           <button class="btn btn-secondary" onclick="exportarResumenMensualPDF()">📄 PDF</button>
@@ -88,11 +84,9 @@
         <h4>1️⃣4️⃣ / 🎄 Planillas Especiales</h4>
         <div class="btn-group">
           <label style="font-size:12px;color:var(--muted);white-space:nowrap;align-self:center">Empresa:</label>
-          <select id="planFiltroEmpresaEsp" onchange="cargarEspeciales()"
+          <select id="planFiltroEmpresaEsp" disabled title="Empresa activa (se cambia con el selector del menú)"
             style="padding:7px 10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px">
-            <option value="">Todas</option>
-            <option value="1">SOLDYMEG</option>
-            <option value="2">VAMER</option>
+            <option value=""><?= htmlspecialchars($sesion['empresa_nombre'] ?? 'VAMER') ?></option>
           </select>
           <button class="btn btn-primary" onclick="abrirModalGenerarEspecial()">+ Generar 14vo / Aguinaldo</button>
         </div>

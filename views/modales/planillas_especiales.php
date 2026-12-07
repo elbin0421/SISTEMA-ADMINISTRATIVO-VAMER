@@ -23,10 +23,8 @@
       </div>
       <div class="form-group" style="margin:0">
         <label>Empresa *</label>
-        <select id="espFiltroEmpresa" style="min-width:110px">
-          <option value="0">Todas</option>
-          <option value="1">SOLDYMEG</option>
-          <option value="2">VAMER</option>
+        <select id="espFiltroEmpresa" disabled title="Empresa activa (se cambia con el selector del menú)" style="min-width:110px">
+          <option value=""><?= htmlspecialchars($sesion['empresa_nombre'] ?? 'VAMER') ?></option>
         </select>
       </div>
       <div class="form-group" style="margin:0">

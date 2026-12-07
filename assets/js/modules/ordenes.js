@@ -238,9 +238,9 @@ async function abrirNuevoVehiculoDesdeOT() {
   const clienteId     = +document.getElementById('otClienteId').value;
   const clienteNombre = document.getElementById('otClienteBuscar').value.trim();
   if (!clienteId) { toast('Selecciona primero el cliente de la OT.', 'warn'); return; }
+  await abrirModalVehiculo();
   vehiculoRapidoCallback  = true;
   vehiculoRapidoClienteId = clienteId;
-  await abrirModalVehiculo();
   document.getElementById('vClienteId').value     = clienteId;
   document.getElementById('vClienteBuscar').value = clienteNombre;
   document.getElementById('modalVehiculo').classList.add('sobre-modal');
@@ -484,7 +484,6 @@ async function verDetalleOT(id) {
             <th>Descripción</th>
             <th style="width:80px">Días</th>
             <th style="width:130px">Tarifa/día (L.)</th>
-            <th style="width:130px">Subtotal (+35%)</th>
             <th style="width:40px"></th>
           </tr></thead>
           <tbody id="moLineasBody">
@@ -497,7 +496,6 @@ async function verDetalleOT(id) {
               <td><input type="number" id="moTarifa_${i}" value="${tarifaStr}" min="0" step="0.01"
                 oninput="calcSubtotalLinea(${i},${tarifaDiaria})"
                 style="width:100%;padding:5px 7px;background:var(--bg);border:1px solid var(--border);border-radius:5px;color:var(--text);font-size:13px;outline:none"></td>
-              <td id="moSub_${i}" style="font-weight:600;color:var(--accent);font-size:13px">${fmtMoneda(tarifaDiaria * 1.35)}</td>
               <td><button class="btn btn-sm btn-success" onclick="agregarMoLinea(${o.id_orden},'${l.replace(/'/g,"\\'")}',${i})">+</button></td>
             </tr>`).join('')}
           </tbody>
@@ -510,7 +508,7 @@ async function verDetalleOT(id) {
           <input type="text" id="otMoDesc" value="" style="width:100%;padding:7px 10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none">
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:80px 140px 140px auto;gap:6px;align-items:end;margin-bottom:8px">
+      <div style="display:grid;grid-template-columns:80px 140px auto;gap:6px;align-items:end;margin-bottom:8px">
         <div>
           <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:3px">Días</label>
           <input type="number" id="otMoHoras" placeholder="1" min="0.5" step="0.5" value="1" oninput="calcSubtotalMO()" style="width:100%;padding:7px 8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none">
@@ -518,10 +516,6 @@ async function verDetalleOT(id) {
         <div>
           <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:3px">Tarifa/día (L.)</label>
           <input type="number" id="otMoTarifa" value="${tarifaStr}" min="0" step="0.01" oninput="calcSubtotalMO()" style="width:100%;padding:7px 8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none">
-        </div>
-        <div>
-          <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:3px">Subtotal <span style="color:var(--muted);font-size:10px">(+35%)</span></label>
-          <div id="otMoSubtotal" style="padding:7px 10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;font-size:13px;color:var(--accent);font-weight:600">${fmtMoneda(tarifaDiaria * 1.35)}</div>
         </div>
         <div style="padding-bottom:1px">
           <button class="btn btn-sm btn-success" onclick="agregarMoOT(${o.id_orden})">+ Agregar</button>
@@ -618,14 +612,12 @@ async function quitarMatOT(detalleId, ordenId) {
 function calcSubtotalLinea(i, tarifaBase) {
   const dias   = parseFloat(document.getElementById('moDias_'+i)?.value || 1);
   const tarifa = parseFloat(document.getElementById('moTarifa_'+i)?.value || tarifaBase);
-  const sub    = document.getElementById('moSub_'+i);
-  if (sub) sub.textContent = fmtMoneda(dias * tarifa * 1.35);
 }
 
 async function agregarMoLinea(ordenId, desc, i) {
   const dias   = parseFloat(document.getElementById('moDias_'+i)?.value || 1);
   const tarifa = parseFloat(document.getElementById('moTarifa_'+i)?.value || 0);
-  const subtotal = dias * tarifa * 1.35;
+  const subtotal = dias * tarifa;
   if (!desc) { toast('Descripción vacía.','warn'); return; }
   const r = await api('controllers/OrdenesController.php?action=agregar_mo', {
     method:'POST',
@@ -638,8 +630,6 @@ async function agregarMoLinea(ordenId, desc, i) {
 function calcSubtotalMO() {
   const dias   = parseFloat(document.getElementById('otMoHoras')?.value || 0);
   const tarifa = parseFloat(document.getElementById('otMoTarifa')?.value || 0);
-  const sub    = document.getElementById('otMoSubtotal');
-  if (sub) sub.textContent = fmtMoneda(dias * tarifa * 1.35);
 }
 
 async function agregarMoOT(ordenId) {
@@ -647,7 +637,7 @@ async function agregarMoOT(ordenId) {
   const dias   = parseFloat(document.getElementById('otMoHoras').value);
   const tarifa = parseFloat(document.getElementById('otMoTarifa').value||0);
   if (!desc) { toast('Ingresa la descripción del servicio.','warn'); return; }
-  const r = await api('controllers/OrdenesController.php?action=agregar_mo', { method:'POST', body:JSON.stringify({orden_id:ordenId, descripcion:desc, dias, tarifa_dia:tarifa, subtotal_override: dias * tarifa * 1.35}) });
+  const r = await api('controllers/OrdenesController.php?action=agregar_mo', { method:'POST', body:JSON.stringify({orden_id:ordenId, descripcion:desc, dias, tarifa_dia:tarifa, subtotal_override: dias * tarifa}) });
   if (r.ok) { toast('Mano de obra agregada.','success'); verDetalleOT(ordenId); }
   else toast(r.data.error||'Error.','error');
 }

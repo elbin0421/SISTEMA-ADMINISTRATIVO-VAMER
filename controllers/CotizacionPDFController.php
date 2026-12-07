@@ -6,6 +6,7 @@
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../models/CotizacionModel.php';
+require_once __DIR__ . '/../models/EmpresaModel.php';
 
 $sesion = requireAuth();
 
@@ -64,6 +65,14 @@ function generarPDF(array $c, array $sesion): void {
     $estado    = $c['estado'] ?? '';
     $motivoRec = htmlspecialchars(strtoupper($c['motivo_rechazo'] ?? ''));
     $detalle   = $c['detalle'] ?? [];
+
+    // Encabezado de LA EMPRESA DEL DOCUMENTO (no la activa).
+    $empresa    = EmpresaModel::paraDocumento((int)($c['empresa_id'] ?? EMPRESA_VAMER));
+    $empNombre  = htmlspecialchars(strtoupper($empresa['nombre_comercial'] ?? $empresa['nombre']));
+    $empDir     = htmlspecialchars($empresa['direccion'] ?? '');
+    $empTel     = htmlspecialchars($empresa['telefono'] ?? '');
+    $empCorreo  = htmlspecialchars($empresa['correo'] ?? '');
+    $empLogo    = EmpresaModel::logoUrl($empresa['logo'] ?? null);
 
     [$elaborado, $telElaborado] = resolverElaborado($c, $sesion);
     $elaborado    = htmlspecialchars($elaborado);
@@ -150,13 +159,15 @@ function generarPDF(array $c, array $sesion): void {
 <!-- ENCABEZADO EMPRESA -->
 <div class="header-box">
   <div style="display:flex;align-items:center;gap:16px;justify-content:center">
-    <img src="/admin/assets/img/VAMER.png" alt="VAMER"
+    <?php if ($empLogo): ?>
+    <img src="<?= $empLogo ?>" alt="<?= $empNombre ?>"
          style="height:80px;width:auto;object-fit:contain;vertical-align:middle;">
+    <?php endif; ?>
     <div style="text-align:left">
-      <div class="company">VENTAS AMERICA S. DE R.L</div>
-      <div class="address">Col. San Sebastian, Frente a Cemcol — San Pedro Sula, Cortés</div>
-      <div class="address">TEL. 9941-8647 &nbsp;|&nbsp; TEL. 9596-9903</div>
-      <div class="email">vamerhn@gmail.com</div>
+      <div class="company"><?= $empNombre ?></div>
+      <?php if ($empDir): ?><div class="address"><?= $empDir ?></div><?php endif; ?>
+      <?php if ($empTel): ?><div class="address">TEL. <?= $empTel ?></div><?php endif; ?>
+      <?php if ($empCorreo): ?><div class="email"><?= $empCorreo ?></div><?php endif; ?>
     </div>
   </div>
 </div>
@@ -321,6 +332,14 @@ function generarExcel(array $c, array $sesion): void {
     $estado    = $c['estado'] ?? '';
     $motivoRec = strtoupper($c['motivo_rechazo'] ?? '');
 
+    // Encabezado de LA EMPRESA DEL DOCUMENTO (no la activa).
+    $empresa   = EmpresaModel::paraDocumento((int)($c['empresa_id'] ?? EMPRESA_VAMER));
+    $empNombre = strtoupper($empresa['nombre_comercial'] ?? $empresa['nombre']);
+    $empDir    = $empresa['direccion'] ?? '';
+    $empTel    = $empresa['telefono'] ?? '';
+    $empCorreo = $empresa['correo'] ?? '';
+    $empLinea2 = trim(implode(' | ', array_filter([$empTel, $empCorreo])), ' |');
+
     [$elaboradoExcel, $telExcel] = resolverElaborado($c, $sesion);
     $autorizadoExcel = 'HENRY JOSUE GUDIEL DIAZ';
 
@@ -372,9 +391,9 @@ function generarExcel(array $c, array $sesion): void {
   <?php endif; ?>
 
   <!-- ENCABEZADO EMPRESA -->
-  <tr><td colspan="6" class="empresa">VENTAS AMERICA S. DE R.L</td></tr>
-  <tr><td colspan="6">Col. San Sebastian, Frente a Cemcol — San Pedro Sula, Cortés</td></tr>
-  <tr><td colspan="6">TEL. 9941-8647 | 9596-9903 | vamerhn@gmail.com</td></tr>
+  <tr><td colspan="6" class="empresa"><?= htmlspecialchars($empNombre) ?></td></tr>
+  <?php if ($empDir): ?><tr><td colspan="6"><?= htmlspecialchars($empDir) ?></td></tr><?php endif; ?>
+  <?php if ($empLinea2): ?><tr><td colspan="6">TEL. <?= htmlspecialchars($empLinea2) ?></td></tr><?php endif; ?>
   <tr><td colspan="6"></td></tr>
 
   <!-- TÍTULO -->

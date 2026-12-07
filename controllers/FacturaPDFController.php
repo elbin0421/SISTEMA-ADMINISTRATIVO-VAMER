@@ -7,6 +7,7 @@
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../models/FacturaModel.php';
+require_once __DIR__ . '/../models/EmpresaModel.php';
 
 $sesion = requireAuth();
 
@@ -56,6 +57,15 @@ function generarPDF(array $f): void {
     $helperPath = __DIR__ . '/../helpers/numero_a_letras.php';
     if (file_exists($helperPath)) require_once $helperPath;
     $cantidadLetras = function_exists('numeroALetras') ? numeroALetras($total) : '';
+
+    // Encabezado de LA EMPRESA DEL DOCUMENTO (no la activa).
+    $empresa   = EmpresaModel::paraDocumento((int)($f['empresa_id'] ?? EMPRESA_VAMER));
+    $empNombre = htmlspecialchars(strtoupper($empresa['nombre_comercial'] ?? $empresa['nombre']));
+    $empDir    = htmlspecialchars($empresa['direccion'] ?? '');
+    $empTel    = htmlspecialchars($empresa['telefono'] ?? '');
+    $empCorreo = htmlspecialchars($empresa['correo'] ?? '');
+    $empRtn    = htmlspecialchars($empresa['rtn'] ?? '');
+    $empLogo   = EmpresaModel::logoUrl($empresa['logo'] ?? null);
 
     header('Content-Type: text/html; charset=UTF-8');
     ?>
@@ -189,12 +199,14 @@ function generarPDF(array $f): void {
   <!-- ENCABEZADO -->
   <div class="top">
     <div class="logo-block">
-      <img src="../assets/img/VAMER1.png" alt="VAMER" class="logo-img" onerror="this.style.display='none'">
+      <?php if ($empLogo): ?>
+      <img src="<?= $empLogo ?>" alt="<?= $empNombre ?>" class="logo-img" onerror="this.style.display='none'">
+      <?php endif; ?>
       <div>
-        <div class="empresa-datos">VENTAS AMERICA SOCIEDAD DE<br>RESPONSABILIDAD LIMITADA</div>
+        <div class="empresa-datos"><?= $empNombre ?></div>
         <div class="empresa-info">
-          <div>📍 Col. San Sebastián, Calpules,<br>&nbsp;&nbsp;&nbsp;a dos cuadras de CA-13, San Pedro Sula, Cortés.</div>
-          <div>📞 Cel: 9941-8647 &nbsp;|&nbsp; ✉️ vamerhn@gmail.com</div>
+          <?php if ($empDir): ?><div>📍 <?= $empDir ?></div><?php endif; ?>
+          <?php if ($empTel || $empCorreo): ?><div>📞 Cel: <?= $empTel ?><?= $empTel && $empCorreo ? ' &nbsp;|&nbsp; ' : '' ?><?= $empCorreo ? '✉️ ' . $empCorreo : '' ?></div><?php endif; ?>
         </div>
       </div>
     </div>
@@ -207,7 +219,7 @@ function generarPDF(array $f): void {
       </table>
     </div>
   </div>
-  <div style="font-size:11px;font-weight:bold;margin-top:2px">RTN: 05019026315890</div>
+  <?php if ($empRtn): ?><div style="font-size:11px;font-weight:bold;margin-top:2px">RTN: <?= $empRtn ?></div><?php endif; ?>
 
   <!-- DATOS CLIENTE -->
   <div class="cliente-box">

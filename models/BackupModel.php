@@ -9,15 +9,66 @@ class BackupModel {
 
     const SCOPE = 'https://www.googleapis.com/auth/drive.file';
 
+    /** ¿La tabla ya tiene la columna empresa_id? (migración v1). */
+    private static function tieneColEmpresa(string $tabla): bool {
+        static $cache = [];
+        if (!isset($cache[$tabla])) {
+            try {
+                $r = getDB()->query("SHOW COLUMNS FROM `$tabla` LIKE 'empresa_id'")->fetchAll();
+                $cache[$tabla] = !empty($r);
+            } catch (Throwable $e) { $cache[$tabla] = false; }
+        }
+        return $cache[$tabla];
+    }
+
+    /** Carpeta de respaldos de la empresa activa: backups/<vamer|soldymeg>/ */
     public static function dir(): string {
-        $d = __DIR__ . '/../backups/';
+        $d = __DIR__ . '/../backups/' . empresaSlug(empresaActiva()) . '/';
         if (!is_dir($d)) @mkdir($d, 0750, true);
         if (!file_exists($d . '.htaccess')) @file_put_contents($d . '.htaccess', "Require all denied\n<IfModule !mod_authz_core.c>\n  Order allow,deny\n  Deny from all\n</IfModule>\n");
         return $d;
     }
 
+    /** Ruta local de un archivo de respaldo (con fallback a la carpeta vieja backups/). */
+    private static function rutaLocal(string $archivo): string {
+        $f = self::dir() . basename($archivo);
+        if (!is_file($f)) {
+            $legacy = __DIR__ . '/../backups/' . basename($archivo);
+            if (is_file($legacy)) return $legacy;
+        }
+        return $f;
+    }
+
+    /** Actualiza la fila de backup_config de la empresa activa (la crea si no existe). */
+    private static function actualizarConfig(array $set): void {
+        if (self::tieneColEmpresa('backup_config')) {
+            $existe = getDB()->prepare("SELECT 1 FROM backup_config WHERE empresa_id = ? LIMIT 1");
+            $existe->execute([empresaActiva()]);
+            $cols = implode(', ', array_map(fn($c) => "$c = ?", array_keys($set)));
+            if ($existe->fetch()) {
+                getDB()->prepare("UPDATE backup_config SET $cols WHERE empresa_id = ?")
+                    ->execute([...array_values($set), empresaActiva()]);
+            } else {
+                $keys = array_merge(['empresa_id'], array_keys($set));
+                $ph = implode(',', array_fill(0, count($keys), '?'));
+                getDB()->prepare("INSERT INTO backup_config (" . implode(',', $keys) . ") VALUES ($ph)")
+                    ->execute([empresaActiva(), ...array_values($set)]);
+            }
+            return;
+        }
+        $cols = implode(', ', array_map(fn($c) => "$c = ?", array_keys($set)));
+        getDB()->prepare("UPDATE backup_config SET $cols WHERE id = 1")->execute(array_values($set));
+    }
+
     // ── Configuración ────────────────────────────────────────
     public static function config(): array {
+        if (self::tieneColEmpresa('backup_config')) {
+            $st = getDB()->prepare("SELECT * FROM backup_config WHERE empresa_id = ? LIMIT 1");
+            $st->execute([empresaActiva()]);
+            $r = $st->fetch();
+            if ($r) return $r;
+            return ['empresa_id' => empresaActiva(), 'drive_folder_nombre' => 'Respaldos ' . empresaNombre(empresaActiva()), 'subir_auto' => 0, 'retencion_local' => 10];
+        }
         $r = getDB()->query("SELECT * FROM backup_config WHERE id = 1")->fetch();
         return $r ?: ['id' => 1, 'drive_folder_nombre' => 'Respaldos VAMER', 'subir_auto' => 0, 'retencion_local' => 10];
     }
@@ -27,32 +78,56 @@ class BackupModel {
         $secret = trim((string)($d['google_client_secret'] ?? ''));
         if ($secret === '') $secret = $cur['google_client_secret'] ?? null;      // vacío = conservar
         $clientId = trim((string)($d['google_client_id'] ?? ''));
-        $carpeta  = trim((string)($d['drive_folder_nombre'] ?? '')) ?: 'Respaldos VAMER';
+        $carpeta  = trim((string)($d['drive_folder_nombre'] ?? '')) ?: 'Respaldos ' . empresaNombre(empresaActiva());
         $ret = max(1, min(200, (int)($d['retencion_local'] ?? 10)));
         // Si cambia el cliente OAuth o la carpeta, se invalida el id de carpeta guardado
         $folderId = ($carpeta === ($cur['drive_folder_nombre'] ?? '')) ? ($cur['drive_folder_id'] ?? null) : null;
-        getDB()->prepare("UPDATE backup_config SET google_client_id=?, google_client_secret=?, drive_folder_nombre=?, drive_folder_id=?, subir_auto=?, retencion_local=? WHERE id=1")
-            ->execute([$clientId ?: null, $secret, $carpeta, $folderId, !empty($d['subir_auto']) ? 1 : 0, $ret]);
+        self::actualizarConfig([
+            'google_client_id'     => $clientId ?: null,
+            'google_client_secret' => $secret,
+            'drive_folder_nombre'  => $carpeta,
+            'drive_folder_id'      => $folderId,
+            'subir_auto'           => !empty($d['subir_auto']) ? 1 : 0,
+            'retencion_local'      => $ret,
+        ]);
     }
 
     // ── Historial ────────────────────────────────────────────
     public static function listar(): array {
+        if (self::tieneColEmpresa('backup_historial')) {
+            $st = getDB()->prepare("
+                SELECT b.*, u.nombre AS usuario_nombre
+                FROM backup_historial b LEFT JOIN usuarios u ON u.id_usuario = b.usuario_id
+                WHERE b.empresa_id = ?
+                ORDER BY b.fecha DESC, b.id_backup DESC LIMIT 200");
+            $st->execute([empresaActiva()]);
+            return $st->fetchAll();
+        }
         return getDB()->query("
             SELECT b.*, u.nombre AS usuario_nombre
             FROM backup_historial b LEFT JOIN usuarios u ON u.id_usuario = b.usuario_id
             ORDER BY b.fecha DESC, b.id_backup DESC LIMIT 200")->fetchAll();
     }
     public static function obtener(int $id): ?array {
+        if (self::tieneColEmpresa('backup_historial')) {
+            $st = getDB()->prepare("SELECT * FROM backup_historial WHERE id_backup = ? AND empresa_id = ?");
+            $st->execute([$id, empresaActiva()]);
+            return $st->fetch() ?: null;
+        }
         $st = getDB()->prepare("SELECT * FROM backup_historial WHERE id_backup = ?"); $st->execute([$id]);
         return $st->fetch() ?: null;
     }
-    public static function rutaArchivo(array $b): string { return self::dir() . basename($b['archivo']); }
+    public static function rutaArchivo(array $b): string { return self::rutaLocal($b['archivo']); }
 
     public static function eliminar(int $id): void {
         $b = self::obtener($id); if (!$b) throw new Exception('Respaldo no encontrado.');
-        $f = self::rutaArchivo($b);
+        $f = self::rutaLocal($b['archivo']);
         if (is_file($f)) @unlink($f);
-        getDB()->prepare("DELETE FROM backup_historial WHERE id_backup = ?")->execute([$id]);
+        if (self::tieneColEmpresa('backup_historial')) {
+            getDB()->prepare("DELETE FROM backup_historial WHERE id_backup = ? AND empresa_id = ?")->execute([$id, empresaActiva()]);
+        } else {
+            getDB()->prepare("DELETE FROM backup_historial WHERE id_backup = ?")->execute([$id]);
+        }
     }
 
     // ── Respaldo ─────────────────────────────────────────────
@@ -60,7 +135,7 @@ class BackupModel {
         @set_time_limit(0); @ignore_user_abort(true); @ini_set('memory_limit', '512M');
         $pdo = getDB();
         $gz  = function_exists('gzopen');
-        $nombre = 'vamer_backup_' . date('Ymd_His') . '.sql' . ($gz ? '.gz' : '');
+        $nombre = empresaSlug(empresaActiva()) . '_backup_' . date('Ymd_His') . '.sql' . ($gz ? '.gz' : '');
         $ruta = self::dir() . $nombre;
         $h = $gz ? @gzopen($ruta, 'wb6') : @fopen($ruta, 'wb');
         if (!$h) throw new Exception('No se pudo crear el archivo en la carpeta backups/ (revisa permisos de escritura).');
@@ -69,7 +144,7 @@ class BackupModel {
         $tablas = 0; $filas = 0;
         try {
             $db = DB_NAME;
-            $w("-- ============================================================\n-- Respaldo completo de `$db`\n-- Generado: " . date('Y-m-d H:i:s') . "\n-- Sistema Administrativo VAMER\n-- ============================================================\n\n");
+            $w("-- ============================================================\n-- Respaldo completo de `$db`\n-- Generado: " . date('Y-m-d H:i:s') . "\n-- Sistema Administrativo " . empresaNombre(empresaActiva()) . "\n-- ============================================================\n\n");
             $w("SET NAMES utf8mb4;\nSET FOREIGN_KEY_CHECKS=0;\nSET UNIQUE_CHECKS=0;\nSET SQL_MODE='NO_AUTO_VALUE_ON_ZERO';\nSET time_zone='+00:00';\n\n");
 
             $objetos = $pdo->query("SHOW FULL TABLES")->fetchAll(PDO::FETCH_NUM);
@@ -118,8 +193,13 @@ class BackupModel {
 
     private static function registrar(string $archivo, int $tam, int $tablas, int $filas, string $tipo, string $estado, ?string $msg, bool $local, ?int $uid): int {
         $pdo = getDB();
-        $pdo->prepare("INSERT INTO backup_historial (archivo, tamano, tablas, filas, tipo, estado, mensaje, local_existe, usuario_id) VALUES (?,?,?,?,?,?,?,?,?)")
-            ->execute([$archivo, $tam, $tablas, $filas, $tipo, $estado, $msg, $local ? 1 : 0, $uid]);
+        if (self::tieneColEmpresa('backup_historial')) {
+            $pdo->prepare("INSERT INTO backup_historial (archivo, tamano, tablas, filas, tipo, estado, mensaje, local_existe, usuario_id, empresa_id) VALUES (?,?,?,?,?,?,?,?,?,?)")
+                ->execute([$archivo, $tam, $tablas, $filas, $tipo, $estado, $msg, $local ? 1 : 0, $uid, empresaActiva()]);
+        } else {
+            $pdo->prepare("INSERT INTO backup_historial (archivo, tamano, tablas, filas, tipo, estado, mensaje, local_existe, usuario_id) VALUES (?,?,?,?,?,?,?,?,?)")
+                ->execute([$archivo, $tam, $tablas, $filas, $tipo, $estado, $msg, $local ? 1 : 0, $uid]);
+        }
         return (int)$pdo->lastInsertId();
     }
 
@@ -185,11 +265,21 @@ class BackupModel {
     public static function limpiarLocales(): void {
         $n = max(1, (int)(self::config()['retencion_local'] ?? 10));
         $pdo = getDB();
-        $ids = $pdo->query("SELECT id_backup, archivo FROM backup_historial WHERE local_existe = 1 AND estado = 'ok' ORDER BY fecha DESC, id_backup DESC")->fetchAll();
+        if (self::tieneColEmpresa('backup_historial')) {
+            $st = $pdo->prepare("SELECT id_backup, archivo FROM backup_historial WHERE local_existe = 1 AND estado = 'ok' AND empresa_id = ? ORDER BY fecha DESC, id_backup DESC");
+            $st->execute([empresaActiva()]);
+            $ids = $st->fetchAll();
+        } else {
+            $ids = $pdo->query("SELECT id_backup, archivo FROM backup_historial WHERE local_existe = 1 AND estado = 'ok' ORDER BY fecha DESC, id_backup DESC")->fetchAll();
+        }
         foreach (array_slice($ids, $n) as $b) {
-            $f = self::dir() . basename($b['archivo']);
+            $f = self::rutaLocal($b['archivo']);
             if (is_file($f)) @unlink($f);
-            $pdo->prepare("UPDATE backup_historial SET local_existe = 0 WHERE id_backup = ?")->execute([$b['id_backup']]);
+            if (self::tieneColEmpresa('backup_historial')) {
+                $pdo->prepare("UPDATE backup_historial SET local_existe = 0 WHERE id_backup = ? AND empresa_id = ?")->execute([$b['id_backup'], empresaActiva()]);
+            } else {
+                $pdo->prepare("UPDATE backup_historial SET local_existe = 0 WHERE id_backup = ?")->execute([$b['id_backup']]);
+            }
         }
     }
 
@@ -242,11 +332,11 @@ class BackupModel {
         $email = null;
         $a = self::http('GET', 'https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)', ['Authorization: Bearer ' . $r['json']['access_token']]);
         if ($a['code'] === 200) $email = $a['json']['user']['emailAddress'] ?? null;
-        getDB()->prepare("UPDATE backup_config SET google_refresh_token = ?, google_email = ?, drive_folder_id = NULL WHERE id = 1")->execute([$r['json']['refresh_token'], $email]);
+        self::actualizarConfig(['google_refresh_token' => $r['json']['refresh_token'], 'google_email' => $email, 'drive_folder_id' => null]);
     }
 
     public static function desconectar(): void {
-        getDB()->prepare("UPDATE backup_config SET google_refresh_token = NULL, google_email = NULL, drive_folder_id = NULL WHERE id = 1")->execute();
+        self::actualizarConfig(['google_refresh_token' => null, 'google_email' => null, 'drive_folder_id' => null]);
     }
 
     private static function accessToken(array $cfg): string {
@@ -264,7 +354,7 @@ class BackupModel {
             $r = self::http('GET', 'https://www.googleapis.com/drive/v3/files/' . rawurlencode($cfg['drive_folder_id']) . '?fields=id,trashed', $auth);
             if ($r['code'] === 200 && empty($r['json']['trashed'])) return $cfg['drive_folder_id'];
         }
-        $nombre = $cfg['drive_folder_nombre'] ?: 'Respaldos VAMER';
+        $nombre = $cfg['drive_folder_nombre'] ?: 'Respaldos ' . empresaNombre(empresaActiva());
         $q = "name = '" . str_replace(["\\", "'"], ["\\\\", "\\'"], $nombre) . "' and mimeType = 'application/vnd.google-apps.folder' and trashed = false";
         $r = self::http('GET', 'https://www.googleapis.com/drive/v3/files?' . http_build_query(['q' => $q, 'fields' => 'files(id)', 'pageSize' => 1]), $auth);
         $id = ($r['code'] === 200) ? ($r['json']['files'][0]['id'] ?? null) : null;
@@ -274,7 +364,7 @@ class BackupModel {
             if ($r['code'] !== 200 || empty($r['json']['id'])) throw new Exception('No se pudo crear la carpeta en Drive (' . self::errorGoogle($r) . ').');
             $id = $r['json']['id'];
         }
-        getDB()->prepare("UPDATE backup_config SET drive_folder_id = ? WHERE id = 1")->execute([$id]);
+        self::actualizarConfig(['drive_folder_id' => $id]);
         return $id;
     }
 
@@ -294,7 +384,7 @@ class BackupModel {
         $r = self::http('POST', 'https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id', [
             'Authorization: Bearer ' . $token, 'Content-Type: application/json; charset=UTF-8',
             'X-Upload-Content-Type: ' . $mime, 'X-Upload-Content-Length: ' . $size,
-        ], json_encode(['name' => $b['archivo'], 'parents' => [$folder], 'description' => 'Respaldo base de datos VAMER']));
+        ], json_encode(['name' => $b['archivo'], 'parents' => [$folder], 'description' => 'Respaldo base de datos ' . empresaNombre(empresaActiva())]));
         $url = $r['headers']['location'] ?? '';
         if ($r['code'] !== 200 || !$url) throw new Exception('No se pudo iniciar la subida a Drive (' . self::errorGoogle($r) . ').');
 

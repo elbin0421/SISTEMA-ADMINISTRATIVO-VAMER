@@ -34,7 +34,8 @@ function periodo(): void {
     $hoy   = fechaOk($_GET['hoy'] ?? '') ? $_GET['hoy'] : date('Y-m-d');
     if (!fechaOk($desde) || !fechaOk($hasta) || $hasta < $desde) { responder(400, ['error' => 'Rango de fechas inválido']); return; }
     if ((strtotime($hasta) - strtotime($desde)) / 86400 > 62)    { responder(400, ['error' => 'El rango máximo es de 2 meses']); return; }
-    responder(200, ['ok' => true, 'data' => MarcacionModel::periodo($desde, $hasta, $hoy, (int)($_GET['empresa_id'] ?? 0), (int)($_GET['departamento_id'] ?? 0))]);
+    // MULTIEMPRESA: nunca se lee empresa_id de la petición; siempre la activa.
+    responder(200, ['ok' => true, 'data' => MarcacionModel::periodo($desde, $hasta, $hoy, empresaActiva(), (int)($_GET['departamento_id'] ?? 0))]);
 }
 
 function escribir(array $sesion, string $permiso, callable $fn): void {

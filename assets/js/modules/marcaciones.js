@@ -58,9 +58,9 @@ function mcRango() {
 async function mcCargar() {
   document.getElementById('mcGrid').innerHTML = '<p class="loading">Cargando...</p>';
   const { desde, hasta } = mcRango();
-  const emp = document.getElementById('mcEmpresa').value, dep = document.getElementById('mcDepto').value;
+  const dep = document.getElementById('mcDepto').value;
   const r = await api(`controllers/MarcacionesController.php?action=periodo&desde=${desde}&hasta=${hasta}&hoy=${mcHoy()}` +
-    (emp ? `&empresa_id=${emp}` : '') + (dep ? `&departamento_id=${dep}` : ''));
+    (dep ? `&departamento_id=${dep}` : ''));
   if (!r.ok) { document.getElementById('mcGrid').innerHTML = `<p style="color:var(--danger)">${mcEsc(r.data.error || 'Error al cargar la asistencia.')}</p>`; return; }
   mcData = r.data.data;
   // Día seleccionado: el último día laborable transcurrido dentro del período
@@ -245,8 +245,8 @@ function mcRenderSel() {
 
 // ── Registrar / corregir marca ───────────────────────────
 function mcEmpsModal() {
-  const emp = mcMarcaModo === 'nueva' ? document.getElementById('mcMarcaEmpresa').value : '';
-  return (mcCatalogos?.empleados || []).filter(e => !emp || e.empresa_id == emp);
+  // La empresa activa ya la filtra el servidor; aquí van todos.
+  return (mcCatalogos?.empleados || []);
 }
 function mcFiltroEmpresa() { document.getElementById('mcMarcaBuscar').focus(); mcBuscarEmp(); }
 
@@ -304,7 +304,6 @@ function mcAbrirMarca() {
   document.getElementById('mcMarcaBuscar').disabled = false; document.getElementById('mcMarcaFecha').disabled = false;
   document.getElementById('mcMarcaEmp').value = ''; document.getElementById('mcMarcaBuscar').value = '';
   mcMarcaSel = []; mcRenderChips(); document.getElementById('mcMarcaMulti').style.display = ''; document.getElementById('mcMarcaSobre').checked = false;
-  document.getElementById('mcMarcaEmpresa').value = document.getElementById('mcEmpresa').value;
   document.getElementById('mcMarcaBuscar').placeholder = '🔍 Buscar y agregar empleados...';
   document.getElementById('mcMarcaFecha').value = mcHoy();
   document.getElementById('mcMarcaEntrada').value = ''; document.getElementById('mcMarcaSalida').value = '';
@@ -492,7 +491,7 @@ function mcImprimir() {
 const MC_SYNC_ACC = { nuevo: 'Nuevo', actualiza: 'Actualiza', igual: 'Ya enviado', en_planilla: 'En planilla', manual: 'Ya existe (manual)' };
 function mcSyncBody(aplicar) {
   const { desde, hasta } = mcRango();
-  return { desde, hasta, hoy: mcHoy(), empresa_id: +document.getElementById('mcEmpresa').value || 0, departamento_id: +document.getElementById('mcDepto').value || 0,
+  return { desde, hasta, hoy: mcHoy(), departamento_id: +document.getElementById('mcDepto').value || 0,
     incluir_extra: document.getElementById('mcSyncExtra').checked, incluir_faltas: document.getElementById('mcSyncFaltas').checked,
     min_extra_minimo: +document.getElementById('mcSyncMin').value || 30, aplicar };
 }

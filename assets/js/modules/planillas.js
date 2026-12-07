@@ -160,7 +160,6 @@ async function abrirModalEmpleado() {
    'empPuesto','empBanco','empCuenta','empIHSS','empRAP'].forEach(id => document.getElementById(id).value='');
   document.getElementById('empSalario').value        = '';
   document.getElementById('empUbicacion').value      = 'SOLDYMEG';
-  document.getElementById('empEmpresaId').value      = '1';
   document.getElementById('empSeguro').value         = SEGURO_POR_UBICACION['SOLDYMEG'];
   document.getElementById('empContrato').value       = 'tiempo_completo';
   document.getElementById('empFechaIngreso').value   = new Date().toISOString().slice(0,10);
@@ -182,7 +181,6 @@ async function editarEmpleado(id) {
   document.getElementById('empNombres').value   = e.nombres || '';
   document.getElementById('empApellidos').value = e.apellidos || '';
   document.getElementById('empUbicacion').value      = e.ubicacion  || 'SOLDYMEG';
-  document.getElementById('empEmpresaId').value      = e.empresa_id || '1';
   document.getElementById('empIdentidad').value      = e.identidad  || '';
   document.getElementById('empTelefono').value       = e.telefono   || '';
   document.getElementById('empCorreo').value         = e.correo     || '';
@@ -216,7 +214,6 @@ async function guardarEmpleado() {
     nombres,
     apellidos,
     ubicacion:       document.getElementById('empUbicacion').value,
-    empresa_id:      document.getElementById('empEmpresaId')?.value || null,
     departamento_id: document.getElementById('empDepartamento').value || null,
     identidad:       document.getElementById('empIdentidad').value.trim(),
     telefono:        document.getElementById('empTelefono').value.trim(),
@@ -267,8 +264,8 @@ function selQuincena(q) {
 
 async function cargarPlanillas() {
   document.getElementById('tablaPlanillas').innerHTML = '<p class="loading">Cargando...</p>';
-  const empId = document.getElementById('planFiltroEmpresaLista')?.value || '';
-  const r = await api('controllers/PlanillaController.php?action=listar' + (empId ? '&empresa_id='+empId : ''));
+  // Sin filtro de empresa en la URL: el servidor usa la empresa activa de la sesión.
+  const r = await api('controllers/PlanillaController.php?action=listar');
   if (!r.ok) { document.getElementById('tablaPlanillas').innerHTML = '<p style="color:var(--danger)">Error.</p>'; return; }
   planillasData = (r.data.data || []).filter(p => p.quincena !== 'catorceavo' && p.quincena !== 'aguinaldo');
   if (planillasData.length) {
@@ -329,8 +326,6 @@ function abrirModalGenerarPlanilla() {
   document.getElementById('planObs').value       = '';
   document.getElementById('planPreview').style.display = 'none';
   document.getElementById('errPlanilla').style.display = 'none';
-  const filtroEmp = document.getElementById('planFiltroEmpresa');
-  if (filtroEmp) filtroEmp.value = '';
   document.getElementById('planExtrasWrap').innerHTML =
     '<p style="color:var(--muted);font-size:13px">Haz clic en "Cargar empleados" para ver la tabla de ajustes.</p>';
   planEmpleadosExtras = [];
@@ -407,8 +402,7 @@ function bannerRecibosPlanilla() {
 }
 
 async function cargarExtrasEmpleados() {
-  const empresaId = document.getElementById('planFiltroEmpresa')?.value || '';
-  const url = 'controllers/EmpleadoController.php?action=listar&estado=activo' + (empresaId ? `&empresa_id=${empresaId}` : '');
+  const url = 'controllers/EmpleadoController.php?action=listar&estado=activo';
   const r = await api(url);
   if (!r.ok) { toast('Error cargando empleados.','error'); return; }
   planEmpleadosExtras = r.data.data.map(e => ({
@@ -427,12 +421,12 @@ async function cargarExtrasEmpleados() {
   }));
   // Recibos pendientes hasta el fin de la quincena
   planRecibosIds = []; planRecibosInfo = []; planAsistIds = []; planAsistInfo = [];
-  const ra = await api(`controllers/PlanillaController.php?action=asistencia_pendiente&hasta=${planFinQuincena()}${empresaId ? '&empresa_id='+empresaId : ''}`);
+  const ra = await api(`controllers/PlanillaController.php?action=asistencia_pendiente&hasta=${planFinQuincena()}`);
   if (ra.ok && ra.data.data.length) {
     aplicarAsistenciaAExtras(ra.data.data);
     if (planAsistIds.length) toast(`${planAsistIds.length} registro(s) de tiempo extra/faltas incluido(s).`);
   }
-  const rr = await api(`controllers/PlanillaController.php?action=recibos_pendientes&quincena=${planQuincenaSeleccionada}&hasta=${planFinQuincena()}${empresaId ? '&empresa_id='+empresaId : ''}`);
+  const rr = await api(`controllers/PlanillaController.php?action=recibos_pendientes&quincena=${planQuincenaSeleccionada}&hasta=${planFinQuincena()}`);
   if (rr.ok && rr.data.data.length) {
     aplicarRecibosAExtras(rr.data.data);
     if (planRecibosIds.length) toast(`${planRecibosIds.length} recibo(s) incluido(s) en la planilla.`);
@@ -537,8 +531,7 @@ async function previsualizarPlanilla() {
   const mes      = document.getElementById('planMes').value;
   const anio     = document.getElementById('planAnio').value;
   const quincena = planQuincenaSeleccionada;
-  const empId = document.getElementById('planFiltroEmpresa')?.value || '';
-  const r = await api(`controllers/PlanillaController.php?action=previsualizar&mes=${mes}&anio=${anio}&quincena=${quincena}${empId?'&empresa_id='+empId:''}`);
+  const r = await api(`controllers/PlanillaController.php?action=previsualizar&mes=${mes}&anio=${anio}&quincena=${quincena}`);
 
   if (!r.ok) { toast(r.data.error||'Error.','error'); return; }
   const t = r.data.data.totales;
@@ -630,9 +623,6 @@ async function editarPlanilla(id) {
   document.getElementById('planAnio').value      = p.periodo_anio;
   document.getElementById('planFechaPago').value = p.fecha_pago;
   document.getElementById('planObs').value       = p.observaciones || '';
-  const filtroEmpEdit = document.getElementById('planFiltroEmpresa');
-  if (filtroEmpEdit) filtroEmpEdit.value = p.empresa_id || '';
-
   // Reconstruir extras desde detalle guardado — PRESERVANDO todos los valores
   planEmpleadosExtras = (p.detalle || []).map(d => ({
     empleado_id:    d.empleado_id,
@@ -683,7 +673,6 @@ async function confirmarGenerarPlanilla() {
     excluir_id:   editandoId,
     recibos_ids:  planRecibosIds,
     asistencia_ids: planAsistIds,
-    empresa_id:   document.getElementById('planFiltroEmpresa')?.value || 0,
     extras:       planEmpleadosExtras.map(e => ({
       empleado_id:    e.empleado_id,
       seguro_privado: e.seguro_privado || 0,
@@ -798,15 +787,12 @@ function abrirModalGenerarEspecial() {
   if (document.getElementById('espExtrasWrap')) document.getElementById('espExtrasWrap').innerHTML =
     '<p style="color:var(--muted);font-size:13px">Haz clic en "Cargar empleados".</p>';
   if (document.getElementById('tituloEspecial')) document.getElementById('tituloEspecial').textContent = '📋 Generar Planilla Especial';
-  const espEmpSel = document.getElementById('espFiltroEmpresa');
-  if (espEmpSel) espEmpSel.value = '0';
   actualizarInfoPeriodo();
   abrirModal('modalGenerarEspecial');
 }
 
 async function cargarEmpEspeciales() {
-  const espEmpId = document.getElementById('espFiltroEmpresa')?.value || '';
-  const url = 'controllers/EmpleadoController.php?action=listar&estado=activo' + (espEmpId && espEmpId!=='0' ? '&empresa_id='+espEmpId : '');
+  const url = 'controllers/EmpleadoController.php?action=listar&estado=activo';
   const r = await api(url);
   if (!r.ok) { toast('Error cargando empleados.','error'); return; }
   espEmpleados = (r.data.data||[]).map(e => ({
@@ -879,9 +865,8 @@ async function confirmarGenerarEspecial() {
   const anio=parseInt(document.getElementById('espAnio')?.value||0);
   if(!anio){errEl.textContent='Selecciona el año.';errEl.style.display='block';return;}
   const excluidos=espEmpleados.filter(e=>e.excluido).map(e=>e.empleado_id);
-  const espEmpId = document.getElementById('espFiltroEmpresa')?.value || 0;
   const body={tipo:espTipoSeleccionado,anio,fecha_pago:document.getElementById('espFechaPago').value,
-    observaciones:document.getElementById('espObs').value.trim(),excluidos,excluir_id:_espEditandoId||0,empresa_id:+espEmpId||0};
+    observaciones:document.getElementById('espObs').value.trim(),excluidos,excluir_id:_espEditandoId||0};
   const r=await api('controllers/PlanillaEspecialController.php?action=generar',{method:'POST',body:JSON.stringify(body)});
   if(r.ok){
     cerrarModal('modalGenerarEspecial');
@@ -894,8 +879,7 @@ async function cargarEspeciales() {
   const el=document.getElementById('tablaEspeciales');
   if(!el) return;
   el.innerHTML='<p class="loading">Cargando...</p>';
-  const empEspId = document.getElementById('planFiltroEmpresaEsp')?.value || '';
-  const r=await api('controllers/PlanillaEspecialController.php?action=listar' + (empEspId ? '&empresa_id='+empEspId : ''));
+  const r=await api('controllers/PlanillaEspecialController.php?action=listar');
   if(!r.ok){el.innerHTML='<p style="color:var(--danger)">Error.</p>';return;}
   especialesData=(r.data.data||[]).filter(p=>p.quincena==='catorceavo'||p.quincena==='aguinaldo');
   const cat14=especialesData.find(p=>p.quincena==='catorceavo');
@@ -953,8 +937,6 @@ async function editarEspecial(id) {
   const p = r.data.data;
   espTipoSeleccionado = p.quincena || 'catorceavo';
   _espEditandoId      = id;
-  const espEmpSelEdit = document.getElementById('espFiltroEmpresa');
-  if (espEmpSelEdit) espEmpSelEdit.value = p.empresa_id || '0';
   document.querySelectorAll('.especial-tipo-btn').forEach(el => {
     el.style.borderColor = el.dataset.tipo===espTipoSeleccionado ? 'var(--accent)' : 'var(--border)';
     el.style.background  = el.dataset.tipo===espTipoSeleccionado ? 'rgba(232,160,32,.12)' : '';
@@ -1038,9 +1020,8 @@ function initResumenMensual() {
 
 async function cargarResumenMensual() {
   const mes = document.getElementById('resMes').value, anio = document.getElementById('resAnio').value;
-  const emp = document.getElementById('resEmpresa').value;
   document.getElementById('tablaResumenMensual').innerHTML = '<p class="loading">Cargando...</p>';
-  const r = await api(`controllers/PlanillaController.php?action=resumen_mensual&mes=${mes}&anio=${anio}${emp ? '&empresa_id=' + emp : ''}`);
+  const r = await api(`controllers/PlanillaController.php?action=resumen_mensual&mes=${mes}&anio=${anio}`);
   if (!r.ok) { document.getElementById('tablaResumenMensual').innerHTML = `<p style="color:var(--danger)">${r.data.error || 'Error al cargar el resumen.'}</p>`; return; }
   resumenMensualData = { mes: +mes, anio: +anio, ...r.data.data };
   renderResumenMensual();
@@ -1083,8 +1064,14 @@ function renderResumenMensual() {
 }
 
 function _resumenEmpresaTxt() {
+  // El resumen es siempre de la empresa activa; el select solo la muestra.
   const sel = document.getElementById('resEmpresa');
-  return sel.value ? sel.options[sel.selectedIndex].text : 'SOLDYMEG / VAMER';
+  if (sel && sel.options[sel.selectedIndex]) return sel.options[sel.selectedIndex].text;
+  return localStorage.getItem('sm_empresa_nombre') || 'VAMER';
+}
+
+function _nombreComercialActivo() {
+  return (localStorage.getItem('sm_empresa_nombre') || 'VAMER') === 'SOLDYMEG' ? 'SOLDYMEG' : 'VENTAS AMERICA S. DE R.L';
 }
 
 function exportarResumenMensualExcel() {
@@ -1130,7 +1117,7 @@ function exportarResumenMensualPDF() {
     @media print{@page{size:landscape;margin:8mm}}
   </style></head><body>
   <h2>RESUMEN MENSUAL DE PLANILLA</h2>
-  <p class="sub">VENTAS AMERICA S. DE R.L — ${_resumenEmpresaTxt()} · ${MESES_RESUMEN[d.mes]} ${d.anio} (1ra + 2da quincena)</p>
+  <p class="sub">${_nombreComercialActivo()} — ${_resumenEmpresaTxt()} · ${MESES_RESUMEN[d.mes]} ${d.anio} (1ra + 2da quincena)</p>
   <table><thead><tr><th>No.</th><th>Empleado</th><th>Salario base</th><th>H. Extra</th><th>Monto H. Extra</th><th>Viáticos</th><th>Días fal.</th><th>Desc. faltas</th>
     <th>Seguro</th><th>Abono préstamo</th><th>Abono vale</th><th>Total deducc.</th><th>Neto 1ra</th><th>Neto 2da</th><th>NETO MES</th></tr></thead>
   <tbody>${filas}</tbody>

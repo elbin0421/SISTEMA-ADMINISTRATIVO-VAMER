@@ -11,7 +11,7 @@
       <div id="mcMarcaSug" style="display:none;background:var(--surface,var(--bg));border:1px solid var(--border);border-radius:6px;margin-top:2px;max-height:180px;overflow-y:auto"></div>
       <div id="mcMarcaMulti">
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center">
-          <select id="mcMarcaEmpresa" style="flex:1;min-width:130px" onchange="mcFiltroEmpresa()"><option value="">Empresa: Todas</option><option value="1">SOLDYMEG</option><option value="2">VAMER</option></select>
+          <select id="mcMarcaEmpresa" style="flex:1;min-width:130px" disabled title="Empresa activa (se cambia con el selector del menú)"><option value=""><?= htmlspecialchars($sesion['empresa_nombre'] ?? 'VAMER') ?></option></select>
           <select id="mcMarcaDepto" style="flex:1;min-width:140px" onchange="mcAgregarDepto()"><option value="">+ Agregar departamento…</option></select>
           <button type="button" class="btn btn-sm btn-secondary" onclick="mcAgregarTodos()">+ Todos</button>
           <button type="button" class="btn btn-sm btn-secondary" onclick="mcLimpiarSel()">Limpiar</button>

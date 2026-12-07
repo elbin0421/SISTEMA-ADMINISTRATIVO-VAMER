@@ -52,7 +52,7 @@ class FacturacionService {
         // Actualizar estado de factura
         $nuevo_pagado = $ya_pagado + (float)$datos['monto'];
         if ($nuevo_pagado >= (float)$factura['total'] - 0.01) {
-            getDB()->prepare("UPDATE facturas SET estado='pagada' WHERE id_factura=?")
+            getDB()->prepare("UPDATE facturas SET estado='pagada' WHERE id_factura=? AND " . filtroEmpresa())
                    ->execute([$factura_id]);
         }
 
@@ -103,7 +103,7 @@ class FacturacionService {
                 throw new Exception("Cotización {$cot['numero_cotizacion']} no está aprobada.");
             if ($bloq = CotizacionModel::bloqueoFacturacion($cid)) throw new Exception($bloq);
             // Verificar que no tenga factura activa
-            $chk = $pdo->prepare("SELECT id_factura FROM facturas WHERE cotizacion_id=? AND estado!='anulada' LIMIT 1");
+            $chk = $pdo->prepare("SELECT id_factura FROM facturas WHERE cotizacion_id=? AND estado!='anulada' AND " . filtroEmpresa() . " LIMIT 1");
             $chk->execute([$cid]);
             if ($chk->fetch())
                 throw new Exception("La cotización {$cot['numero_cotizacion']} ya fue facturada.");
@@ -132,10 +132,10 @@ class FacturacionService {
         try {
             $pdo->prepare("
                 INSERT INTO facturas
-                  (numero_factura, cai_id, cliente_id, cotizacion_id, orden_id,
+                  (empresa_id, numero_factura, cai_id, cliente_id, cotizacion_id, orden_id,
                    usuario_id, fecha, subtotal, isv, total,
                    metodo_pago, referencia_pago, observaciones, estado)
-                VALUES (?,?,?,?,?,?,CURDATE(),?,?,?,?,?,?,?)
+                VALUES (" . empresaActiva() . ",?,?,?,?,?,?,CURDATE(),?,?,?,?,?,?,?)
             ")->execute([
                 $numero, $cai['id_cai'], $cliente_id,
                 $cotizacion_ids[0],  // cotizacion principal (primera)
@@ -153,15 +153,15 @@ class FacturacionService {
             $seq2     = (int)end($partes2) + 1;
             $prefijo2 = implode('-', array_slice($partes2, 0, 3));
             $siguiente = $prefijo2 . '-' . str_pad($seq2, 8, '0', STR_PAD_LEFT);
-            $pdo->prepare("UPDATE cai_facturacion SET correlativo_actual=? WHERE id_cai=?")
+            $pdo->prepare("UPDATE cai_facturacion SET correlativo_actual=? WHERE id_cai=? AND " . filtroEmpresa())
                 ->execute([$siguiente, $cai['id_cai']]);
 
             // Copiar ítems de todas las cotizaciones + marcar facturadas
             $insItem = $pdo->prepare("
                 INSERT INTO detalle_factura
-                  (factura_id, tipo, descripcion, cantidad, precio_unitario,
+                  (empresa_id, factura_id, tipo, descripcion, cantidad, precio_unitario,
                    subtotal_base, subtotal_final)
-                VALUES (?,?,?,?,?,?,?)
+                VALUES (" . empresaActiva() . ",?,?,?,?,?,?,?)
             ");
             foreach ($cotizaciones as $cot) {
                 // $cot['detalle'] viene de CotizacionModel::obtener()
@@ -177,15 +177,15 @@ class FacturacionService {
                     ]);
                 }
                 // Marcar cotización como facturada
-                $pdo->prepare("UPDATE cotizaciones SET estado='facturada' WHERE id_cotizacion=?")
+                $pdo->prepare("UPDATE cotizaciones SET estado='facturada' WHERE id_cotizacion=? AND " . filtroEmpresa())
                     ->execute([$cot['id_cotizacion']]);
-                $pdo->prepare("UPDATE ordenes_trabajo SET estado='facturada' WHERE cotizacion_origen_id=? AND estado IN ('finalizada','cotizado')")
+                $pdo->prepare("UPDATE ordenes_trabajo SET estado='facturada' WHERE cotizacion_origen_id=? AND estado IN ('finalizada','cotizado') AND " . filtroEmpresa())
                     ->execute([$cot['id_cotizacion']]);
             }
 
             // Si es contado, marcar como pagada
             if (($opciones['metodo_pago'] ?? '') !== 'credito') {
-                $pdo->prepare("UPDATE facturas SET estado='pagada' WHERE id_factura=?")
+                $pdo->prepare("UPDATE facturas SET estado='pagada' WHERE id_factura=? AND " . filtroEmpresa())
                     ->execute([$factura_id]);
             }
 

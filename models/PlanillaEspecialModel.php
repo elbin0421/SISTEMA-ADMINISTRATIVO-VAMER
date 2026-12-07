@@ -37,6 +37,8 @@ class PlanillaEspecialModel {
     }
 
     public static function previsualizar(string $tipo, int $anio_pago, array $excluidos = [], int $empresa_id = 0): array {
+        // MULTIEMPRESA: 0 nunca significa "todas"; siempre la empresa activa.
+        $empresa_id = $empresa_id ?: empresaActiva();
         $empleados = EmpleadoModel::listar('activo', '', $empresa_id);
         $detalle   = [];
         foreach ($empleados as $emp) {
@@ -49,17 +51,19 @@ class PlanillaEspecialModel {
 
     public static function generar(string $tipo, int $anio_pago, string $fecha_pago, string $observaciones, array $excluidos, int $usuario_id, int $excluirId = 0, int $empresa_id = 0): int {
         $pdo = getDB();
+        // MULTIEMPRESA: la planilla siempre es de la empresa activa.
+        $empresa_id = $empresa_id ?: empresaActiva();
 
         // Si es edición: eliminar la anterior ANTES de chequear duplicado e insertar
+        // (solo si es de la empresa activa).
         if ($excluirId > 0) {
-            $pdo->prepare("DELETE FROM detalle_planilla WHERE planilla_id=?")->execute([$excluirId]);
-            $pdo->prepare("DELETE FROM planillas WHERE id_planilla=?")->execute([$excluirId]);
+            $pdo->prepare("DELETE FROM detalle_planilla WHERE planilla_id=? AND EXISTS (SELECT 1 FROM planillas WHERE id_planilla=? AND empresa_id=?)")->execute([$excluirId, $excluirId, $empresa_id]);
+            $pdo->prepare("DELETE FROM planillas WHERE id_planilla=? AND empresa_id=?")->execute([$excluirId, $empresa_id]);
         }
 
         // Verificar duplicado (ya sin el registro eliminado)
-        $sql    = "SELECT id_planilla FROM planillas WHERE quincena=? AND periodo_anio=? AND periodo_mes=?";
-        $params = [$tipo, $anio_pago, $tipo==='catorceavo' ? 6 : 12];
-        if ($empresa_id) { $sql .= " AND empresa_id=?"; $params[] = $empresa_id; }
+        $sql    = "SELECT id_planilla FROM planillas WHERE quincena=? AND periodo_anio=? AND periodo_mes=? AND empresa_id=?";
+        $params = [$tipo, $anio_pago, $tipo==='catorceavo' ? 6 : 12, $empresa_id];
         $chk = $pdo->prepare($sql); $chk->execute($params);
         if ($chk->fetch()) {
             $label = $tipo==='catorceavo' ? 'Catorceavo' : 'Aguinaldo';
@@ -81,7 +85,7 @@ class PlanillaEspecialModel {
         $pdo->beginTransaction();
         try {
             $pdo->prepare("INSERT INTO planillas (periodo_mes,periodo_anio,quincena,fecha_pago,total_salarios,total_ihss_emp,total_ihss_pat,total_rap,total_isr,total_seguro,total_deducciones,total_neto,observaciones,estado,usuario_id,empresa_id) VALUES (?,?,?,?,?,0,0,0,0,0,?,?,?,'borrador',?,?)")
-                ->execute([$mes_pago,$anio_pago,$tipo,$fecha_pago,$totales['total_salarios'],0,$totales['total_neto'],$observaciones,$usuario_id,$empresa_id?:null]);
+                ->execute([$mes_pago,$anio_pago,$tipo,$fecha_pago,$totales['total_salarios'],0,$totales['total_neto'],$observaciones,$usuario_id,$empresa_id]);
             $planilla_id = (int)$pdo->lastInsertId();
             $ins = $pdo->prepare("INSERT INTO detalle_planilla (planilla_id,empleado_id,salario_base,horas_extra,monto_horas_extra,dias_faltados,monto_dias_faltados,ihss_empleado,ihss_patronal,rap_empleado,isr_mensual,seguro_privado,aplicar_seguro,abono_prestamo,abono_vale,otras_deducciones,total_deducciones,salario_neto,vacaciones_acum,decimo_acum,observaciones) VALUES (?,?,?,0,0,0,0,0,0,0,0,0,0,0,0,0,0,?,0,0,?)");
             foreach ($detalle as $d) {
@@ -94,10 +98,11 @@ class PlanillaEspecialModel {
 
     public static function listar(string $tipo='', int $empresa_id=0): array {
         $pdo    = getDB();
-        $where  = "p.quincena IN ('catorceavo','aguinaldo')";
-        $params = [];
+        // MULTIEMPRESA: 0 nunca significa "todas"; siempre la empresa activa.
+        $empresa_id = $empresa_id ?: empresaActiva();
+        $where  = "p.quincena IN ('catorceavo','aguinaldo') AND p.empresa_id=?";
+        $params = [$empresa_id];
         if ($tipo)       { $where .= " AND p.quincena=?";    $params[] = $tipo; }
-        if ($empresa_id) { $where .= " AND p.empresa_id=?";  $params[] = $empresa_id; }
         $stmt = $pdo->prepare("
             SELECT p.*, u.nombre AS usuario, emp.nombre AS empresa_nombre,
                    (SELECT COUNT(*) FROM detalle_planilla dp WHERE dp.planilla_id=p.id_planilla) AS total_empleados
@@ -111,8 +116,8 @@ class PlanillaEspecialModel {
 
     public static function obtener(int $id): ?array {
         $pdo  = getDB();
-        $stmt = $pdo->prepare("SELECT p.*, u.nombre AS usuario, emp.nombre AS empresa_nombre FROM planillas p JOIN usuarios u ON u.id_usuario=p.usuario_id LEFT JOIN empresas emp ON emp.id_empresa=p.empresa_id WHERE p.id_planilla=?");
-        $stmt->execute([$id]);
+        $stmt = $pdo->prepare("SELECT p.*, u.nombre AS usuario, emp.nombre AS empresa_nombre FROM planillas p JOIN usuarios u ON u.id_usuario=p.usuario_id LEFT JOIN empresas emp ON emp.id_empresa=p.empresa_id WHERE p.id_planilla=? AND p.empresa_id=?");
+        $stmt->execute([$id, empresaActiva()]);
         $planilla = $stmt->fetch();
         if (!$planilla) return null;
         $det = $pdo->prepare("SELECT dp.*, CONCAT(e.nombres,' ',e.apellidos) AS empleado, e.puesto, e.tipo_contrato, e.ubicacion, em.nombre AS empresa_nombre, e.banco, e.cuenta_banco, e.salario_mensual, e.fecha_ingreso FROM detalle_planilla dp JOIN empleados e ON e.id_empleado=dp.empleado_id LEFT JOIN empresas em ON em.id_empresa=e.empresa_id WHERE dp.planilla_id=? ORDER BY e.apellidos, e.nombres");

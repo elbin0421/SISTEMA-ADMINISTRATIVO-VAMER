@@ -12,8 +12,12 @@ class MarcacionModel {
     const ORIGENES = ['manual', 'app_movil', 'biometrico', 'importado'];
 
     // ── Configuración ─────────────────────────────────────
+    // MULTIEMPRESA: la configuración de marcaciones es por empresa (la
+    // migración v1 duplica la fila para SOLDYMEG).
     public static function config(): array {
-        $c = getDB()->query("SELECT * FROM marcaciones_config WHERE id = 1")->fetch();
+        $st = getDB()->prepare("SELECT * FROM marcaciones_config WHERE empresa_id = ? LIMIT 1");
+        $st->execute([empresaActiva()]);
+        $c = $st->fetch();
         if (!$c) {
             $c = ['id' => 1, 'hora_entrada' => '08:00:00', 'hora_salida' => '17:00:00', 'almuerzo_min' => 60,
                   'trabaja_sabado' => 1, 'sabado_entrada' => '08:00:00', 'sabado_salida' => '12:00:00', 'tolerancia_min' => 5];
@@ -35,11 +39,17 @@ class MarcacionModel {
         $tol = max(0, min(60,  (int)($d['tolerancia_min'] ?? 5)));
         $sab = !empty($d['trabaja_sabado']) ? 1 : 0;
         $pdo = getDB();
-        $pdo->prepare("INSERT INTO marcaciones_config (id, hora_entrada, hora_salida, almuerzo_min, trabaja_sabado, sabado_entrada, sabado_salida, tolerancia_min)
-                       VALUES (1,?,?,?,?,?,?,?)
-                       ON DUPLICATE KEY UPDATE hora_entrada=VALUES(hora_entrada), hora_salida=VALUES(hora_salida), almuerzo_min=VALUES(almuerzo_min),
-                         trabaja_sabado=VALUES(trabaja_sabado), sabado_entrada=VALUES(sabado_entrada), sabado_salida=VALUES(sabado_salida), tolerancia_min=VALUES(tolerancia_min)")
-            ->execute([$he, $hs, $alm, $sab, $se, $ss, $tol]);
+        // MULTIEMPRESA: la configuración se guarda para la empresa activa.
+        $ex = $pdo->prepare("SELECT id FROM marcaciones_config WHERE empresa_id = ? LIMIT 1");
+        $ex->execute([empresaActiva()]);
+        if ($ex->fetch()) {
+            $pdo->prepare("UPDATE marcaciones_config SET hora_entrada=?, hora_salida=?, almuerzo_min=?, trabaja_sabado=?, sabado_entrada=?, sabado_salida=?, tolerancia_min=? WHERE empresa_id=?")
+                ->execute([$he, $hs, $alm, $sab, $se, $ss, $tol, empresaActiva()]);
+        } else {
+            $pdo->prepare("INSERT INTO marcaciones_config (empresa_id, hora_entrada, hora_salida, almuerzo_min, trabaja_sabado, sabado_entrada, sabado_salida, tolerancia_min)
+                           VALUES (?,?,?,?,?,?,?,?)")
+                ->execute([empresaActiva(), $he, $hs, $alm, $sab, $se, $ss, $tol]);
+        }
     }
 
     // ── Utilidades de hora ────────────────────────────────
@@ -132,18 +142,26 @@ class MarcacionModel {
 
     // ── Empleados y departamentos ─────────────────────────
     public static function departamentos(): array {
-        return getDB()->query("SELECT id_departamento, nombre FROM departamentos ORDER BY nombre")->fetchAll();
+        // MULTIEMPRESA: solo departamentos de la empresa activa.
+        $st = getDB()->prepare("SELECT id_departamento, nombre FROM departamentos WHERE empresa_id = ? ORDER BY nombre");
+        $st->execute([empresaActiva()]);
+        return $st->fetchAll();
     }
 
     public static function empleadosActivos(): array {
-        return getDB()->query("
+        // MULTIEMPRESA: solo empleados de la empresa activa.
+        $st = getDB()->prepare("
             SELECT e.id_empleado, CONCAT(e.nombres,' ',e.apellidos) AS nombre, e.puesto, e.empresa_id, e.departamento_id
-            FROM empleados e WHERE e.estado='activo' ORDER BY e.nombres, e.apellidos
-        ")->fetchAll();
+            FROM empleados e WHERE e.estado='activo' AND e.empresa_id = ? ORDER BY e.nombres, e.apellidos
+        ");
+        $st->execute([empresaActiva()]);
+        return $st->fetchAll();
     }
 
     // ── Período (quincena / mes / día) ────────────────────
     public static function periodo(string $desde, string $hasta, string $hoy, int $empresa_id = 0, int $departamento_id = 0): array {
+        // MULTIEMPRESA: 0 nunca significa "todas"; siempre la empresa activa.
+        $empresa_id = $empresa_id ?: empresaActiva();
         $cfg = self::config();
         $pdo = getDB();
 
@@ -158,9 +176,8 @@ class MarcacionModel {
                        e.empresa_id, e.departamento_id, dep.nombre AS departamento
                 FROM empleados e
                 LEFT JOIN departamentos dep ON dep.id_departamento = e.departamento_id
-                WHERE e.estado = 'activo'";
-        $p = [];
-        if ($empresa_id)      { $sql .= ' AND e.empresa_id = ?';      $p[] = $empresa_id; }
+                WHERE e.estado = 'activo' AND e.empresa_id = ?";
+        $p = [$empresa_id];
         if ($departamento_id) { $sql .= ' AND e.departamento_id = ?'; $p[] = $departamento_id; }
         $sql .= ' ORDER BY e.nombres, e.apellidos';
         $st = $pdo->prepare($sql); $st->execute($p);
@@ -207,8 +224,9 @@ class MarcacionModel {
 
     // ── Escritura ─────────────────────────────────────────
     private static function empleadoExiste(int $id): void {
-        $st = getDB()->prepare("SELECT 1 FROM empleados WHERE id_empleado = ? AND estado = 'activo'");
-        $st->execute([$id]);
+        // MULTIEMPRESA: el empleado debe ser de la empresa activa.
+        $st = getDB()->prepare("SELECT 1 FROM empleados WHERE id_empleado = ? AND estado = 'activo' AND empresa_id = ?");
+        $st->execute([$id, empresaActiva()]);
         if (!$st->fetch()) throw new Exception('Empleado no encontrado o inactivo.');
     }
     private static function fechaValida(string $f): void {
@@ -257,7 +275,8 @@ class MarcacionModel {
         $incExtra = !empty($d['incluir_extra']); $incFalt = !empty($d['incluir_faltas']);
         if (!$incExtra && !$incFalt) throw new Exception('Elige qué enviar: horas extra y/o faltas.');
         $minimo = max(1, (int)($d['min_extra_minimo'] ?? 30));
-        $per = self::periodo($desde, $hasta, $hoy, (int)($d['empresa_id'] ?? 0), (int)($d['departamento_id'] ?? 0));
+        // MULTIEMPRESA: siempre la empresa activa; nunca se lee del cuerpo.
+        $per = self::periodo($desde, $hasta, $hoy, empresaActiva(), (int)($d['departamento_id'] ?? 0));
 
         $items = [];
         foreach ($per['empleados'] as $e) {
@@ -313,8 +332,9 @@ class MarcacionModel {
         $ahora = ($d['modo'] ?? 'guardar') === 'ahora';
         $sobre = !empty($d['sobrescribir']);
         $in = implode(',', array_fill(0, count($ids), '?'));
-        $st = getDB()->prepare("SELECT id_empleado, CONCAT(nombres,' ',apellidos) n FROM empleados WHERE estado='activo' AND id_empleado IN ($in)");
-        $st->execute($ids);
+        // MULTIEMPRESA: solo empleados de la empresa activa.
+        $st = getDB()->prepare("SELECT id_empleado, CONCAT(nombres,' ',apellidos) n FROM empleados WHERE estado='activo' AND empresa_id=? AND id_empleado IN ($in)");
+        $st->execute(array_merge([empresaActiva()], $ids));
         $nombres = $st->fetchAll(PDO::FETCH_KEY_PAIR);
         $ok = 0; $omitidos = []; $errores = [];
         foreach ($ids as $id) {
@@ -382,6 +402,10 @@ class MarcacionModel {
     }
 
     public static function eliminar(int $id): void {
+        // MULTIEMPRESA: solo una marca de un empleado de la empresa activa.
+        $chk = getDB()->prepare("SELECT 1 FROM marcaciones m JOIN empleados e ON e.id_empleado = m.empleado_id WHERE m.id_marcacion = ? AND e.empresa_id = ?");
+        $chk->execute([$id, empresaActiva()]);
+        if (!$chk->fetch()) throw new Exception('Marca no encontrada.');
         $st = getDB()->prepare("DELETE FROM marcaciones WHERE id_marcacion = ?");
         $st->execute([$id]);
         if (!$st->rowCount()) throw new Exception('Marca no encontrada.');

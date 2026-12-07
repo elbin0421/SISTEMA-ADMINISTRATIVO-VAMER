@@ -31,7 +31,7 @@ function reporteVentas(array $sesion, string $format): void {
     requirePermiso($sesion['rol_id'], 'reportes_ventas', 'puede_ver');
     $mes=$_GET['mes']??''; $anio=$_GET['anio']??date('Y');
     $pdo=getDB();
-    $where="WHERE f.estado!='anulada' AND YEAR(f.fecha)=?"; $params=[(int)$anio];
+    $where="WHERE f.estado!='anulada' AND YEAR(f.fecha)=? AND " . filtroEmpresa('f'); $params=[(int)$anio];
     if($mes){$where.=" AND MONTH(f.fecha)=?";$params[]=(int)$mes;}
     $stmt=$pdo->prepare("SELECT f.numero_factura,f.fecha,cl.nombre AS cliente,f.subtotal,f.isv,f.total,f.estado,f.metodo_pago,COALESCE(pg.pagado,0) AS pagado,f.total-COALESCE(pg.pagado,0) AS pendiente FROM facturas f JOIN clientes cl ON cl.id_cliente=f.cliente_id LEFT JOIN(SELECT factura_id,SUM(monto) AS pagado FROM pagos_clientes WHERE estado='aplicado' GROUP BY factura_id)pg ON pg.factura_id=f.id_factura $where ORDER BY f.fecha DESC");
     $stmt->execute($params); $rows=$stmt->fetchAll();
@@ -50,7 +50,7 @@ function reporteCxC(array $sesion, string $format): void {
 function reporteRetenciones(array $sesion, string $format): void {
     requirePermiso($sesion['rol_id'], 'reportes_retenciones', 'puede_ver');
     $mes=$_GET['mes']??''; $anio=$_GET['anio']??date('Y');
-    $where="WHERE p.estado='aplicado' AND YEAR(p.fecha)=?"; $params=[(int)$anio];
+    $where="WHERE p.estado='aplicado' AND YEAR(p.fecha)=? AND " . filtroEmpresa('p'); $params=[(int)$anio];
     if($mes){$where.=" AND MONTH(p.fecha)=?";$params[]=(int)$mes;}
     $stmt=getDB()->prepare("SELECT p.fecha,cl.nombre AS cliente,cl.rtn,f.numero_factura,f.subtotal,p.monto,p.retencion_isr,p.retencion_isv,p.monto_neto FROM pagos_clientes p JOIN facturas f ON f.id_factura=p.factura_id JOIN clientes cl ON cl.id_cliente=p.cliente_id $where ORDER BY p.fecha ASC");
     $stmt->execute($params); $rows=$stmt->fetchAll();
@@ -62,7 +62,7 @@ function reporteRetenciones(array $sesion, string $format): void {
 function reportePagos(array $sesion, string $format): void {
     requirePermiso($sesion['rol_id'], 'reportes_pagos', 'puede_ver');
     $mes = $_GET['mes'] ?? ''; $anio = (int)($_GET['anio'] ?? date('Y'));
-    $where = "WHERE f.estado <> 'anulada' AND p.estado <> 'anulado' AND YEAR(f.fecha) = ?"; $params = [$anio];
+    $where = "WHERE f.estado <> 'anulada' AND p.estado <> 'anulado' AND YEAR(f.fecha) = ? AND " . filtroEmpresa('f'); $params = [$anio];
     if ($mes) { $where .= " AND MONTH(f.fecha) = ?"; $params[] = (int)$mes; }
     $stmt = getDB()->prepare("
         SELECT f.id_factura, f.fecha AS fecha_factura, f.numero_factura, c.nombre AS nombre_cliente, f.total,
@@ -102,7 +102,7 @@ function reporteMovimientos(array $sesion, string $format): void {
     requirePermiso($sesion['rol_id'], 'reportes_movimientos', 'puede_ver');
     $mes = $_GET['mes'] ?? ''; $anio = (int)($_GET['anio'] ?? date('Y'));
     $tipo = $_GET['tipo'] ?? 'todos'; $estado = $_GET['estado'] ?? 'todos';
-    $where = "WHERE YEAR(m.fecha)=?"; $params = [$anio];
+    $where = "WHERE YEAR(m.fecha)=? AND " . filtroEmpresa('m'); $params = [$anio];
     if ($mes) { $where .= " AND MONTH(m.fecha)=?"; $params[] = (int)$mes; }
     if (in_array($tipo, ['MAERSK', 'ALPLA'], true)) { $where .= " AND m.tipo=?"; $params[] = $tipo; }
     if (in_array($estado, ['pendiente', 'facturado', 'anulado'], true)) { $where .= " AND m.estado=?"; $params[] = $estado; }
@@ -146,7 +146,7 @@ function reporteMovimientos(array $sesion, string $format): void {
 function reporteInventario(array $sesion, string $format): void {
     requirePermiso($sesion['rol_id'], 'reportes_inventario', 'puede_ver');
     $mes=$_GET['mes']??''; $anio=$_GET['anio']??date('Y');
-    $where="WHERE YEAR(m.fecha)=?"; $params=[(int)$anio];
+    $where="WHERE YEAR(m.fecha)=? AND " . filtroEmpresa('m'); $params=[(int)$anio];
     if($mes){$where.=" AND MONTH(m.fecha)=?";$params[]=(int)$mes;}
     $stmt=getDB()->prepare("
         SELECT DATE(m.fecha) AS fecha, mat.nombre AS material,
@@ -165,7 +165,7 @@ function reporteInventario(array $sesion, string $format): void {
 function reporteRentabilidad(array $sesion, string $format): void {
     requirePermiso($sesion['rol_id'], 'reportes_rentabilidad', 'puede_ver');
     $anio=(int)($_GET['anio']??date('Y'));
-    $stmt=getDB()->prepare("SELECT ot.numero_orden,ot.fecha_apertura,ot.fecha_cierre,cl.nombre AS cliente,COALESCE(mat.costo,0) AS costo_materiales,COALESCE(mo.costo,0) AS costo_mano_obra,COALESCE(mat.costo,0)+COALESCE(mo.costo,0) AS costo_total,COALESCE(f.total,0) AS facturado,COALESCE(f.total,0)-COALESCE(mat.costo,0)-COALESCE(mo.costo,0) AS utilidad,ot.estado FROM ordenes_trabajo ot JOIN clientes cl ON cl.id_cliente=ot.cliente_id LEFT JOIN(SELECT orden_id,SUM(subtotal) AS costo FROM detalle_orden_materiales GROUP BY orden_id)mat ON mat.orden_id=ot.id_orden LEFT JOIN(SELECT orden_id,SUM(subtotal) AS costo FROM detalle_orden_mano_obra GROUP BY orden_id)mo ON mo.orden_id=ot.id_orden LEFT JOIN(SELECT orden_id,SUM(total) AS total FROM facturas WHERE estado!='anulada' GROUP BY orden_id)f ON f.orden_id=ot.id_orden WHERE YEAR(ot.fecha_apertura)=? ORDER BY utilidad DESC");
+    $stmt=getDB()->prepare("SELECT ot.numero_orden,ot.fecha_apertura,ot.fecha_cierre,cl.nombre AS cliente,COALESCE(mat.costo,0) AS costo_materiales,COALESCE(mo.costo,0) AS costo_mano_obra,COALESCE(mat.costo,0)+COALESCE(mo.costo,0) AS costo_total,COALESCE(f.total,0) AS facturado,COALESCE(f.total,0)-COALESCE(mat.costo,0)-COALESCE(mo.costo,0) AS utilidad,ot.estado FROM ordenes_trabajo ot JOIN clientes cl ON cl.id_cliente=ot.cliente_id LEFT JOIN(SELECT orden_id,SUM(subtotal) AS costo FROM detalle_orden_materiales GROUP BY orden_id)mat ON mat.orden_id=ot.id_orden LEFT JOIN(SELECT orden_id,SUM(subtotal) AS costo FROM detalle_orden_mano_obra GROUP BY orden_id)mo ON mo.orden_id=ot.id_orden LEFT JOIN(SELECT orden_id,SUM(total) AS total FROM facturas WHERE estado!='anulada' GROUP BY orden_id)f ON f.orden_id=ot.id_orden WHERE YEAR(ot.fecha_apertura)=? AND " . filtroEmpresa('ot') . " ORDER BY utilidad DESC");
     $stmt->execute([$anio]); $rows=$stmt->fetchAll();
     $tot=['costo_total'=>array_sum(array_column($rows,'costo_total')),'facturado'=>array_sum(array_column($rows,'facturado')),'utilidad'=>array_sum(array_column($rows,'utilidad'))];
     if($format==='excel') exportarExcel($rows,'rentabilidad',"Rentabilidad_OT_{$anio}");
@@ -173,11 +173,19 @@ function reporteRentabilidad(array $sesion, string $format): void {
 }
 
 // ── PDF Planilla ──────────────────────────────────────────────
+// Una planilla de otra empresa no existe para la empresa activa:
+// se responde 404 igual que si no existiera. Si la migración v1
+// aún no está aplicada, la planilla no trae empresa_id y se permite
+// (toda la data histórica es de VAMER).
+function planillaDeOtraEmpresa(array $p): bool {
+    return isset($p['empresa_id']) && (int)$p['empresa_id'] !== empresaActiva();
+}
+
 function planillaPDF(array $sesion): void {
     requirePermiso($sesion['rol_id'], 'reportes', 'puede_ver');
     $id=(int)($_GET['id']??0);
     $p=PlanillaModel::obtener($id);
-    if(!$p){http_response_code(404);echo'Planilla no encontrada';exit;}
+    if(!$p || planillaDeOtraEmpresa($p)){http_response_code(404);echo'Planilla no encontrada';exit;}
     $mes=PlanillaModel::nombreMes((int)$p['periodo_mes']);
     $anio=$p['periodo_anio']; $quincena=$p['quincena']??'1ra';
     $titulo="Planilla {$quincena} Quincena - {$mes} {$anio}";
@@ -187,7 +195,7 @@ function planillaPDF(array $sesion): void {
     $cols=$mostrarSeguro?12:11;
     echo '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>'.htmlspecialchars($titulo).'</title>';
     echo '<style>body{font-family:Arial,sans-serif;font-size:10px;margin:15px;color:#222}h2{text-align:center;font-size:13px;margin-bottom:3px}.sub{text-align:center;color:#555;font-size:10px;margin-bottom:12px}table{width:100%;border-collapse:collapse;margin-bottom:12px}th{background:#1a1a2e;color:#fff;padding:5px 3px;text-align:center;font-size:9px}td{border:1px solid #ddd;padding:4px 3px;text-align:right;font-size:9px}td.l{text-align:left}tr:nth-child(even){background:#f5f5f5}.tot{background:#e8f4e8;font-weight:bold}.boxes{text-align:center;margin-bottom:12px}.box{display:inline-block;border:1px solid #ccc;border-radius:5px;padding:6px 12px;margin:3px;text-align:center}.box strong{display:block;font-size:12px}@media print{body{margin:8px}}</style></head><body>';
-    echo '<h2>SOLDYMEG - '.htmlspecialchars($titulo).'</h2>';
+    echo '<h2>' . htmlspecialchars(empresaNombre(empresaActiva())) . ' - '.htmlspecialchars($titulo).'</h2>';
     echo '<div class="sub">Fecha de pago: '.$p['fecha_pago'].' | Estado: '.strtoupper($p['estado']).'</div>';
     echo '<div class="boxes">'
         .'<div class="box">Empleados<strong>'.count($p['detalle']).'</strong></div>'
@@ -224,7 +232,7 @@ function planillaPDF(array $sesion): void {
     echo '<td colspan="2">—</td><td>'.$f($p['total_deducciones']).'</td><td>'.$f($p['total_neto']).'</td></tr>';
     echo '</tbody></table>';
     if(!empty($p['observaciones'])) echo '<p><strong>Observaciones:</strong> '.htmlspecialchars($p['observaciones']).'</p>';
-    echo '<p style="color:#888;font-size:9px;margin-top:20px">Generado: '.date('d/m/Y H:i').' | SOLDYMEG Sistema Administrativo</p>';
+    echo '<p style="color:#888;font-size:9px;margin-top:20px">Generado: '.date('d/m/Y H:i').' | '.htmlspecialchars(empresaNombre(empresaActiva())).' Sistema Administrativo</p>';
     echo '<script>window.onload=()=>window.print();</script></body></html>';
     exit;
 }
@@ -235,7 +243,7 @@ function boucherPDF(array $sesion): void {
     $id  = (int)($_GET['id'] ?? 0);       // id_planilla
     $emp = (int)($_GET['empleado_id'] ?? 0);
     $p   = PlanillaModel::obtener($id);
-    if (!$p) { http_response_code(404); echo 'Planilla no encontrada'; exit; }
+    if (!$p || planillaDeOtraEmpresa($p)) { http_response_code(404); echo 'Planilla no encontrada'; exit; }
     $det = null;
     foreach ($p['detalle'] as $d) { if ((int)$d['empleado_id'] === $emp) { $det = $d; break; } }
     if (!$det) { http_response_code(404); echo 'Empleado no encontrado en esta planilla'; exit; }
@@ -254,7 +262,7 @@ function boucherTodosPDF(array $sesion): void {
     requirePermiso($sesion['rol_id'], 'reportes', 'puede_ver');
     $id = (int)($_GET['id'] ?? 0);
     $p  = PlanillaModel::obtener($id);
-    if (!$p) { http_response_code(404); echo 'Planilla no encontrada'; exit; }
+    if (!$p || planillaDeOtraEmpresa($p)) { http_response_code(404); echo 'Planilla no encontrada'; exit; }
     if (empty($p['detalle'])) { http_response_code(404); echo 'Sin empleados en esta planilla'; exit; }
 
     header('Content-Type: text/html; charset=UTF-8');
@@ -383,7 +391,7 @@ function planillaExcel(array $sesion): void {
     requirePermiso($sesion['rol_id'], 'reportes', 'puede_ver');
     $id=(int)($_GET['id']??0);
     $p=PlanillaModel::obtener($id);
-    if(!$p){http_response_code(404);echo'No encontrada';exit;}
+    if(!$p || planillaDeOtraEmpresa($p)){http_response_code(404);echo'No encontrada';exit;}
     $mes=PlanillaModel::nombreMes((int)$p['periodo_mes']);
     $quincena=$p['quincena']??'1ra';
     $filename="Planilla_{$quincena}_{$mes}_{$p['periodo_anio']}.csv";
@@ -391,7 +399,7 @@ function planillaExcel(array $sesion): void {
     header('Content-Disposition: attachment; filename="'.$filename.'"');
     echo "\xEF\xBB\xBF";
     $out=fopen('php://output','w');
-    fputcsv($out,["SOLDYMEG - Planilla {$quincena} Quincena - {$mes} {$p['periodo_anio']}"]);
+    fputcsv($out,[empresaNombre(empresaActiva()) . " - Planilla {$quincena} Quincena - {$mes} {$p['periodo_anio']}"]);
     fputcsv($out,['Fecha pago: '.$p['fecha_pago'],'Estado: '.$p['estado']]);
     fputcsv($out,[]);
     $cab=['Empleado','Puesto','Ubicacion','Sal. Quincenal','Horas Extra','Monto HE','Viaticos','Dias Faltados','Desc. Faltados'];

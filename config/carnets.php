@@ -4,5 +4,5 @@
 // (ej. 'http://192.168.1.50/admin') o un dominio público ('https://sistema.midominio.com/admin').
 // Vacío = se toma automáticamente de la dirección con que entras al sistema.
 return [
-    'base_url' => 'http://SOLDYMEG-1/admin',
+    'base_url' => '',
 ];

@@ -12,8 +12,11 @@ class ReciboModel {
     const MAX_LINEAS = 5;
 
     // ── Serie ─────────────────────────────────────────────
+    // MULTIEMPRESA: la serie de recibos es por empresa.
     public static function serie() {
-        return getDB()->query("SELECT * FROM recibos_serie WHERE estado='activo' ORDER BY id_serie DESC LIMIT 1")->fetch();
+        $st = getDB()->prepare("SELECT * FROM recibos_serie WHERE empresa_id = ? AND estado='activo' ORDER BY id_serie DESC LIMIT 1");
+        $st->execute([empresaActiva()]);
+        return $st->fetch();
     }
 
     public static function guardarSerie(array $d): void {
@@ -29,11 +32,11 @@ class ReciboModel {
         $pdo = getDB();
         $s = self::serie();
         if ($s) {
-            $pdo->prepare("UPDATE recibos_serie SET prefijo=?, rango_inicio=?, rango_fin=?, correlativo_actual=?, fecha_limite_emision=? WHERE id_serie=?")
-                ->execute([$prefijo, $ini, $fin, $act, $lim, $s['id_serie']]);
+            $pdo->prepare("UPDATE recibos_serie SET prefijo=?, rango_inicio=?, rango_fin=?, correlativo_actual=?, fecha_limite_emision=? WHERE id_serie=? AND empresa_id=?")
+                ->execute([$prefijo, $ini, $fin, $act, $lim, $s['id_serie'], empresaActiva()]);
         } else {
-            $pdo->prepare("INSERT INTO recibos_serie (prefijo, rango_inicio, rango_fin, correlativo_actual, fecha_limite_emision) VALUES (?,?,?,?,?)")
-                ->execute([$prefijo, $ini, $fin, $act, $lim]);
+            $pdo->prepare("INSERT INTO recibos_serie (empresa_id, prefijo, rango_inicio, rango_fin, correlativo_actual, fecha_limite_emision) VALUES (?,?,?,?,?,?)")
+                ->execute([empresaActiva(), $prefijo, $ini, $fin, $act, $lim]);
         }
     }
 
@@ -43,15 +46,20 @@ class ReciboModel {
 
     // ── Empleados (selector) ──────────────────────────────
     public static function empleados(): array {
-        return getDB()->query("
+        // MULTIEMPRESA: solo empleados de la empresa activa.
+        $st = getDB()->prepare("
             SELECT id_empleado, CONCAT(nombres,' ',apellidos) AS nombre, identidad, direccion, empresa_id
-            FROM empleados WHERE estado='activo' ORDER BY nombres, apellidos
-        ")->fetchAll();
+            FROM empleados WHERE estado='activo' AND empresa_id = ? ORDER BY nombres, apellidos
+        ");
+        $st->execute([empresaActiva()]);
+        return $st->fetchAll();
     }
 
     // ── Listado ───────────────────────────────────────────
     public static function listar(array $f): array {
         $w = []; $p = [];
+        // MULTIEMPRESA: solo recibos de la empresa activa.
+        $w[] = 'r.empresa_id = ?'; $p[] = empresaActiva();
         if (!empty($f['desde']))       { $w[] = 'r.fecha >= ?'; $p[] = $f['desde']; }
         if (!empty($f['hasta']))       { $w[] = 'r.fecha <= ?'; $p[] = $f['hasta']; }
         if (!empty($f['estado']))      { $w[] = 'r.estado = ?'; $p[] = $f['estado']; }
@@ -80,8 +88,8 @@ class ReciboModel {
         $stmt = $pdo->prepare("
             SELECT r.*, pl.periodo_mes, pl.periodo_anio, pl.quincena
             FROM recibos r LEFT JOIN planillas pl ON pl.id_planilla = r.planilla_id
-            WHERE r.id_recibo = ?");
-        $stmt->execute([$id]);
+            WHERE r.id_recibo = ? AND r.empresa_id = ?");
+        $stmt->execute([$id, empresaActiva()]);
         $r = $stmt->fetch();
         if (!$r) return false;
         $d = $pdo->prepare("SELECT concepto_tipo, descripcion, monto FROM recibos_detalle WHERE recibo_id=? ORDER BY id_detalle");
@@ -97,8 +105,8 @@ class ReciboModel {
         $fecha = trim($d['fecha'] ?? '') ?: date('Y-m-d');
         if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha)) throw new Exception('Fecha inválida.');
 
-        $st = getDB()->prepare("SELECT CONCAT(nombres,' ',apellidos) AS nombre, identidad, direccion FROM empleados WHERE id_empleado=?");
-        $st->execute([$empId]);
+        $st = getDB()->prepare("SELECT CONCAT(nombres,' ',apellidos) AS nombre, identidad, direccion FROM empleados WHERE id_empleado=? AND empresa_id=?");
+        $st->execute([$empId, empresaActiva()]);
         $emp = $st->fetch();
         if (!$emp) throw new Exception('Empleado no encontrado.');
 
@@ -151,7 +159,10 @@ class ReciboModel {
         $pdo = getDB();
         $pdo->beginTransaction();
         try {
-            $s = $pdo->query("SELECT * FROM recibos_serie WHERE estado='activo' ORDER BY id_serie DESC LIMIT 1 FOR UPDATE")->fetch();
+            // MULTIEMPRESA: la serie es de la empresa activa.
+            $s = $pdo->prepare("SELECT * FROM recibos_serie WHERE empresa_id=? AND estado='activo' ORDER BY id_serie DESC LIMIT 1 FOR UPDATE");
+            $s->execute([empresaActiva()]);
+            $s = $s->fetch();
             if (!$s) throw new Exception('Configura primero la serie de recibos (rango autorizado y fecha límite).');
             if (date('Y-m-d') > $s['fecha_limite_emision']) {
                 throw new Exception('La Fecha Límite de Emisión (' . $s['fecha_limite_emision'] . ') ya venció. Actualiza la serie de recibos.');
@@ -164,10 +175,10 @@ class ReciboModel {
             $rango  = self::formatearNumero($s['prefijo'], (int)$s['rango_inicio']) . ' AL ' . self::formatearNumero($s['prefijo'], (int)$s['rango_fin']);
 
             $pdo->prepare("
-                INSERT INTO recibos (numero, correlativo, fecha, semana, empleado_id, empleado_nombre, rtn, direccion,
+                INSERT INTO recibos (empresa_id, numero, correlativo, fecha, semana, empleado_id, empleado_nombre, rtn, direccion,
                     subtotal, retenciones, total, fecha_limite_emision, rango_autorizado, observaciones, usuario_id)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-            ")->execute([$numero, $next, $v['fecha'], $v['semana'], $v['empleado_id'], $v['empleado_nombre'], $v['rtn'], $v['direccion'],
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            ")->execute([empresaActiva(), $numero, $next, $v['fecha'], $v['semana'], $v['empleado_id'], $v['empleado_nombre'], $v['rtn'], $v['direccion'],
                 $v['subtotal'], $v['retenciones'], $v['total'], $s['fecha_limite_emision'], $rango, $v['observaciones'], $usuario_id]);
             $id = (int)$pdo->lastInsertId();
             self::insertarLineas($pdo, $id, $v['lineas']);
@@ -183,8 +194,9 @@ class ReciboModel {
     // ── Editar (solo emitido y sin aplicar a planilla) ────
     public static function editar(int $id, array $d): void {
         $pdo = getDB();
-        $st = $pdo->prepare("SELECT estado, planilla_id FROM recibos WHERE id_recibo=?");
-        $st->execute([$id]);
+        // MULTIEMPRESA: solo un recibo de la empresa activa.
+        $st = $pdo->prepare("SELECT estado, planilla_id FROM recibos WHERE id_recibo=? AND empresa_id=?");
+        $st->execute([$id, empresaActiva()]);
         $r = $st->fetch();
         if (!$r) throw new Exception('Recibo no encontrado.');
         if ($r['estado'] !== 'emitido') throw new Exception('No se puede editar un recibo anulado.');
@@ -194,9 +206,9 @@ class ReciboModel {
         try {
             $pdo->prepare("
                 UPDATE recibos SET fecha=?, semana=?, empleado_id=?, empleado_nombre=?, rtn=?, direccion=?,
-                    subtotal=?, retenciones=?, total=?, observaciones=? WHERE id_recibo=?
+                    subtotal=?, retenciones=?, total=?, observaciones=? WHERE id_recibo=? AND empresa_id=?
             ")->execute([$v['fecha'], $v['semana'], $v['empleado_id'], $v['empleado_nombre'], $v['rtn'], $v['direccion'],
-                $v['subtotal'], $v['retenciones'], $v['total'], $v['observaciones'], $id]);
+                $v['subtotal'], $v['retenciones'], $v['total'], $v['observaciones'], $id, empresaActiva()]);
             $pdo->prepare("DELETE FROM recibos_detalle WHERE recibo_id=?")->execute([$id]);
             self::insertarLineas($pdo, $id, $v['lineas']);
             $pdo->commit();
@@ -208,13 +220,14 @@ class ReciboModel {
 
     public static function anular(int $id): void {
         $pdo = getDB();
-        $st = $pdo->prepare("SELECT estado, planilla_id FROM recibos WHERE id_recibo=?");
-        $st->execute([$id]);
+        // MULTIEMPRESA: solo un recibo de la empresa activa.
+        $st = $pdo->prepare("SELECT estado, planilla_id FROM recibos WHERE id_recibo=? AND empresa_id=?");
+        $st->execute([$id, empresaActiva()]);
         $r = $st->fetch();
         if (!$r) throw new Exception('Recibo no encontrado.');
         if ($r['estado'] === 'anulado') throw new Exception('El recibo ya está anulado.');
         if ($r['planilla_id']) throw new Exception('El recibo ya fue aplicado en una planilla. Elimina la planilla (borrador) para poder anularlo.');
-        $pdo->prepare("UPDATE recibos SET estado='anulado' WHERE id_recibo=?")->execute([$id]);
+        $pdo->prepare("UPDATE recibos SET estado='anulado' WHERE id_recibo=? AND empresa_id=?")->execute([$id, empresaActiva()]);
     }
 
     // ── Integración con planilla ──────────────────────────
@@ -230,9 +243,10 @@ class ReciboModel {
 
     /** Recibos emitidos y aún no aplicados, con fecha <= $hasta. */
     public static function pendientesPlanilla(string $hasta, int $empresa_id = 0, string $quincena = ''): array {
-        $sql = self::sqlSumas() . " WHERE r.estado='emitido' AND r.planilla_id IS NULL AND r.fecha <= ?";
-        $p = [$hasta];
-        if ($empresa_id) { $sql .= ' AND e.empresa_id = ?'; $p[] = $empresa_id; }
+        // MULTIEMPRESA: 0 nunca significa "todas"; siempre la empresa activa.
+        $empresa_id = $empresa_id ?: empresaActiva();
+        $sql = self::sqlSumas() . " WHERE r.estado='emitido' AND r.planilla_id IS NULL AND r.fecha <= ? AND e.empresa_id = ?";
+        $p = [$hasta, $empresa_id];
         // Un recibo con viáticos solo entra en la quincena que contiene su semana (1-2 = 1ra, 3-4 = 2da)
         $semanas = $quincena === '2da' ? '3,4' : '1,2';
         $sql .= " GROUP BY r.id_recibo HAVING (viaticos + adelanto + abono_prestamo) > 0
@@ -243,6 +257,10 @@ class ReciboModel {
     }
 
     public static function deLaPlanilla(int $planilla_id): array {
+        // MULTIEMPRESA: solo si la planilla es de la empresa activa.
+        $chk = getDB()->prepare("SELECT 1 FROM planillas WHERE id_planilla=? AND empresa_id=?");
+        $chk->execute([$planilla_id, empresaActiva()]);
+        if (!$chk->fetch()) return [];
         $st = getDB()->prepare(self::sqlSumas() . " WHERE r.planilla_id = ? GROUP BY r.id_recibo ORDER BY r.fecha, r.id_recibo");
         $st->execute([$planilla_id]);
         return $st->fetchAll();

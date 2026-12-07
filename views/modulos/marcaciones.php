@@ -82,8 +82,8 @@
           <button class="mc-seg" id="mcQ1" onclick="mcSetQuincena(1)">1.ª (1–15)</button>
           <button class="mc-seg on" id="mcQ2" onclick="mcSetQuincena(2)">2.ª (16–fin)</button>
         </span>
-        <select class="mc-sel" id="mcEmpresa" onchange="mcCargar()">
-          <option value="">Empresa: Todas</option><option value="1">SOLDYMEG</option><option value="2">VAMER</option>
+        <select class="mc-sel" id="mcEmpresa" disabled title="Empresa activa (se cambia con el selector del menú)">
+          <option value=""><?= htmlspecialchars($sesion['empresa_nombre'] ?? 'VAMER') ?></option>
         </select>
         <select class="mc-sel" id="mcDepto" onchange="mcCargar()"><option value="">Departamento: Todos</option></select>
       </div>

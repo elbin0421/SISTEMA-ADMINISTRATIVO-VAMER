@@ -9,8 +9,9 @@ require_once __DIR__ . '/../helpers/Calculos.php';
 class FacturaModel {
 
     public static function listar(string $estado = ''): array {
-        $where  = $estado ? "WHERE f.estado = ?" : "";
-        $params = $estado ? [$estado] : [];
+        $where  = "WHERE " . filtroEmpresa('f');
+        $params = [];
+        if ($estado) { $where .= " AND f.estado = ?"; $params[] = $estado; }
         $stmt   = getDB()->prepare("
             SELECT f.id_factura, f.numero_factura, f.fecha,
                    f.estado, f.cotizacion_id, f.orden_id,
@@ -50,13 +51,13 @@ class FacturaModel {
             LEFT JOIN cotizaciones cot    ON cot.id_cotizacion = f.cotizacion_id
             LEFT JOIN ordenes_trabajo ot  ON ot.id_orden       = f.orden_id
             LEFT JOIN cai_facturacion cai ON cai.id_cai        = f.cai_id
-            WHERE f.id_factura = ?
+            WHERE f.id_factura = ? AND " . filtroEmpresa('f') . "
         ");
         $stmt->execute([$id]);
         $f = $stmt->fetch();
         if (!$f) return null;
 
-        $det = $pdo->prepare("SELECT * FROM detalle_factura WHERE factura_id = ?");
+        $det = $pdo->prepare("SELECT * FROM detalle_factura WHERE factura_id = ? AND " . filtroEmpresa());
         $det->execute([$id]);
         $f['detalle'] = $det->fetchAll();
 
@@ -82,7 +83,7 @@ class FacturaModel {
         // Verificar que no exista ya una factura activa para esta cotización
         $chk = $pdo->prepare(
             "SELECT id_factura, numero_factura FROM facturas
-             WHERE cotizacion_id = ? AND estado != 'anulada'
+             WHERE cotizacion_id = ? AND estado != 'anulada' AND " . filtroEmpresa() . "
              LIMIT 1"
         );
         $chk->execute([$cotizacion_id]);
@@ -118,11 +119,11 @@ class FacturaModel {
         try {
             $pdo->prepare("
                 INSERT INTO facturas
-                  (numero_factura, cai_id, cliente_id, cotizacion_id, orden_id,
+                  (empresa_id, numero_factura, cai_id, cliente_id, cotizacion_id, orden_id,
                    usuario_id, fecha, subtotal, isv, total,
                    descuento_porcentaje, descuento_monto,
                    metodo_pago, referencia_pago, observaciones, estado)
-                VALUES (?,?,?,?,?,?,CURDATE(),?,?,?,?,?,?,?,?,'emitida')
+                VALUES (" . empresaActiva() . ",?,?,?,?,?,?,CURDATE(),?,?,?,?,?,?,?,?,'emitida')
             ")->execute([
                 $numero,
                 $cai['id_cai'],
@@ -145,9 +146,9 @@ class FacturaModel {
             foreach ($cot['detalle'] as $item) {
                 $pdo->prepare("
                     INSERT INTO detalle_factura
-                      (factura_id, tipo, descripcion, cantidad, precio_unitario,
+                      (empresa_id, factura_id, tipo, descripcion, cantidad, precio_unitario,
                        subtotal_base, subtotal_final)
-                    VALUES (?,?,?,?,?,?,?)
+                    VALUES (" . empresaActiva() . ",?,?,?,?,?,?,?)
                 ")->execute([
                     $factura_id,
                     $item['tipo'],
@@ -160,19 +161,19 @@ class FacturaModel {
             }
 
             // Actualizar correlativo en CAI al siguiente (el usado fue $numero)
-            $pdo->prepare("UPDATE cai_facturacion SET correlativo_actual=? WHERE id_cai=?")
+            $pdo->prepare("UPDATE cai_facturacion SET correlativo_actual=? WHERE id_cai=? AND " . filtroEmpresa())
                 ->execute([self::siguienteCorrelativo($numero), $cai['id_cai']]);
 
             // Marcar cotización como FACTURADA (bloquea nuevo intento)
-            $pdo->prepare("UPDATE cotizaciones SET estado='facturada' WHERE id_cotizacion=?")
+            $pdo->prepare("UPDATE cotizaciones SET estado='facturada' WHERE id_cotizacion=? AND " . filtroEmpresa())
                 ->execute([$cotizacion_id]);
 
             // O.T. originada por esta cotización → facturada
-            $pdo->prepare("UPDATE ordenes_trabajo SET estado='facturada' WHERE cotizacion_origen_id=? AND estado IN ('finalizada','cotizado')")
+            $pdo->prepare("UPDATE ordenes_trabajo SET estado='facturada' WHERE cotizacion_origen_id=? AND estado IN ('finalizada','cotizado') AND " . filtroEmpresa())
                 ->execute([$cotizacion_id]);
             // Marcar OT como facturada (si tiene)
             if ($cot['orden_id']) {
-                $pdo->prepare("UPDATE ordenes_trabajo SET estado='facturada' WHERE id_orden=?")
+                $pdo->prepare("UPDATE ordenes_trabajo SET estado='facturada' WHERE id_orden=? AND " . filtroEmpresa())
                     ->execute([$cot['orden_id']]);
             }
 
@@ -182,9 +183,9 @@ class FacturaModel {
             if (in_array($metodo, ['efectivo', 'tarjeta', 'transferencia'])) {
                 $pdo->prepare("
                     INSERT INTO pagos_clientes
-                      (factura_id, cliente_id, usuario_id, fecha, monto,
+                      (empresa_id, factura_id, cliente_id, usuario_id, fecha, monto,
                        metodo_pago, referencia, concepto, estado)
-                    VALUES (?,?,?,CURDATE(),?,?,?,?,'aplicado')
+                    VALUES (" . empresaActiva() . ",?,?,?,CURDATE(),?,?,?,?,'aplicado')
                 ")->execute([
                     $factura_id,
                     $cot['cliente_id'],
@@ -195,11 +196,11 @@ class FacturaModel {
                     'Pago factura ' . $numero,
                 ]);
                 // Marcar factura como pagada
-                $pdo->prepare("UPDATE facturas SET estado='pagada' WHERE id_factura=?")
+                $pdo->prepare("UPDATE facturas SET estado='pagada' WHERE id_factura=? AND " . filtroEmpresa())
                     ->execute([$factura_id]);
             } else {
                 // Crédito: factura queda en 'pendiente' para cobro posterior
-                $pdo->prepare("UPDATE facturas SET estado='pendiente' WHERE id_factura=?")
+                $pdo->prepare("UPDATE facturas SET estado='pendiente' WHERE id_factura=? AND " . filtroEmpresa())
                     ->execute([$factura_id]);
             }
 
@@ -224,22 +225,22 @@ class FacturaModel {
             // Guardar cotizacion_id antes de nullearlo
             $cotizacion_id = $f['cotizacion_id'] ?? null;
 
-            $pdo->prepare("UPDATE facturas SET estado='anulada', cotizacion_id=NULL, observaciones=CONCAT(COALESCE(observaciones,''),' | ANULADA: ',?) WHERE id_factura=?")
+            $pdo->prepare("UPDATE facturas SET estado='anulada', cotizacion_id=NULL, observaciones=CONCAT(COALESCE(observaciones,''),' | ANULADA: ',?) WHERE id_factura=? AND " . filtroEmpresa())
                 ->execute([$motivo, $id]);
 
             // Si venía de cotización: reactivarla como aprobada_cliente
             if ($cotizacion_id) {
-                $pdo->prepare("UPDATE cotizaciones SET estado='aprobada_cliente' WHERE id_cotizacion=?")
+                $pdo->prepare("UPDATE cotizaciones SET estado='aprobada_cliente' WHERE id_cotizacion=? AND " . filtroEmpresa())
                     ->execute([$cotizacion_id]);
             }
 
             if ($cotizacion_id) {
-                $pdo->prepare("UPDATE ordenes_trabajo SET estado='finalizada' WHERE cotizacion_origen_id=? AND estado='facturada'")
+                $pdo->prepare("UPDATE ordenes_trabajo SET estado='finalizada' WHERE cotizacion_origen_id=? AND estado='facturada' AND " . filtroEmpresa())
                     ->execute([$cotizacion_id]);
             }
             // Revertir OT a estado cotizado si aplica
             if ($f['orden_id']) {
-                $pdo->prepare("UPDATE ordenes_trabajo SET estado='cotizado' WHERE id_orden=? AND estado='facturada'")
+                $pdo->prepare("UPDATE ordenes_trabajo SET estado='cotizado' WHERE id_orden=? AND estado='facturada' AND " . filtroEmpresa())
                     ->execute([$f['orden_id']]);
             }
             $pdo->commit();
@@ -261,13 +262,13 @@ class FacturaModel {
         $pdo->prepare("
             UPDATE cai_facturacion
             SET estado = 'vencido'
-            WHERE estado = 'activo' AND fecha_limite_emision < CURDATE()
+            WHERE estado = 'activo' AND fecha_limite_emision < CURDATE() AND " . filtroEmpresa() . "
         ")->execute();
 
         // Devolver el CAI activo vigente
         $stmt = $pdo->prepare("
             SELECT * FROM cai_facturacion
-            WHERE estado = 'activo' AND fecha_limite_emision >= CURDATE()
+            WHERE estado = 'activo' AND fecha_limite_emision >= CURDATE() AND " . filtroEmpresa() . "
             ORDER BY id_cai DESC LIMIT 1
         ");
         $stmt->execute();
@@ -293,13 +294,13 @@ class FacturaModel {
         $pdo = getDB();
         $hoy = (string)$pdo->query("SELECT CURDATE()")->fetchColumn();
 
-        $stmt = $pdo->prepare("SELECT * FROM cai_facturacion WHERE estado='activo' ORDER BY id_cai DESC LIMIT 1");
+        $stmt = $pdo->prepare("SELECT * FROM cai_facturacion WHERE estado='activo' AND " . filtroEmpresa() . " ORDER BY id_cai DESC LIMIT 1");
         $stmt->execute();
         $cai = $stmt->fetch();
 
         if (!$cai) {
             // Explicar por qué no hay uno activo, usando el más reciente
-            $ult = $pdo->query("SELECT * FROM cai_facturacion ORDER BY id_cai DESC LIMIT 1")->fetch();
+            $ult = $pdo->query("SELECT * FROM cai_facturacion WHERE " . filtroEmpresa() . " ORDER BY id_cai DESC LIMIT 1")->fetch();
             if (!$ult) {
                 throw new Exception('No hay CAI configurado. Registre un CAI antes de facturar.');
             }
@@ -315,14 +316,14 @@ class FacturaModel {
 
         // 2. Fecha actual no puede ser mayor a la fecha límite de emisión
         if ($hoy > $cai['fecha_limite_emision']) {
-            $pdo->prepare("UPDATE cai_facturacion SET estado='vencido' WHERE id_cai=?")->execute([$cai['id_cai']]);
+            $pdo->prepare("UPDATE cai_facturacion SET estado='vencido' WHERE id_cai=? AND " . filtroEmpresa())->execute([$cai['id_cai']]);
             $fLim = date('d/m/Y', strtotime($cai['fecha_limite_emision']));
             throw new Exception("La fecha límite de emisión del CAI {$cai['cai']} era el $fLim y ya pasó. No se pueden emitir más facturas con este CAI; registre uno nuevo.");
         }
 
         // 3. Correlativo actual no puede ser mayor al rango final
         if (self::secuenciaCorrelativo($cai['correlativo_actual']) > self::secuenciaCorrelativo($cai['rango_fin'])) {
-            $pdo->prepare("UPDATE cai_facturacion SET estado='agotado' WHERE id_cai=?")->execute([$cai['id_cai']]);
+            $pdo->prepare("UPDATE cai_facturacion SET estado='agotado' WHERE id_cai=? AND " . filtroEmpresa())->execute([$cai['id_cai']]);
             throw new Exception("Se agotó el rango autorizado del CAI {$cai['cai']}: el correlativo {$cai['correlativo_actual']} supera el rango final {$cai['rango_fin']}. Registre un nuevo CAI para seguir facturando.");
         }
 
@@ -338,7 +339,7 @@ class FacturaModel {
             SELECT *,
                 CASE WHEN fecha_limite_emision < CURDATE() THEN 1 ELSE 0 END AS fecha_vencida
             FROM cai_facturacion
-            WHERE estado = 'activo'
+            WHERE estado = 'activo' AND " . filtroEmpresa() . "
             ORDER BY id_cai DESC LIMIT 1
         ");
         $stmt->execute();
@@ -350,26 +351,26 @@ class FacturaModel {
      */
     public static function inactivarCAI(int $id): bool {
         return getDB()->prepare("
-            UPDATE cai_facturacion SET estado = 'vencido' WHERE id_cai = ?
+            UPDATE cai_facturacion SET estado = 'vencido' WHERE id_cai = ? AND " . filtroEmpresa() . "
         ")->execute([$id]);
     }
 
     public static function listarCAI(): array {
-        $stmt = getDB()->query("SELECT * FROM cai_facturacion ORDER BY id_cai DESC");
+        $stmt = getDB()->query("SELECT * FROM cai_facturacion WHERE " . filtroEmpresa() . " ORDER BY id_cai DESC");
         return $stmt->fetchAll();
     }
 
     public static function crearCAI(array $d, int $usuario_id): int {
         $pdo = getDB();
         // Desactivar CAI anterior si existe
-        $pdo->prepare("UPDATE cai_facturacion SET estado='vencido' WHERE estado='activo'")
+        $pdo->prepare("UPDATE cai_facturacion SET estado='vencido' WHERE estado='activo' AND " . filtroEmpresa())
             ->execute();
         $pdo->prepare("
             INSERT INTO cai_facturacion
-              (cai, rango_inicio, rango_fin, correlativo_actual,
+              (empresa_id, cai, rango_inicio, rango_fin, correlativo_actual,
                fecha_limite_emision, establecimiento, punto_emision, tipo_documento,
                estado, usuario_id)
-            VALUES (?,?,?,?,?,?,?,?,'activo',?)
+            VALUES (" . empresaActiva() . ",?,?,?,?,?,?,?,?,'activo',?)
         ")->execute([
             strtoupper(trim($d['cai'])),
             trim($d['rango_inicio']),
@@ -415,6 +416,9 @@ class FacturaModel {
 
         if (empty($opciones['cliente_id'])) throw new Exception('cliente_id es requerido.');
         if (empty($items)) throw new Exception('Debe incluir al menos un ítem.');
+        // El cliente debe existir en la empresa activa (no se acepta un cliente de la otra empresa)
+        require_once __DIR__ . '/ClienteModel.php';
+        if (!ClienteModel::obtener((int)$opciones['cliente_id'])) throw new Exception('Cliente no encontrado.');
 
         // Obtener CAI activo
         $cai = self::obtenerCAIParaEmitir();
@@ -442,11 +446,11 @@ class FacturaModel {
         try {
             $pdo->prepare("
                 INSERT INTO facturas
-                  (numero_factura, cai_id, cliente_id, cotizacion_id, orden_id,
+                  (empresa_id, numero_factura, cai_id, cliente_id, cotizacion_id, orden_id,
                    usuario_id, fecha, subtotal, isv, total,
                    descuento_porcentaje, descuento_monto,
                    metodo_pago, referencia_pago, observaciones, estado)
-                VALUES (?,?,?,NULL,NULL,?,CURDATE(),?,?,?,?,?,?,?,?,'emitida')
+                VALUES (" . empresaActiva() . ",?,?,?,NULL,NULL,?,CURDATE(),?,?,?,?,?,?,?,?,'emitida')
             ")->execute([
                 $numero,
                 $cai['id_cai'],
@@ -470,9 +474,9 @@ class FacturaModel {
                 $sub     = round($cant * $precio, 2);
                 $pdo->prepare("
                     INSERT INTO detalle_factura
-                      (factura_id, tipo, descripcion, cantidad, precio_unitario,
+                      (empresa_id, factura_id, tipo, descripcion, cantidad, precio_unitario,
                        subtotal_base, subtotal_final)
-                    VALUES (?,?,?,?,?,?,?)
+                    VALUES (" . empresaActiva() . ",?,?,?,?,?,?,?)
                 ")->execute([
                     $factura_id,
                     $item['tipo']        ?? 'otro',
@@ -485,16 +489,16 @@ class FacturaModel {
             }
 
             // Actualizar correlativo en CAI al siguiente
-            $pdo->prepare("UPDATE cai_facturacion SET correlativo_actual=? WHERE id_cai=?")
+            $pdo->prepare("UPDATE cai_facturacion SET correlativo_actual=? WHERE id_cai=? AND " . filtroEmpresa())
                 ->execute([self::siguienteCorrelativo($numero), $cai['id_cai']]);
 
             // Pago automático si es contado / marcar estado
             if (in_array($metodo, ['efectivo', 'tarjeta', 'transferencia'])) {
                 $pdo->prepare("
                     INSERT INTO pagos_clientes
-                      (factura_id, cliente_id, usuario_id, fecha, monto,
+                      (empresa_id, factura_id, cliente_id, usuario_id, fecha, monto,
                        metodo_pago, referencia, concepto, estado)
-                    VALUES (?,?,?,CURDATE(),?,?,?,?,'aplicado')
+                    VALUES (" . empresaActiva() . ",?,?,?,CURDATE(),?,?,?,?,'aplicado')
                 ")->execute([
                     $factura_id,
                     (int)$opciones['cliente_id'],
@@ -504,10 +508,10 @@ class FacturaModel {
                     $opciones['referencia_pago'] ?? null,
                     'Pago factura ' . $numero,
                 ]);
-                $pdo->prepare("UPDATE facturas SET estado='pagada' WHERE id_factura=?")
+                $pdo->prepare("UPDATE facturas SET estado='pagada' WHERE id_factura=? AND " . filtroEmpresa())
                     ->execute([$factura_id]);
             } else {
-                $pdo->prepare("UPDATE facturas SET estado='pendiente' WHERE id_factura=?")
+                $pdo->prepare("UPDATE facturas SET estado='pendiente' WHERE id_factura=? AND " . filtroEmpresa())
                     ->execute([$factura_id]);
             }
 
@@ -543,7 +547,7 @@ class FacturaModel {
             LEFT JOIN cai_facturacion cai ON cai.id_cai       = f.cai_id
             LEFT JOIN cotizaciones cot   ON cot.id_cotizacion = f.cotizacion_id
             LEFT JOIN ordenes_trabajo ot ON ot.id_orden       = f.orden_id
-            WHERE MONTH(f.fecha) = ? AND YEAR(f.fecha) = ?
+            WHERE MONTH(f.fecha) = ? AND YEAR(f.fecha) = ? AND " . filtroEmpresa('f') . "
             ORDER BY f.fecha ASC, f.id_factura ASC
         ");
         $stmt->execute([(int)$mes, (int)$anio]);
@@ -582,13 +586,13 @@ class FacturaModel {
     (
         SELECT COUNT(*)
         FROM facturas
-        WHERE estado = 'pendiente'
+        WHERE estado = 'pendiente' AND " . filtroEmpresa() . "
     ) AS pendientes_cobro
 
 FROM facturas
 
 WHERE MONTH(fecha) = ?
-  AND YEAR(fecha) = ?");
+  AND YEAR(fecha) = ? AND " . filtroEmpresa());
         $stmt->execute([$mes, $anio]);
         return $stmt->fetch();
 

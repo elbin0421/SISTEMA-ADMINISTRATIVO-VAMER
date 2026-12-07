@@ -38,6 +38,7 @@ $moduloPermiso = [
     'asistencia'    => 'asistencia',
     'marcaciones'   => 'marcaciones',
     'reportes'      => 'reportes',
+    'empresas'      => 'empresas',
 ];
 
 // true si el módulo debe mostrarse: sin permiso definido = visible por defecto;
@@ -54,7 +55,7 @@ function puedeVerModulo(string $dataModule) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= (defined('ENTORNO') && ENTORNO === 'pruebas') ? '[PRUEBAS] ' : '' ?>VAMER — Dashboard</title>
+  <title><?= (defined('ENTORNO') && ENTORNO === 'pruebas') ? '[PRUEBAS] ' : '' ?><?= htmlspecialchars($sesion['empresa_nombre'] ?? 'VAMER') ?> — Dashboard</title>
   <link rel="stylesheet" href="assets/css/dashboard.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -73,13 +74,22 @@ function puedeVerModulo(string $dataModule) {
   <!-- Cabecera: logo + botón hamburguesa -->
   <div class="sidebar-logo">
     <div style="display:flex;align-items:center;gap:10px">
-      
-      <div class="vamer-hex">V</div>
-      <div class="sb-logo-text"><h2>VAMER</h2><p>Ventas America S. de R.L</p></div>
+      <?php $empresaNombre = $sesion['empresa_nombre'] ?? 'VAMER'; $empresaSub = $empresaNombre === 'SOLDYMEG' ? 'SOLDYMEG' : 'Ventas America S. de R.L'; ?>
+      <div class="vamer-hex"><?= htmlspecialchars(substr($empresaNombre, 0, 1)) ?></div>
+      <div class="sb-logo-text"><h2><?= htmlspecialchars($empresaNombre) ?></h2><p><?= htmlspecialchars($empresaSub) ?></p></div>
     </div>
     <button id="btnMenuToggle" title="Colapsar menú">
       <div class="hbr"><span></span><span></span><span></span></div>
     </button>
+  </div>
+
+  <!-- Selector de empresa activa: cambia sin cerrar sesión (AuthController cambiar_empresa) -->
+  <div class="sb-logo-text" style="padding:10px 12px 4px">
+    <select id="selEmpresa" title="Empresa activa" style="width:100%;padding:7px 8px;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;font-weight:600">
+      <?php foreach (($sesion['empresas_permitidas'] ?? [EMPRESA_VAMER]) as $eid): ?>
+        <option value="<?= (int)$eid ?>" <?= (int)$eid === (int)($sesion['empresa_activa'] ?? EMPRESA_VAMER) ? 'selected' : '' ?>><?= htmlspecialchars(empresaNombre((int)$eid)) ?></option>
+      <?php endforeach; ?>
+    </select>
   </div>
 
   <div class="sidebar-nav">
@@ -90,7 +100,7 @@ function puedeVerModulo(string $dataModule) {
     </a>
 
     <!-- ── 1. ADMINISTRACIÓN ── -->
-    <?php if (puedeVerModulo('usuarios') || puedeVerModulo('roles') || puedeVerModulo('backups')): ?>
+    <?php if (puedeVerModulo('usuarios') || puedeVerModulo('roles') || puedeVerModulo('backups') || puedeVerModulo('empresas')): ?>
     <div class="nav-group" id="grp-admin">
       <div class="nav-group-header" onclick="toggleGrupo('admin')" title="Administración">
         <span class="nav-icon">⚙️</span>
@@ -101,6 +111,7 @@ function puedeVerModulo(string $dataModule) {
         <?php if (puedeVerModulo('usuarios')): ?><a class="nav-item" data-module="usuarios" title="Usuarios"><span class="nav-icon">👥</span><span class="nav-text">Usuarios</span></a><?php endif; ?>
         <?php if (puedeVerModulo('roles')): ?><a class="nav-item" data-module="roles" title="Roles y Permisos"><span class="nav-icon">🔑</span><span class="nav-text">Roles y Permisos</span></a><?php endif; ?>
         <?php if (puedeVerModulo('backups')): ?><a class="nav-item" data-module="backups" title="Respaldos"><span class="nav-icon">💾</span><span class="nav-text">Respaldos</span></a><?php endif; ?>
+        <?php if (puedeVerModulo('empresas')): ?><a class="nav-item" data-module="empresas" title="Datos de la Empresa"><span class="nav-icon">🏢</span><span class="nav-text">Empresa</span></a><?php endif; ?>
       </div>
     </div>
     <?php endif; ?>
@@ -236,7 +247,7 @@ function puedeVerModulo(string $dataModule) {
     $modulos = [
       'inicio','clientes','vehiculos','inventario','requisiciones','compras','proveedores',
       'solicitudes','ordenes','cotizaciones','movimientos','catalogo','facturacion','cai','libro_ventas',
-      'pagos','planillas','vacaciones','recibos','asistencia','marcaciones','carnets','gastos','reportes','usuarios_roles','backups',
+      'pagos','planillas','vacaciones','recibos','asistencia','marcaciones','carnets','gastos','reportes','usuarios_roles','backups','empresas',
     ];
     foreach ($modulos as $mod) {
       $f = __DIR__ . "/views/modulos/{$mod}.php";
@@ -297,5 +308,6 @@ function puedeVerModulo(string $dataModule) {
 <script src="assets/js/modules/gastos.js"></script>
 <script src="assets/js/modules/catalogo.js"></script>
 <script src="assets/js/modules/requisiciones.js"></script>
+<script src="assets/js/modules/empresas.js"></script>
 </body>
 </html>

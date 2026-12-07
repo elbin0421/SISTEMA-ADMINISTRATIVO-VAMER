@@ -97,6 +97,7 @@ function filtrarVehiculos() {
 // ── MODAL NUEVO / EDITAR ─────────────────────────────────────
 
 async function abrirModalVehiculo() {
+  vehiculoRapidoCallback = false;
   document.getElementById('vId').value = '';
   document.getElementById('vClienteBuscar').value = '';
   document.getElementById('vClienteId').value = '';
@@ -166,11 +167,16 @@ async function guardarVehiculo() {
     toast(id ? 'Vehículo actualizado.' : 'Vehículo registrado correctamente.', 'success');
     cargarVehiculos();
     if (!id && vehiculoRapidoCallback) {
+      const modo = vehiculoRapidoCallback;
       vehiculoRapidoCallback = false;
       const nuevoId = r.data.id;
-      await cargarVehiculosOT(vehiculoRapidoClienteId);
-      const sel = document.getElementById('otVehiculoSelect');
-      if (sel) { sel.value = nuevoId; autoLlenarVehiculoOT(); }
+      if (modo === 'sol') {
+        await solCargarVehiculos(vehiculoRapidoClienteId, nuevoId);
+      } else {
+        await cargarVehiculosOT(vehiculoRapidoClienteId);
+        const sel = document.getElementById('otVehiculoSelect');
+        if (sel) { sel.value = nuevoId; autoLlenarVehiculoOT(); }
+      }
     }
   } else {
     errEl.textContent = r.data.error || 'Error al guardar.';

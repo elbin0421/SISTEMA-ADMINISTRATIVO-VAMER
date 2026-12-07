@@ -98,6 +98,8 @@ class PlanillaModel {
      * Vista previa (sin guardar).
      */
     public static function previsualizar(int $mes, int $anio, string $quincena = '1ra', array $extrasMap = [], int $empresa_id = 0): array {
+        // MULTIEMPRESA: 0 nunca significa "todas"; siempre la empresa activa.
+        $empresa_id = $empresa_id ?: empresaActiva();
         $empleados = EmpleadoModel::listar('activo', '', $empresa_id);
         $detalle   = [];
         foreach ($empleados as $emp) {
@@ -118,9 +120,11 @@ class PlanillaModel {
      */
     public static function generar(int $mes, int $anio, string $quincena, string $fecha_pago, string $observaciones, array $extrasMap, int $usuario_id, int $excluirId = 0, int $empresa_id = 0, array $recibosIds = [], array $asistenciaIds = []): int {
         $pdo = getDB();
+        // MULTIEMPRESA: la planilla siempre es de la empresa activa.
+        $empresa_id = $empresa_id ?: empresaActiva();
 
-        $sql = "SELECT id_planilla FROM planillas WHERE periodo_mes=? AND periodo_anio=? AND quincena=? AND (empresa_id = ? OR (empresa_id IS NULL AND ? = 0))";
-        $params = [$mes, $anio, $quincena, $empresa_id ?: null, $empresa_id];
+        $sql = "SELECT id_planilla FROM planillas WHERE periodo_mes=? AND periodo_anio=? AND quincena=? AND empresa_id = ?";
+        $params = [$mes, $anio, $quincena, $empresa_id];
         if ($excluirId > 0) {
             $sql .= " AND id_planilla != ?";
             $params[] = $excluirId;
@@ -128,7 +132,7 @@ class PlanillaModel {
         $chk = $pdo->prepare($sql);
         $chk->execute($params);
         if ($chk->fetch()) {
-            $empNombre = $empresa_id === 1 ? 'SOLDYMEG' : ($empresa_id === 2 ? 'VAMER' : '');
+            $empNombre = empresaNombre($empresa_id);
             throw new Exception("Ya existe la planilla de la {$quincena} quincena de " . self::nombreMes($mes) . " $anio" . ($empNombre ? " para $empNombre" : "") . ".");
         }
 
@@ -159,7 +163,7 @@ class PlanillaModel {
                 $totales['total_neto'],
                 $observaciones,
                 $usuario_id,
-                $empresa_id ?: null,
+                $empresa_id,
             ]);
             $planilla_id = (int)$pdo->lastInsertId();
 
@@ -214,9 +218,10 @@ class PlanillaModel {
 
     public static function listar(int $empresa_id = 0): array {
         $pdo    = getDB();
-        $where  = "WHERE p.quincena NOT IN ('catorceavo','aguinaldo')";
-        $params = [];
-        if ($empresa_id) { $where .= ' AND p.empresa_id = ?'; $params[] = $empresa_id; }
+        // MULTIEMPRESA: 0 nunca significa "todas"; siempre la empresa activa.
+        $empresa_id = $empresa_id ?: empresaActiva();
+        $where  = "WHERE p.quincena NOT IN ('catorceavo','aguinaldo') AND p.empresa_id = ?";
+        $params = [$empresa_id];
         $stmt = $pdo->prepare("
             SELECT p.*, u.nombre AS usuario,
                    emp.nombre AS empresa_nombre,
@@ -237,9 +242,9 @@ class PlanillaModel {
             SELECT p.*, u.nombre AS usuario
             FROM planillas p
             JOIN usuarios u ON u.id_usuario = p.usuario_id
-            WHERE p.id_planilla = ?
+            WHERE p.id_planilla = ? AND p.empresa_id = ?
         ");
-        $stmt->execute([$id]);
+        $stmt->execute([$id, empresaActiva()]);
         $planilla = $stmt->fetch();
         if (!$planilla) return null;
 
@@ -261,13 +266,14 @@ class PlanillaModel {
      */
     public static function resumenMensual(int $mes, int $anio, int $empresa_id = 0): array {
         $pdo = getDB();
+        // MULTIEMPRESA: 0 nunca significa "todas"; siempre la empresa activa.
+        $empresa_id = $empresa_id ?: empresaActiva();
         $sql = "SELECT p.id_planilla, p.quincena, p.estado, p.empresa_id, p.total_neto,
                        emp.nombre AS empresa_nombre
                 FROM planillas p
                 LEFT JOIN empresas emp ON emp.id_empresa = p.empresa_id
-                WHERE p.periodo_mes = ? AND p.periodo_anio = ? AND p.quincena IN ('1ra','2da')";
-        $params = [$mes, $anio];
-        if ($empresa_id) { $sql .= ' AND p.empresa_id = ?'; $params[] = $empresa_id; }
+                WHERE p.periodo_mes = ? AND p.periodo_anio = ? AND p.quincena IN ('1ra','2da') AND p.empresa_id = ?";
+        $params = [$mes, $anio, $empresa_id];
         $sql .= ' ORDER BY p.quincena, p.id_planilla';
         $st = $pdo->prepare($sql); $st->execute($params);
         $planillas = $st->fetchAll();
@@ -328,21 +334,22 @@ class PlanillaModel {
     }
 
     public static function cerrar(int $id): bool {
-        return getDB()->prepare("UPDATE planillas SET estado='cerrada' WHERE id_planilla=?")
-            ->execute([$id]);
+        // MULTIEMPRESA: solo una planilla de la empresa activa.
+        return getDB()->prepare("UPDATE planillas SET estado='cerrada' WHERE id_planilla=? AND empresa_id=?")
+            ->execute([$id, empresaActiva()]);
     }
 
     public static function eliminar(int $id): bool {
         $pdo  = getDB();
-        $stmt = $pdo->prepare("SELECT estado FROM planillas WHERE id_planilla=?");
-        $stmt->execute([$id]);
+        $stmt = $pdo->prepare("SELECT estado FROM planillas WHERE id_planilla=? AND empresa_id=?");
+        $stmt->execute([$id, empresaActiva()]);
         $p = $stmt->fetch();
         if (!$p) throw new Exception('Planilla no encontrada.');
         if ($p['estado'] === 'cerrada') throw new Exception('No se puede eliminar una planilla cerrada.');
         // Liberar los recibos que se habían aplicado a esta planilla
         ReciboModel::liberarPlanilla($pdo, $id);
         AsistenciaModel::liberarPlanilla($pdo, $id);
-        return $pdo->prepare("DELETE FROM planillas WHERE id_planilla=?")->execute([$id]);
+        return $pdo->prepare("DELETE FROM planillas WHERE id_planilla=? AND empresa_id=?")->execute([$id, empresaActiva()]);
     }
 
     private static function sumarTotales(array $detalle): array {

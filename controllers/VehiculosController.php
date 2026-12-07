@@ -27,42 +27,48 @@ match(true) {
 };
 
 function listar(): void {
-    $stmt = getDB()->query("
+    // MULTIEMPRESA: solo vehículos de la empresa activa.
+    $stmt = getDB()->prepare("
         SELECT v.*, c.nombre AS cliente
         FROM vehiculos v
         JOIN clientes c ON c.id_cliente = v.cliente_id
-        WHERE v.estado = 'activo'
+        WHERE v.estado = 'activo' AND v.empresa_id = ?
         ORDER BY v.placa
     ");
+    $stmt->execute([empresaActiva()]);
     responder(200, ['ok' => true, 'data' => $stmt->fetchAll()]);
 }
 
 function tipos(): void {
-    $stmt = getDB()->query("
+    // MULTIEMPRESA: solo tipos de la empresa activa.
+    $stmt = getDB()->prepare("
         SELECT id_tipo, nombre FROM tipos_vehiculo
-        WHERE estado = 'activo'
+        WHERE estado = 'activo' AND empresa_id = ?
         ORDER BY id_tipo
     ");
+    $stmt->execute([empresaActiva()]);
     responder(200, ['ok' => true, 'data' => $stmt->fetchAll()]);
 }
 
 function porCliente(): void {
     $clienteId = (int)($_GET['cliente_id'] ?? 0);
     if (!$clienteId) { responder(400, ['error' => 'cliente_id requerido']); return; }
+    // MULTIEMPRESA: el cliente y sus vehículos deben ser de la empresa activa.
     $stmt = getDB()->prepare("
-        SELECT id_vehiculo, placa, marca, modelo, anio, color, numero_motor, numero_chasis
-        FROM vehiculos
-        WHERE cliente_id = ? AND estado = 'activo'
-        ORDER BY placa
+        SELECT v.id_vehiculo, v.placa, v.marca, v.modelo, v.anio, v.color, v.numero_motor, v.numero_chasis
+        FROM vehiculos v
+        JOIN clientes c ON c.id_cliente = v.cliente_id
+        WHERE v.cliente_id = ? AND v.estado = 'activo' AND v.empresa_id = ? AND c.empresa_id = ?
+        ORDER BY v.placa
     ");
-    $stmt->execute([$clienteId]);
+    $stmt->execute([$clienteId, empresaActiva(), empresaActiva()]);
     responder(200, ['ok' => true, 'data' => $stmt->fetchAll()]);
 }
 
 function obtener(): void {
     $id = (int)($_GET['id'] ?? 0);
-    $stmt = getDB()->prepare("SELECT * FROM vehiculos WHERE id_vehiculo = ?");
-    $stmt->execute([$id]);
+    $stmt = getDB()->prepare("SELECT * FROM vehiculos WHERE id_vehiculo = ? AND empresa_id = ?");
+    $stmt->execute([$id, empresaActiva()]);
     $row = $stmt->fetch();
     if (!$row) { responder(404, ['error' => 'Vehículo no encontrado']); return; }
     responder(200, ['ok' => true, 'data' => $row]);
@@ -71,14 +77,15 @@ function obtener(): void {
 function porPlaca(): void {
     $placa = trim($_GET['placa'] ?? '');
     if (!$placa) { responder(400, ['error' => 'placa requerida']); return; }
+    // MULTIEMPRESA: solo un vehículo de la empresa activa (la placa es única global).
     $stmt = getDB()->prepare("
         SELECT v.*, c.nombre AS cliente
         FROM vehiculos v
         JOIN clientes c ON c.id_cliente = v.cliente_id
-        WHERE v.placa = ?
+        WHERE v.placa = ? AND v.empresa_id = ?
         LIMIT 1
     ");
-    $stmt->execute([$placa]);
+    $stmt->execute([$placa, empresaActiva()]);
     $row = $stmt->fetch();
     if (!$row) { responder(404, ['error' => 'Placa no encontrada']); return; }
     responder(200, ['ok' => true, 'data' => $row]);
@@ -92,15 +99,20 @@ function crear(array $sesion): void {
         responder(400, ['error' => 'cliente_id y placa son requeridos.']); return;
     }
     $pdo = getDB();
+    // MULTIEMPRESA: el cliente debe ser de la empresa activa.
+    $chkCli = $pdo->prepare("SELECT 1 FROM clientes WHERE id_cliente=? AND empresa_id=?");
+    $chkCli->execute([$clienteId, empresaActiva()]);
+    if (!$chkCli->fetch()) { responder(400, ['error' => 'Cliente no encontrado.']); return; }
     // Verificar placa única
     $ex = $pdo->prepare("SELECT id_vehiculo FROM vehiculos WHERE placa = ?");
     $ex->execute([$placa]);
     if ($ex->fetch()) { responder(409, ['error' => 'La placa ya está registrada.']); return; }
 
     $pdo->prepare("
-        INSERT INTO vehiculos (cliente_id, placa, marca, modelo, anio, color, numero_motor, numero_chasis, observaciones)
-        VALUES (?,?,?,?,?,?,?,?,?)
+        INSERT INTO vehiculos (empresa_id, cliente_id, placa, marca, modelo, anio, color, numero_motor, numero_chasis, observaciones)
+        VALUES (?,?,?,?,?,?,?,?,?,?)
     ")->execute([
+        empresaActiva(),
         $clienteId,
         strtoupper($placa),
         trim($d['marca']           ?? ''),
@@ -118,11 +130,15 @@ function editar(array $sesion): void {
     $d  = json_decode(file_get_contents('php://input'), true) ?? [];
     $id = (int)($d['id'] ?? 0);
     if (!$id) { responder(400, ['error' => 'ID requerido.']); return; }
+    // MULTIEMPRESA: el vehículo y el cliente nuevo deben ser de la empresa activa.
+    $chkCli = getDB()->prepare("SELECT 1 FROM clientes WHERE id_cliente=? AND empresa_id=?");
+    $chkCli->execute([(int)($d['cliente_id'] ?? 0), empresaActiva()]);
+    if (!$chkCli->fetch()) { responder(400, ['error' => 'Cliente no encontrado.']); return; }
     getDB()->prepare("
         UPDATE vehiculos SET
           cliente_id=?, placa=?, marca=?, modelo=?, anio=?, color=?,
           numero_motor=?, numero_chasis=?, observaciones=?
-        WHERE id_vehiculo=?
+        WHERE id_vehiculo=? AND empresa_id=?
     ")->execute([
         (int)($d['cliente_id']      ?? 0),
         strtoupper(trim($d['placa'] ?? '')),
@@ -133,7 +149,7 @@ function editar(array $sesion): void {
         trim($d['numero_motor']     ?? ''),
         trim($d['numero_chasis']    ?? ''),
         trim($d['observaciones']    ?? ''),
-        $id,
+        $id, empresaActiva(),
     ]);
     responder(200, ['ok' => true]);
 }
@@ -142,7 +158,8 @@ function eliminar(array $sesion): void {
     $d  = json_decode(file_get_contents('php://input'), true) ?? [];
     $id = (int)($d['id'] ?? 0);
     if (!$id) { responder(400, ['error' => 'ID requerido.']); return; }
-    getDB()->prepare("UPDATE vehiculos SET estado='inactivo' WHERE id_vehiculo=?")->execute([$id]);
+    // MULTIEMPRESA: solo un vehículo de la empresa activa.
+    getDB()->prepare("UPDATE vehiculos SET estado='inactivo' WHERE id_vehiculo=? AND empresa_id=?")->execute([$id, empresaActiva()]);
     responder(200, ['ok' => true]);
 }
 
@@ -153,7 +170,8 @@ function cambiarEstado(array $sesion): void {
     if (!$id || !in_array($estado, ['activo','inactivo'])) {
         responder(400, ['error' => 'Datos inválidos.']); return;
     }
-    getDB()->prepare("UPDATE vehiculos SET estado=? WHERE id_vehiculo=?")->execute([$estado, $id]);
+    // MULTIEMPRESA: solo un vehículo de la empresa activa.
+    getDB()->prepare("UPDATE vehiculos SET estado=? WHERE id_vehiculo=? AND empresa_id=?")->execute([$estado, $id, empresaActiva()]);
     responder(200, ['ok' => true]);
 }
 

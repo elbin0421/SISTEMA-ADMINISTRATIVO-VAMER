@@ -23,7 +23,7 @@ match(true) {
 };
 
 function siguienteCodigo(): void {
-    $stmt = getDB()->query("SELECT MAX(CAST(codigo AS UNSIGNED)) AS max_cod FROM catalogo_precios WHERE codigo REGEXP '^[0-9]+$'");
+    $stmt = getDB()->query("SELECT MAX(CAST(codigo AS UNSIGNED)) AS max_cod FROM catalogo_precios WHERE codigo REGEXP '^[0-9]+$' AND " . filtroEmpresa());
     $row  = $stmt->fetch();
     $next = (int)($row['max_cod'] ?? 0) + 1;
     responder(200, ['ok' => true, 'codigo' => str_pad($next, 4, '0', STR_PAD_LEFT)]);
@@ -33,7 +33,7 @@ function existe(): void {
     $desc = strtolower(trim($_GET['descripcion'] ?? ''));
     $excId = (int)($_GET['excluir_id'] ?? 0);
     if (!$desc) { responder(200, ['existe' => false]); return; }
-    $sql  = "SELECT id_catalogo FROM catalogo_precios WHERE LOWER(descripcion) = ? AND estado = 'activo'";
+    $sql  = "SELECT id_catalogo FROM catalogo_precios WHERE LOWER(descripcion) = ? AND estado = 'activo' AND " . filtroEmpresa();
     $params = [$desc];
     if ($excId) { $sql .= " AND id_catalogo != ?"; $params[] = $excId; }
     $stmt = getDB()->prepare($sql);

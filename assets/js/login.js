@@ -29,6 +29,9 @@
           localStorage.setItem('sm_nombre', data.nombre);
           localStorage.setItem('sm_rol',    data.rol);
           localStorage.setItem('sm_token',  data.token);
+          // Empresa activa inicial (la elige el servidor; aquí solo se guarda).
+          if (data.empresa_activa) localStorage.setItem('sm_empresa_activa', data.empresa_activa);
+          if (data.empresa_nombre) localStorage.setItem('sm_empresa_nombre', data.empresa_nombre);
           window.location.href = 'dashboard.php';
         } else {
           err.textContent   = data.error || 'Error al ingresar.';

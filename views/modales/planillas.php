@@ -22,9 +22,8 @@
     <div class="form-row">
       <div class="form-group">
         <label>Empresa *</label>
-        <select id="empEmpresaId">
-          <option value="1">SOLDYMEG</option>
-          <option value="2">VAMER</option>
+        <select id="empEmpresaId" disabled title="Empresa activa (se cambia con el selector del menú)">
+          <option value=""><?= htmlspecialchars($sesion['empresa_nombre'] ?? 'VAMER') ?></option>
         </select>
       </div>
       <div class="form-group">
@@ -179,10 +178,8 @@
       <div class="section-title" style="margin:0">⚙️ Ajustes por empleado</div>
       <div style="display:flex;gap:8px;align-items:center">
         <label style="font-size:12px;color:var(--muted);white-space:nowrap">Empresa:</label>
-        <select id="planFiltroEmpresa" style="padding:5px 10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px">
-          <option value="">Todas</option>
-          <option value="1">SOLDYMEG</option>
-          <option value="2">VAMER</option>
+        <select id="planFiltroEmpresa" disabled title="Empresa activa (se cambia con el selector del menú)" style="padding:5px 10px;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px">
+          <option value=""><?= htmlspecialchars($sesion['empresa_nombre'] ?? 'VAMER') ?></option>
         </select>
         <button class="btn btn-secondary btn-sm" onclick="cargarExtrasEmpleados()">🔄 Cargar empleados</button>
       </div>

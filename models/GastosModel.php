@@ -5,7 +5,8 @@ class GastosModel {
 
     public static function listar(array $filtros = []): array {
         $pdo = getDB();
-        $where = ['1=1']; $params = [];
+        // Solo gastos de la empresa activa.
+        $where = [whereEmpresa('g')]; $params = [];
         if (!empty($filtros['mes']))    { $where[] = 'g.mes_declaracion=?';  $params[] = (int)$filtros['mes']; }
         if (!empty($filtros['anio']))   { $where[] = 'g.anio_declaracion=?'; $params[] = (int)$filtros['anio']; }
         if (!empty($filtros['estado'])) { $where[] = 'g.estado=?';           $params[] = $filtros['estado']; }
@@ -45,7 +46,7 @@ class GastosModel {
         $stmt = $pdo->prepare("
             SELECT g.*, u.nombre AS registrado_por
             FROM gastos_dmc g LEFT JOIN usuarios u ON u.id_usuario = g.usuario_id
-            WHERE g.id_gasto = ?");
+            WHERE g.id_gasto = ? AND " . whereEmpresa('g'));
         $stmt->execute([$id]);
         $g = $stmt->fetch();
         if (!$g) return null;
@@ -72,8 +73,8 @@ class GastosModel {
                 INSERT INTO gastos_dmc
                   (fecha, rtn_proveedor, nombre_proveedor, tipo_documento, numero_factura,
                    categoria, descripcion, uso_en, subtotal, tasa_isv, isv, total, deducible,
-                   mes_declaracion, anio_declaracion, estado, observaciones, usuario_id)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+                   mes_declaracion, anio_declaracion, estado, observaciones, usuario_id, empresa_id)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
                 ->execute([
                     $d['fecha'],
                     trim($d['rtn_proveedor'] ?? '') ?: null,
@@ -87,6 +88,7 @@ class GastosModel {
                     $d['estado'] ?? 'pendiente',
                     trim($d['observaciones'] ?? '') ?: null,
                     $uid,
+                    empresaActiva(),
                 ]);
             $gasto_id = (int)$pdo->lastInsertId();
             self::guardarItems($pdo, $gasto_id, $items, $tasa);
@@ -98,7 +100,7 @@ class GastosModel {
     public static function actualizar(int $id, array $d): bool {
         $pdo   = getDB();
         $items = $d['items'] ?? [];
-        $chk = $pdo->prepare('SELECT estado FROM gastos_dmc WHERE id_gasto=?'); $chk->execute([$id]);
+        $chk = $pdo->prepare('SELECT estado FROM gastos_dmc WHERE id_gasto=? AND ' . whereEmpresa()); $chk->execute([$id]);
         $row = $chk->fetch();
         if (!$row || $row['estado']==='declarado') throw new Exception('No se puede modificar un gasto declarado.');
         $tasa = in_array((int)($d['tasa_isv'] ?? 15), [0, 15, 18]) ? (int)$d['tasa_isv'] : 15;
@@ -116,7 +118,7 @@ class GastosModel {
                   fecha=?, rtn_proveedor=?, nombre_proveedor=?, tipo_documento=?, numero_factura=?,
                   categoria=?, descripcion=?, uso_en=?, subtotal=?, tasa_isv=?, isv=?, total=?, deducible=?,
                   mes_declaracion=?, anio_declaracion=?, estado=?, observaciones=?
-                WHERE id_gasto=?")
+                WHERE id_gasto=? AND " . whereEmpresa())
                 ->execute([
                     $d['fecha'],
                     trim($d['rtn_proveedor'] ?? '') ?: null,
@@ -246,21 +248,21 @@ class GastosModel {
     }
 
     public static function eliminar(int $id): bool {
-        $chk = getDB()->prepare('SELECT estado FROM gastos_dmc WHERE id_gasto=?'); $chk->execute([$id]);
+        $chk = getDB()->prepare('SELECT estado FROM gastos_dmc WHERE id_gasto=? AND ' . whereEmpresa()); $chk->execute([$id]);
         $row = $chk->fetch();
         if (!$row) throw new Exception('Gasto no encontrado.');
         if ($row['estado']==='declarado') throw new Exception('No se puede eliminar un gasto declarado.');
-        return (bool)getDB()->prepare("DELETE FROM gastos_dmc WHERE id_gasto=?")->execute([$id]);
+        return (bool)getDB()->prepare("DELETE FROM gastos_dmc WHERE id_gasto=? AND " . whereEmpresa())->execute([$id]);
     }
 
     public static function declararMes(int $mes, int $anio): int {
-        $stmt = getDB()->prepare("UPDATE gastos_dmc SET estado='declarado' WHERE mes_declaracion=? AND anio_declaracion=? AND estado='pendiente'");
+        $stmt = getDB()->prepare("UPDATE gastos_dmc SET estado='declarado' WHERE mes_declaracion=? AND anio_declaracion=? AND estado='pendiente' AND " . whereEmpresa());
         $stmt->execute([$mes, $anio]);
         return $stmt->rowCount();
     }
 
     public static function resumen(int $mes, int $anio): array {
-        $stmt = getDB()->prepare("SELECT COUNT(*) AS total_registros,SUM(subtotal) AS total_subtotal,SUM(isv) AS total_isv,SUM(total) AS total_general,SUM(IF(deducible=1,subtotal,0)) AS total_deducible,SUM(IF(deducible=0,subtotal,0)) AS total_no_deducible,SUM(IF(estado='declarado',total,0)) AS total_declarado,SUM(IF(estado='pendiente',total,0)) AS total_pendiente FROM gastos_dmc WHERE mes_declaracion=? AND anio_declaracion=?");
+        $stmt = getDB()->prepare("SELECT COUNT(*) AS total_registros,SUM(subtotal) AS total_subtotal,SUM(isv) AS total_isv,SUM(total) AS total_general,SUM(IF(deducible=1,subtotal,0)) AS total_deducible,SUM(IF(deducible=0,subtotal,0)) AS total_no_deducible,SUM(IF(estado='declarado',total,0)) AS total_declarado,SUM(IF(estado='pendiente',total,0)) AS total_pendiente FROM gastos_dmc WHERE mes_declaracion=? AND anio_declaracion=? AND " . whereEmpresa());
         $stmt->execute([$mes, $anio]);
         return $stmt->fetch();
     }

@@ -59,14 +59,19 @@ function crear(array $sesion): void {
     if (!$clienteId || !$desc) {
         responder(400, ['error' => 'Cliente y descripcion son requeridos.']); return;
     }
+    // El cliente debe existir en la empresa activa
+    require_once __DIR__ . '/../models/ClienteModel.php';
+    if (!ClienteModel::obtener($clienteId)) {
+        responder(404, ['error' => 'Cliente no encontrado.']); return;
+    }
     try {
         $pdo = getDB();
         $pdo->prepare("
             INSERT INTO ordenes_trabajo
-              (numero_orden, fecha_apertura, cliente_id, usuario_id,
+              (empresa_id, numero_orden, fecha_apertura, cliente_id, usuario_id,
                placa, marca, modelo, anio, color, kilometraje,
                numero_motor, numero_chasis, descripcion_trabajo, estado, observaciones)
-            VALUES ('TEMP',?,?,?,?,?,?,?,?,?,?,?,?,'borrador',?)
+            VALUES (" . empresaActiva() . ",'TEMP',?,?,?,?,?,?,?,?,?,?,?,?,'borrador',?)
         ")->execute([
             $d['fecha_apertura']     ?? date('Y-m-d'),
             $clienteId,
@@ -104,6 +109,14 @@ function editar(array $sesion): void {
     if (in_array($ot['estado'], ['facturada', 'anulada'])) {
         responder(400, ['error' => 'No se puede editar una OT facturada o anulada.']); return;
     }
+    // El cliente debe existir en la empresa activa
+    $nuevoCliente = (int)($d['cliente_id'] ?? 0);
+    if ($nuevoCliente) {
+        require_once __DIR__ . '/../models/ClienteModel.php';
+        if (!ClienteModel::obtener($nuevoCliente)) {
+            responder(404, ['error' => 'Cliente no encontrado']); return;
+        }
+    }
     try {
         $pdo = getDB();
         $pdo->prepare("
@@ -111,7 +124,7 @@ function editar(array $sesion): void {
               cliente_id=?, fecha_apertura=?,
               placa=?, marca=?, modelo=?, anio=?, color=?, kilometraje=?,
               numero_motor=?, numero_chasis=?, descripcion_trabajo=?, observaciones=?
-            WHERE id_orden=?
+            WHERE id_orden=? AND " . filtroEmpresa() . "
         ")->execute([
             (int)($d['cliente_id']       ?? 0),
             $d['fecha_apertura']         ?? date('Y-m-d'),
@@ -166,10 +179,13 @@ function agregarMaterial(array $sesion): void {
     if (!$ordId || $cant <= 0 || (!$matId && !$desc)) {
         responder(400, ['error' => 'Datos invalidos.']); return;
     }
+    // Solo se pueden agregar materiales a una OT de la empresa activa
+    $ot = OrdenModel::obtener($ordId);
+    if (!$ot) { responder(404, ['error' => 'Orden no encontrada']); return; }
     $pdo = getDB();
     // Materiales de OT son solo una lista: NO descuentan inventario.
     if ($matId) {
-        $mat = $pdo->prepare("SELECT nombre, unidad_medida FROM materiales WHERE id_material=?");
+        $mat = $pdo->prepare("SELECT nombre, unidad_medida FROM materiales WHERE id_material=? AND " . filtroEmpresa());
         $mat->execute([$matId]);
         $row = $mat->fetch();
         if ($row) {
@@ -181,8 +197,8 @@ function agregarMaterial(array $sesion): void {
     }
     $pdo->prepare("
         INSERT INTO detalle_orden_materiales
-          (orden_id, material_id, descripcion, unidad_medida, cantidad, precio_unitario, subtotal)
-        VALUES (?,?,?,?,?,?,?)
+          (empresa_id, orden_id, material_id, descripcion, unidad_medida, cantidad, precio_unitario, subtotal)
+        VALUES (" . empresaActiva() . ",?,?,?,?,?,?,?)
     ")->execute([$ordId, $matId, $desc, $um ?: 'unidad', $cant, $precio, $cant * $precio]);
     responder(201, ['ok' => true]);
 }
@@ -204,7 +220,10 @@ function agregarManoObra(array $sesion): void {
     $dias  = (float)($d['dias']     ?? 1);
     $tarifa = (float)($d['tarifa_dia'] ?? 0);
     if (!$ordId || !$desc) { responder(400, ['error' => 'Datos incompletos.']); return; }
-    $sub = isset($d['subtotal_override']) ? (float)$d['subtotal_override'] : round($dias * $tarifa * 1.35, 2);
+    // Solo se puede agregar mano de obra a una OT de la empresa activa
+    $ot = OrdenModel::obtener($ordId);
+    if (!$ot) { responder(404, ['error' => 'Orden no encontrada']); return; }
+    $sub = isset($d['subtotal_override']) ? (float)$d['subtotal_override'] : round($dias * $tarifa, 2);
     OrdenModel::agregarManoObra($ordId, $desc, $dias, $tarifa, $sub);
     responder(201, ['ok' => true]);
 }
@@ -234,6 +253,10 @@ function subirFoto(array $sesion): void {
     if (!$ordenId) { responder(400, ['error' => 'orden_id requerido.']); return; }
     if (!$base64)  { responder(400, ['error' => 'Archivo requerido.']); return; }
 
+    // Solo se pueden subir fotos a una OT de la empresa activa
+    $ot = OrdenModel::obtener($ordenId);
+    if (!$ot) { responder(404, ['error' => 'Orden no encontrada']); return; }
+
     if (preg_match('/^data:image\/(jpeg|jpg|png|webp);base64,(.+)$/', $base64, $m)) {
         $ext  = $m[1] === 'jpeg' ? 'jpg' : $m[1];
         $data = base64_decode($m[2]);
@@ -246,7 +269,7 @@ function subirFoto(array $sesion): void {
     if ($data === false) { responder(400, ['error' => 'No se pudo procesar el archivo.']); return; }
     if (strlen($data) > 15 * 1024 * 1024) { responder(400, ['error' => 'El archivo supera el tamaño máximo (15MB).']); return; }
 
-    $dir = __DIR__ . "/../assets/uploads/ordenes/{$ordenId}";
+    $dir = __DIR__ . '/../' . empresaUploadPath((int)$ot['empresa_id'], "ordenes/{$ordenId}");
     if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
         responder(500, ['error' => 'No se pudo crear el directorio de subida.']); return;
     }
@@ -255,7 +278,7 @@ function subirFoto(array $sesion): void {
         responder(500, ['error' => 'No se pudo guardar el archivo en el servidor.']); return;
     }
 
-    $rutaRelativa = "assets/uploads/ordenes/{$ordenId}/{$archivo}";
+    $rutaRelativa = empresaUploadPath((int)$ot['empresa_id'], "ordenes/{$ordenId}") . $archivo;
     $idFoto = OrdenModel::agregarFoto($ordenId, $rutaRelativa, $nombre, $sesion['usuario_id']);
     responder(201, ['ok' => true, 'foto' => [
         'id_foto' => $idFoto, 'ruta' => $rutaRelativa, 'nombre_original' => $nombre,

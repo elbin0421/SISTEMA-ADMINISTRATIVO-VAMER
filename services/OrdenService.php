@@ -53,7 +53,7 @@ class OrdenService {
         ];
         // O.T. originada por una cotización aprobada: al finalizar queda habilitada la facturación
         if ($nuevo_estado === 'finalizada' && !empty($ot['cotizacion_origen_id'])) {
-            $st = getDB()->prepare("SELECT numero_cotizacion FROM cotizaciones WHERE id_cotizacion=?");
+            $st = getDB()->prepare("SELECT numero_cotizacion FROM cotizaciones WHERE id_cotizacion=? AND " . filtroEmpresa());
             $st->execute([$ot['cotizacion_origen_id']]);
             $res['cotizacion_lista'] = $st->fetchColumn() ?: null;
         }

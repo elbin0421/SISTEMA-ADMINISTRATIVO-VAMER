@@ -63,14 +63,41 @@ let vehiculoRapidoClienteId = null;
 let currentCotId           = null;
 
 // ── AUTH ─────────────────────────────────────────────────────
+// La empresa activa vive en la sesión del servidor (sesiones_admin).
+// Aquí solo se GUARDA una copia para mostrarla; NUNCA se envía en
+// los fetch de datos: el servidor la lee de la sesión con empresaActiva().
 const token  = localStorage.getItem('sm_token') || '';
 const nombre = localStorage.getItem('sm_nombre') || '—';
 const rol    = localStorage.getItem('sm_rol')    || '—';
+const empresaActiva = localStorage.getItem('sm_empresa_activa') || '';
+const empresaNombre = localStorage.getItem('sm_empresa_nombre') || '';
 document.getElementById('sidebarNombre').textContent = nombre;
 document.getElementById('sidebarRol').textContent    = rol;
 if (!token) { window.location.href = 'login.html'; }
 fetch('controllers/AuthController.php?action=verificar', { credentials:'include' })
-  .then(r => r.json()).then(d => { if (!d.ok) { localStorage.clear(); window.location.href='login.html'; } });
+  .then(r => r.json()).then(d => {
+    if (!d.ok) { localStorage.clear(); window.location.href='login.html'; return; }
+    if (d.empresa_activa) localStorage.setItem('sm_empresa_activa', d.empresa_activa);
+    if (d.empresa_nombre) localStorage.setItem('sm_empresa_nombre', d.empresa_nombre);
+  });
+
+// ── SELECTOR DE EMPRESA ──────────────────────────────────────
+// Único punto donde la empresa viaja al servidor: la acción
+// cambiar_empresa del AuthController (POST JSON). Cambia la empresa
+// activa de la sesión sin cerrar sesión ni pedir la clave.
+async function cambiarEmpresa(empresaId) {
+  const r = await api('controllers/AuthController.php?action=cambiar_empresa', { method:'POST', body: JSON.stringify({ empresa_id: +empresaId }) });
+  if (r.ok && r.data.ok) {
+    localStorage.setItem('sm_empresa_activa', r.data.empresa_activa);
+    localStorage.setItem('sm_empresa_nombre', r.data.empresa_nombre);
+    window.location.reload();
+  } else {
+    toast(r.data?.error || 'No se pudo cambiar de empresa.', 'error');
+    const sel = document.getElementById('selEmpresa');
+    if (sel) sel.value = localStorage.getItem('sm_empresa_activa') || sel.value;
+  }
+}
+document.getElementById('selEmpresa')?.addEventListener('change', function() { cambiarEmpresa(this.value); });
 
 // ── MENÚ MÓVIL ───────────────────────────────────────────────
 const sidebar = document.getElementById('sidebar');
@@ -96,7 +123,7 @@ function updateClock() {
 updateClock(); setInterval(updateClock, 1000);
 
 // ── NAVEGACIÓN ───────────────────────────────────────────────
-const modTitles = { inicio:'Inicio', clientes:'Clientes', vehiculos:'Vehículos', inventario:'Inventario', requisiciones:'Requisiciones de Materiales', compras:'Compras', proveedores:'Proveedores', ordenes:'Órdenes de Trabajo', solicitudes:'Solicitudes', usuarios:'Usuarios', roles:'Roles y Permisos', cotizaciones:'Cotizaciones', movimientos:'Movimientos', catalogo:'Catálogo de Precios', facturacion:'Facturación', libro_ventas:'Libro de Ventas', vacaciones:'Vacaciones', recibos:'Recibos', asistencia:'Tiempo Extra y Días Faltados', marcaciones:'Asistencia Diaria', backups:'Respaldos de la Base de Datos', carnets:'Carnets de Empleados', gastos:'Gastos DMC / SAR Honduras' };
+const modTitles = { inicio:'Inicio', clientes:'Clientes', vehiculos:'Vehículos', inventario:'Inventario', requisiciones:'Requisiciones de Materiales', compras:'Compras', proveedores:'Proveedores', ordenes:'Órdenes de Trabajo', solicitudes:'Solicitudes', usuarios:'Usuarios', roles:'Roles y Permisos', empresas:'Datos de la Empresa', cotizaciones:'Cotizaciones', movimientos:'Movimientos', catalogo:'Catálogo de Precios', facturacion:'Facturación', libro_ventas:'Libro de Ventas', vacaciones:'Vacaciones', recibos:'Recibos', asistencia:'Tiempo Extra y Días Faltados', marcaciones:'Asistencia Diaria', backups:'Respaldos de la Base de Datos', carnets:'Carnets de Empleados', gastos:'Gastos DMC / SAR Honduras' };
 document.querySelectorAll('.nav-item[data-module]').forEach(el => {
   el.addEventListener('click', function() {
     const mod = this.dataset.module;
@@ -133,6 +160,7 @@ document.querySelectorAll('.nav-item[data-module]').forEach(el => {
       asistencia: () => { if (typeof cargarAsistencia === 'function') cargarAsistencia(); },
       marcaciones: () => { if (typeof cargarMarcaciones === 'function') cargarMarcaciones(); },
       gastos: () => { initFiltrosGastos(); cargarGastos(); },
+      empresas: () => { if (typeof cargarEmpresas === 'function') cargarEmpresas(); },
       reportes:  () => { if (typeof switchReporte === 'function') switchReporte(this.dataset.reporte || reporteActual); },
       cai:       () => cargarModuloCAI(),
     };

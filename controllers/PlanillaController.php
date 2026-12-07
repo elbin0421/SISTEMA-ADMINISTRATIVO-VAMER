@@ -32,8 +32,8 @@ match(true) {
 };
 
 function listar(): void {
-    $empresa_id = (int)($_GET['empresa_id'] ?? 0);
-    responder(200, ['ok' => true, 'data' => PlanillaModel::listar($empresa_id)]);
+    // MULTIEMPRESA: nunca se lee empresa_id de la petición; siempre la activa.
+    responder(200, ['ok' => true, 'data' => PlanillaModel::listar(empresaActiva())]);
 }
 function obtener(): void {
     $id = (int)($_GET['id'] ?? 0);
@@ -45,26 +45,25 @@ function previsualizar(): void {
     $mes      = (int)($_GET['mes']      ?? date('m'));
     $anio     = (int)($_GET['anio']     ?? date('Y'));
     $quincena   = $_GET['quincena']         ?? '1ra';
-    $empresa_id = (int)($_GET['empresa_id'] ?? 0);
     try {
-        responder(200, ['ok' => true, 'data' => PlanillaModel::previsualizar($mes, $anio, $quincena, [], $empresa_id)]);
+        responder(200, ['ok' => true, 'data' => PlanillaModel::previsualizar($mes, $anio, $quincena, [], empresaActiva())]);
     } catch (Exception $e) { responder(400, ['error' => $e->getMessage()]); }
 }
 function resumenMensual(): void {
     $mes  = (int)($_GET['mes']  ?? date('n'));
     $anio = (int)($_GET['anio'] ?? date('Y'));
     if ($mes < 1 || $mes > 12 || $anio < 2000) { responder(400, ['error' => 'Mes o año inválido']); return; }
-    responder(200, ['ok' => true, 'data' => PlanillaModel::resumenMensual($mes, $anio, (int)($_GET['empresa_id'] ?? 0))]);
+    responder(200, ['ok' => true, 'data' => PlanillaModel::resumenMensual($mes, $anio, empresaActiva())]);
 }
 function recibosPendientes(): void {
     $hasta = $_GET['hasta'] ?? date('Y-m-d');
     if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $hasta)) { responder(400, ['error' => 'Fecha inválida']); return; }
-    responder(200, ['ok' => true, 'data' => ReciboModel::pendientesPlanilla($hasta, (int)($_GET['empresa_id'] ?? 0), (string)($_GET['quincena'] ?? '1ra'))]);
+    responder(200, ['ok' => true, 'data' => ReciboModel::pendientesPlanilla($hasta, empresaActiva(), (string)($_GET['quincena'] ?? '1ra'))]);
 }
 function asistenciaPendiente(): void {
     $hasta = $_GET['hasta'] ?? date('Y-m-d');
     if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $hasta)) { responder(400, ['error' => 'Fecha inválida']); return; }
-    responder(200, ['ok' => true, 'data' => AsistenciaModel::pendientesPlanilla($hasta, (int)($_GET['empresa_id'] ?? 0))]);
+    responder(200, ['ok' => true, 'data' => AsistenciaModel::pendientesPlanilla($hasta, empresaActiva())]);
 }
 function recibosDePlanilla(): void {
     responder(200, ['ok' => true, 'data' => ReciboModel::deLaPlanilla((int)($_GET['id'] ?? 0))]);
@@ -76,7 +75,7 @@ function generar(array $sesion): void {
     $anio     = (int)($d['anio']     ?? 0);
     $quincena = trim($d['quincena']  ?? '1ra');
     $excluirId  = (int)($d['excluir_id']  ?? 0);
-    $empresa_id = (int)($d['empresa_id']  ?? 0);
+    // MULTIEMPRESA: nunca se lee empresa_id del cuerpo; siempre la activa.
     if (!$mes || !$anio) { responder(400, ['error' => 'mes, anio y quincena requeridos']); return; }
     $extrasMap = [];
     foreach (($d['extras'] ?? []) as $item) {
@@ -91,7 +90,7 @@ function generar(array $sesion): void {
             $extrasMap,
             $sesion['usuario_id'],
             $excluirId,
-            $empresa_id,
+            empresaActiva(),
             array_map('intval', (array)($d['recibos_ids'] ?? [])),
             array_map('intval', (array)($d['asistencia_ids'] ?? []))
         );

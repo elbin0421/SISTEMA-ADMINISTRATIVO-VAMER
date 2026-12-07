@@ -130,7 +130,7 @@ function crDatos() {
     telefono: c.mostrar_telefono ? (c.telefono_carnet || e.telefono || '') : '', puesto: e.puesto || '',
     ingreso: c.mostrar_ingreso ? crFmtIngreso(e.fecha_ingreso) : '', empresa,
     direccion: e.empresa_direccion || '', empTel: CR_TEL_RRHH,
-    reverso: em.texto_reverso || `Propiedad de ${empresa}\nEste documento es propiedad de ${e.empresa_id == 2 ? 'VAMER' : empresa}.\nSu uso es estrictamente personal e intransferible. En caso de extravío, se solicita a quien lo encuentre el favor de reportarlo o devolverlo llamando al número ${CR_TEL_RRHH}.`,
+    reverso: em.texto_reverso || `Propiedad de ${empresa}\nEste documento es propiedad de ${empresa}.\nSu uso es estrictamente personal e intransferible. En caso de extravío, se solicita a quien lo encuentre el favor de reportarlo o devolverlo llamando al número ${CR_TEL_RRHH}.`,
     vigencia: crFmtFecha(c.vigencia || (new Date().getFullYear() + '-12-31')),
     firmaNombre: em.firma_nombre || '', firmaCargo: em.firma_cargo || '',
   };

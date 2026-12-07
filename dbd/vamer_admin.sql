@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 05-11-2026 a las 18:25:11
+-- Tiempo de generación: 04-12-2026 a las 23:36:08
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -69,8 +69,92 @@ INSERT INTO `asistencia_registros` (`id_registro`, `empleado_id`, `fecha`, `tipo
 (23, 30, '2026-10-16', 'dia_faltado', 10.00, 'BAJA EL 23/10', 218, 8, '2026-10-28 11:42:41'),
 (24, 35, '2026-10-16', 'dia_faltado', 15.00, 'NO REGRESO', 218, 8, '2026-10-28 11:43:10'),
 (25, 37, '2026-10-16', 'dia_faltado', 11.00, 'INGRESO 27/10', 218, 8, '2026-10-28 14:00:21'),
-(26, 7, '2026-11-04', 'dia_faltado', 1.00, 'PERMISO SIN GOCE', NULL, 8, '2026-11-04 16:57:34'),
-(27, 20, '2026-11-03', 'dia_faltado', 1.00, 'PERMISO SIN GOCE', NULL, 8, '2026-11-04 16:58:05');
+(26, 7, '2026-11-04', 'dia_faltado', 1.00, 'PERMISO SIN GOCE', 228, 8, '2026-11-04 16:57:34'),
+(27, 20, '2026-11-03', 'dia_faltado', 1.00, 'PERMISO SIN GOCE', 228, 8, '2026-11-04 16:58:05'),
+(28, 32, '2026-10-06', 'horas_extra', 3.00, NULL, 229, 8, '2026-11-07 10:13:00'),
+(29, 32, '2026-11-06', 'dia_faltado', 1.00, 'NO PRESENTO INCAPACIDAD', 229, 8, '2026-11-07 10:14:25'),
+(30, 22, '2026-10-06', 'horas_extra', 3.00, NULL, 229, 8, '2026-11-07 10:14:55'),
+(31, 17, '2026-10-06', 'horas_extra', 3.00, NULL, 229, 8, '2026-11-07 10:15:14'),
+(32, 32, '2026-10-29', 'horas_extra', 3.00, NULL, 229, 8, '2026-11-07 10:16:07'),
+(33, 22, '2026-10-29', 'horas_extra', 3.00, NULL, 229, 8, '2026-11-07 10:16:58'),
+(34, 17, '2026-10-29', 'horas_extra', 3.00, NULL, 229, 8, '2026-11-07 10:17:21'),
+(35, 22, '2026-11-05', 'horas_extra', 1.00, NULL, 229, 8, '2026-11-07 10:17:41'),
+(36, 17, '2026-11-05', 'horas_extra', 1.00, NULL, 229, 8, '2026-11-07 10:18:31'),
+(37, 13, '2026-11-07', 'horas_extra', 8.00, 'Asistencia diaria: salida 20:00', 228, 8, '2026-11-11 11:25:53'),
+(38, 13, '2026-11-11', 'horas_extra', 3.00, 'REEMBOLSO DE APOYO DESPUES DE HORARIO', 228, 8, '2026-11-11 11:40:27'),
+(39, 8, '2026-11-11', 'dia_faltado', 1.00, 'Asistencia diaria: ausente', 228, 6, '2026-11-13 15:04:21'),
+(40, 8, '2026-11-12', 'dia_faltado', 1.00, 'Asistencia diaria: ausente', 228, 6, '2026-11-13 15:04:21'),
+(41, 8, '2026-11-13', 'dia_faltado', 1.00, 'Asistencia diaria: ausente', 228, 8, '2026-11-16 09:35:31'),
+(42, 8, '2026-11-14', 'dia_faltado', 1.00, 'Asistencia diaria: ausente', 228, 8, '2026-11-16 09:35:31'),
+(43, 9, '2026-11-16', 'dia_faltado', 1.00, 'Asistencia diaria: ausente', 234, 8, '2026-11-18 09:09:32'),
+(44, 18, '2026-11-16', 'dia_faltado', 1.00, 'Asistencia diaria: ausente', 234, 8, '2026-11-18 09:09:32'),
+(46, 13, '2026-11-24', 'dia_faltado', 1.00, 'Asistencia diaria: ausente', 234, 8, '2026-11-26 08:44:28'),
+(47, 13, '2026-11-20', 'dia_faltado', 1.00, 'Asistencia diaria: ausente', 234, 8, '2026-11-26 08:44:28'),
+(48, 18, '2026-11-27', 'dia_faltado', 1.00, 'Asistencia diaria: ausente', 234, 8, '2026-11-30 15:16:17'),
+(49, 13, '2026-11-01', 'dia_faltado', 1.00, 'AUSENTE EL 24/10', 234, 8, '2026-11-30 15:17:45'),
+(50, 4, '2026-11-01', 'dia_faltado', 1.00, 'AUSENCIA 30/10', 234, 8, '2026-11-30 15:18:33'),
+(51, 14, '2026-11-02', 'dia_faltado', 1.00, 'AUSENCIA', 234, 8, '2026-11-30 15:19:32'),
+(52, 14, '2026-10-17', 'horas_extra', 3.00, NULL, 234, 8, '2026-11-30 15:21:42'),
+(53, 21, '2026-10-23', 'dia_faltado', 1.00, 'AUSENCIA', 234, 8, '2026-11-30 15:23:53');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `backup_config`
+--
+
+CREATE TABLE `backup_config` (
+  `id` tinyint(3) UNSIGNED NOT NULL,
+  `google_client_id` varchar(255) DEFAULT NULL,
+  `google_client_secret` varchar(255) DEFAULT NULL,
+  `google_refresh_token` text DEFAULT NULL,
+  `google_email` varchar(150) DEFAULT NULL,
+  `drive_folder_nombre` varchar(150) NOT NULL DEFAULT 'Respaldos VAMER',
+  `drive_folder_id` varchar(100) DEFAULT NULL,
+  `subir_auto` tinyint(1) NOT NULL DEFAULT 0 COMMENT 'Subir a Drive los respaldos (manuales y automáticos)',
+  `retencion_local` int(11) NOT NULL DEFAULT 10 COMMENT 'Cantidad de respaldos que se conservan en el servidor',
+  `fecha_actualizacion` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `backup_config`
+--
+
+INSERT INTO `backup_config` (`id`, `google_client_id`, `google_client_secret`, `google_refresh_token`, `google_email`, `drive_folder_nombre`, `drive_folder_id`, `subir_auto`, `retencion_local`, `fecha_actualizacion`) VALUES
+(1, '711559576649-KNTKDHUHRFLUPGS7NRRFHR0OAU9NBRIV.APPS.GOOGLEUSERCONTENT.COM', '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', NULL, NULL, 'Respaldos VAMER', NULL, 1, 10, '2026-11-23 16:50:38');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `backup_historial`
+--
+
+CREATE TABLE `backup_historial` (
+  `id_backup` int(10) UNSIGNED NOT NULL,
+  `archivo` varchar(200) NOT NULL,
+  `tamano` bigint(20) UNSIGNED NOT NULL DEFAULT 0,
+  `tablas` int(11) NOT NULL DEFAULT 0,
+  `filas` bigint(20) NOT NULL DEFAULT 0,
+  `tipo` enum('manual','automatico') NOT NULL DEFAULT 'manual',
+  `estado` enum('ok','error') NOT NULL DEFAULT 'ok',
+  `mensaje` varchar(500) DEFAULT NULL,
+  `local_existe` tinyint(1) NOT NULL DEFAULT 1,
+  `drive_subido` tinyint(1) NOT NULL DEFAULT 0,
+  `drive_file_id` varchar(100) DEFAULT NULL,
+  `usuario_id` int(10) UNSIGNED DEFAULT NULL,
+  `fecha` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `backup_historial`
+--
+
+INSERT INTO `backup_historial` (`id_backup`, `archivo`, `tamano`, `tablas`, `filas`, `tipo`, `estado`, `mensaje`, `local_existe`, `drive_subido`, `drive_file_id`, `usuario_id`, `fecha`) VALUES
+(1, 'vamer_backup_20261118_151314.sql.gz', 127339, 45, 3525, 'manual', 'ok', NULL, 1, 0, NULL, 6, '2026-11-18 08:13:15'),
+(2, 'vamer_backup_20261119_192843.sql.gz', 128319, 45, 3594, 'manual', 'ok', NULL, 1, 0, NULL, 6, '2026-11-19 12:28:44'),
+(3, 'vamer_backup_20261120_201448.sql.gz', 128871, 45, 3625, 'manual', 'ok', NULL, 1, 0, NULL, 6, '2026-11-20 13:14:48'),
+(4, 'vamer_backup_20261123_172607.sql.gz', 130592, 47, 3701, 'manual', 'ok', NULL, 1, 0, NULL, 6, '2026-11-23 10:26:08'),
+(5, 'vamer_backup_20261125_152129.sql.gz', 133129, 48, 3806, 'manual', 'ok', NULL, 1, 0, NULL, 6, '2026-11-25 08:21:29');
 
 -- --------------------------------------------------------
 
@@ -99,7 +183,64 @@ CREATE TABLE `cai_facturacion` (
 
 INSERT INTO `cai_facturacion` (`id_cai`, `cai`, `rango_inicio`, `rango_fin`, `correlativo_actual`, `fecha_limite_emision`, `establecimiento`, `punto_emision`, `tipo_documento`, `estado`, `fecha_registro`, `usuario_id`) VALUES
 (1, '4ED252-6E9F76-20DCE0-63BE03-09091A-59', '000-001-01-00000001', '000-001-01-00000050', '000-001-01-00000051', '2027-04-06', '001', '001', '01', 'agotado', '2026-04-20 17:46:52', 1),
-(2, '5BA376-929154-2226E0-63BE03-090996-93', '000-001-01-00000051', '000-001-01-00000200', '000-001-01-00000066', '2027-06-16', '001', '001', '01', 'activo', '2026-10-13 16:12:41', 6);
+(2, '5BA376-929154-2226E0-63BE03-090996-93', '000-001-01-00000051', '000-001-01-00000200', '000-001-01-00000078', '2027-06-16', '001', '001', '01', 'activo', '2026-10-13 16:12:41', 6);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `carnets`
+--
+
+CREATE TABLE `carnets` (
+  `id_carnet` int(10) UNSIGNED NOT NULL,
+  `empleado_id` int(10) UNSIGNED NOT NULL,
+  `token` char(32) NOT NULL COMMENT 'Va dentro del QR (ficha pública)',
+  `plantilla` varchar(20) NOT NULL DEFAULT 'verde',
+  `tamano` varchar(10) NOT NULL DEFAULT 'std',
+  `estilo_texto` varchar(20) NOT NULL DEFAULT 'arial_bold',
+  `color_texto` varchar(9) DEFAULT NULL,
+  `fondo_color` varchar(9) NOT NULL DEFAULT '#ffffff',
+  `fondo_imagen` varchar(255) DEFAULT NULL,
+  `nombre_carnet` varchar(80) DEFAULT NULL COMMENT 'Si se deja vacío: primer nombre + primer apellido',
+  `telefono_carnet` varchar(30) DEFAULT NULL COMMENT 'Si se deja vacío: teléfono del empleado',
+  `mostrar_identidad` tinyint(1) NOT NULL DEFAULT 1,
+  `mostrar_telefono` tinyint(1) NOT NULL DEFAULT 1,
+  `mostrar_ingreso` tinyint(1) NOT NULL DEFAULT 1,
+  `vigencia` date DEFAULT NULL,
+  `usuario_id` int(10) UNSIGNED DEFAULT NULL,
+  `fecha_actualizacion` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `carnets`
+--
+
+INSERT INTO `carnets` (`id_carnet`, `empleado_id`, `token`, `plantilla`, `tamano`, `estilo_texto`, `color_texto`, `fondo_color`, `fondo_imagen`, `nombre_carnet`, `telefono_carnet`, `mostrar_identidad`, `mostrar_telefono`, `mostrar_ingreso`, `vigencia`, `usuario_id`, `fecha_actualizacion`) VALUES
+(1, 6, '2671b5f78e5e0375b23013ea56bb8671', 'verde', 'std', 'arial_bold', NULL, '#ffffff', NULL, NULL, NULL, 1, 1, 1, NULL, 6, '2026-11-21 15:00:32');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `carnets_empresa`
+--
+
+CREATE TABLE `carnets_empresa` (
+  `empresa_id` int(10) UNSIGNED NOT NULL,
+  `nombre_mostrado` varchar(100) DEFAULT NULL,
+  `logo` varchar(255) DEFAULT NULL,
+  `firma` varchar(255) DEFAULT NULL,
+  `firma_nombre` varchar(100) DEFAULT NULL,
+  `firma_cargo` varchar(100) DEFAULT 'Recursos Humanos',
+  `texto_reverso` varchar(400) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `carnets_empresa`
+--
+
+INSERT INTO `carnets_empresa` (`empresa_id`, `nombre_mostrado`, `logo`, `firma`, `firma_nombre`, `firma_cargo`, `texto_reverso`) VALUES
+(1, 'SOLDYMEG', 'assets/uploads/carnets/logo_soldymeg.png', NULL, NULL, 'Recursos Humanos', NULL),
+(2, 'VAMER', 'assets/uploads/carnets/logo_vamer.png', NULL, NULL, 'Recursos Humanos', NULL);
 
 -- --------------------------------------------------------
 
@@ -179,7 +320,7 @@ CREATE TABLE `clientes` (
 --
 
 INSERT INTO `clientes` (`id_cliente`, `nombre`, `tipo_cliente`, `rtn`, `telefono`, `telefono2`, `direccion`, `correo`, `contacto`, `dias_credito`, `estado`, `fecha_creacion`) VALUES
-(1, 'CARGILL DE HONDURAS S DE R.L', 'empresa', '05019001049230', '9496-0403', '', 'Bufalo, Villanueva, Cortes', 'Fredy_lopez@cargill.com', 'FREDY LOPEZ', 60, 'activo', '2026-04-01 12:15:59'),
+(1, 'CARGILL DE HONDURAS S DE R.L', 'empresa', '05019001049230', '9496-0403', '', 'Bufalo, Villanueva, Cortes', 'fredy_lopez@cargill.com', 'FREDY LOPEZ', 60, 'activo', '2026-04-01 12:15:59'),
 (2, 'GRANEL S.A DE C.V', 'empresa', '05019002063180', '9290-0356', '', 'SECTOR ALDEA RIO BLANQUITO, CHOLOMA, CORTES.', 'josue.alvarez@somoscmi.com', 'JOSUE ALVARES', 60, 'activo', '2026-04-01 12:17:38'),
 (3, 'VESTA LOGISTIC SERVICE PROVIDER S.A DE C.V', 'empresa', '05019023478612', '3141-1835', '', '', '', 'FERNANDA GALLARDO', 30, 'activo', '2026-04-01 12:19:08'),
 (4, 'CONSTRUCCIONES CERRATO Y ASOCIADOS SRL DE CV', 'empresa', '05019000045593', '', '', '', '', '', 15, 'activo', '2026-04-01 12:19:46'),
@@ -194,7 +335,9 @@ INSERT INTO `clientes` (`id_cliente`, `nombre`, `tipo_cliente`, `rtn`, `telefono
 (13, 'VALLECILLO', 'empresa', '', '', '', '', '', '', 15, 'activo', '2026-08-20 10:56:41'),
 (14, 'VAMER', 'empresa', '05019026315890', '', '', '', '', '', 0, 'activo', '2026-09-28 11:41:00'),
 (15, 'BAHIA SHIPPING', 'empresa', '08019004513306', '', '', '', '', '', 0, 'activo', '2026-10-24 11:57:15'),
-(16, 'SERVICIOS MULTIPLES DEL CARIBE S.A', 'empresa', '05019015809639', '', '', '27 CALLE, COL. LA PRADERA, ESQUINA OPUESTA A ESCUELA LA SALLE', '', '', 0, 'activo', '2026-10-26 15:58:54');
+(16, 'SERVICIOS MULTIPLES DEL CARIBE S.A', 'empresa', '05019015809639', '', '', '27 CALLE, COL. LA PRADERA, ESQUINA OPUESTA A ESCUELA LA SALLE', '', '', 0, 'activo', '2026-10-26 15:58:54'),
+(17, 'ARIEL ALMENDARES', 'empresa', '', '', '', '', '', '', 0, 'activo', '2026-11-09 15:59:49'),
+(18, 'TRANSPORTES LAGOS', 'empresa', '18041987041820', '99184031', '', '', '', 'ERICK LAGOS', 0, 'activo', '2026-11-26 08:55:26');
 
 -- --------------------------------------------------------
 
@@ -233,7 +376,7 @@ CREATE TABLE `cotizaciones` (
   `fecha` date NOT NULL,
   `vigencia_dias` tinyint(4) NOT NULL DEFAULT 15,
   `modo` enum('POST_TRABAJO','DIRECTA') NOT NULL DEFAULT 'POST_TRABAJO',
-  `estado` enum('pendiente','pendiente_aprobacion','aprobada','aprobada_cliente','rechazada','enviada','facturada') DEFAULT 'pendiente',
+  `estado` enum('borrador','pendiente','pendiente_aprobacion','aprobada','aprobada_cliente','rechazada','enviada','facturada') DEFAULT 'pendiente',
   `subtotal_materiales` decimal(14,2) NOT NULL DEFAULT 0.00,
   `subtotal_mano_obra` decimal(14,2) NOT NULL DEFAULT 0.00,
   `costo_base` decimal(14,2) NOT NULL DEFAULT 0.00,
@@ -335,7 +478,21 @@ INSERT INTO `cotizaciones` (`id_cotizacion`, `numero_cotizacion`, `cliente_id`, 
 (74, 'COT-2026-074', 8, NULL, 6, '2026-10-26', 15, 'DIRECTA', 'enviada', 0.00, 18000.00, 18000.00, 18000.00, 18000.00, 2700.00, 20700.00, 0.00, 0.00, 20700.00, '', NULL, NULL, 'RETRO', NULL, 'ELBIN ARITA', '9596-9903', '2026-10-26 16:25:23'),
 (75, 'COT-2026-075', 8, NULL, 6, '2026-10-26', 15, 'DIRECTA', 'enviada', 0.00, 19074.00, 19074.00, 19074.00, 19074.00, 2861.10, 21935.10, 0.00, 0.00, 21935.10, '', NULL, NULL, 'LOWBOY', NULL, 'ELBIN ARITA', '9596-9903', '2026-10-26 16:26:14'),
 (76, 'COT-2026-076', 8, NULL, 6, '2026-10-26', 15, 'DIRECTA', 'enviada', 0.00, 14000.00, 14000.00, 14000.00, 14000.00, 2100.00, 16100.00, 0.00, 0.00, 16100.00, '', NULL, NULL, 'RETRO', NULL, 'ELBIN ARITA', '9596-9903', '2026-10-26 16:27:06'),
-(77, 'COT-2026-077', 8, NULL, 6, '2026-10-31', 15, 'DIRECTA', 'enviada', 0.00, 50000.00, 50000.00, 50000.00, 50000.00, 7500.00, 57500.00, 0.00, 0.00, 57500.00, '', NULL, NULL, 'LOWBOY', NULL, 'ELBIN ARITA', '9596-9903', '2026-10-31 07:38:47');
+(77, 'COT-2026-077', 8, NULL, 6, '2026-10-31', 15, 'DIRECTA', 'enviada', 0.00, 50000.00, 50000.00, 50000.00, 50000.00, 7500.00, 57500.00, 0.00, 0.00, 57500.00, '', NULL, NULL, 'LOWBOY', NULL, 'ELBIN ARITA', '9596-9903', '2026-10-31 07:38:47'),
+(78, 'COT-2026-078', 8, NULL, 6, '2026-11-05', 15, 'DIRECTA', 'rechazada', 29264.32, 0.00, 29264.32, 29264.32, 29264.32, 4389.65, 33653.97, 0.00, 0.00, 33653.97, '', NULL, NULL, '17250', 'CLIENTE PIDIO COTIZACION DETALLADA', 'ELBIN ARITA', '9596-9903', '2026-11-05 11:33:09'),
+(79, 'COT-2026-079', 8, NULL, 6, '2026-11-05', 15, 'DIRECTA', 'aprobada_cliente', 29264.32, 0.00, 29264.32, 29264.32, 29264.32, 4389.65, 33653.97, 0.00, 0.00, 33653.97, 'COTIZACIÓN INCLUYE MANO DE OBRA Y MATERIALES', 'D602611', 'OC00001220', '17250', NULL, 'ELBIN ARITA', '9596-9903', '2026-11-05 16:42:26'),
+(80, 'COT-2026-080', 3, NULL, 6, '2026-11-26', 15, 'DIRECTA', 'enviada', 97231.93, 0.00, 97231.93, 97231.93, 97231.93, 14584.79, 111816.72, 0.00, 0.00, 111816.72, '', NULL, NULL, 'V9521', NULL, 'ELBIN ARITA', '9596-9903', '2026-11-26 08:35:28'),
+(81, 'COT-2026-081', 3, NULL, 6, '2026-11-26', 15, 'DIRECTA', 'enviada', 128320.29, 0.00, 128320.29, 128320.29, 128320.29, 19248.04, 147568.33, 0.00, 0.00, 147568.33, '', NULL, NULL, 'GV3672', NULL, 'ELBIN ARITA', '9596-9903', '2026-11-26 08:37:58'),
+(82, 'COT-2026-082', 15, NULL, 6, '2026-11-26', 15, 'DIRECTA', 'enviada', 118120.00, 0.00, 118120.00, 118120.00, 118120.00, 17718.00, 135838.00, 0.00, 0.00, 135838.00, '', NULL, NULL, 'CHASIS 3413', NULL, 'ELBIN ARITA', '9596-9903', '2026-11-26 08:40:22'),
+(83, 'COT-2026-083', 8, NULL, 6, '2026-11-26', 15, 'DIRECTA', 'enviada', 47500.00, 0.00, 47500.00, 47500.00, 47500.00, 7125.00, 54625.00, 0.00, 0.00, 54625.00, '', NULL, NULL, 'LOWBOY', NULL, 'ELBIN ARITA', '9596-9903', '2026-11-26 08:41:41'),
+(84, 'COT-2026-084', 8, NULL, 6, '2026-11-26', 15, 'DIRECTA', 'enviada', 20700.00, 0.00, 20700.00, 20700.00, 20700.00, 3105.00, 23805.00, 0.00, 0.00, 23805.00, '', NULL, NULL, 'LOWBOY', NULL, 'ELBIN ARITA', '9596-9903', '2026-11-26 08:53:23'),
+(85, 'COT-2026-085', 18, NULL, 6, '2026-11-28', 15, 'DIRECTA', 'aprobada_cliente', 0.00, 7600.00, 7600.00, 7600.00, 7600.00, 1140.00, 8740.00, 0.00, 0.00, 8740.00, 'Solicitud SOL-2026-001 — solicitó: OSMAR ANTONIO JOVEL GUEVARA', NULL, NULL, 'REFFER', NULL, 'ELBIN ARITA', '9596-9903', '2026-11-28 09:58:47'),
+(86, 'COT-2026-086', 11, NULL, 6, '2026-11-28', 15, 'DIRECTA', 'enviada', 0.00, 16500.00, 16500.00, 16500.00, 16500.00, 2475.00, 18975.00, 0.00, 0.00, 18975.00, 'Solicitud SOL-2026-004 — solicitó: OSMAR ANTONIO JOVEL GUEVARA', NULL, NULL, 'PIPA TRC6019', NULL, 'ELBIN ARITA', '9596-9903', '2026-11-28 11:09:54'),
+(87, 'COT-2026-087', 8, NULL, 6, '2026-11-28', 15, 'DIRECTA', 'enviada', 0.00, 58800.00, 58800.00, 58800.00, 58800.00, 8820.00, 67620.00, 0.00, 0.00, 67620.00, 'Solicitud SOL-2026-003 — solicitó: OSMAR ANTONIO JOVEL GUEVARA', NULL, NULL, 'R19', NULL, 'ELBIN ARITA', '9596-9903', '2026-11-28 11:11:48'),
+(88, 'COT-2026-088', 2, NULL, 7, '2026-12-04', 15, 'DIRECTA', 'rechazada', 9200.00, 0.00, 9200.00, 9200.00, 9200.00, 1380.00, 10580.00, 0.00, 0.00, 10580.00, '', NULL, NULL, '613', 'ERROR EN DETALLE', 'OSMAR JOVEL', NULL, '2026-12-04 11:32:28'),
+(89, 'COT-2026-089', 3, NULL, 7, '2026-12-04', 15, 'DIRECTA', 'enviada', 15000.00, 0.00, 15000.00, 15000.00, 15000.00, 2250.00, 17250.00, 0.00, 0.00, 17250.00, 'Solicitud SOL-2026-006 — solicitó: OSMAR ANTONIO JOVEL GUEVARA', NULL, NULL, 'UAZ', NULL, 'OSMAR JOVEL', NULL, '2026-12-04 11:51:55'),
+(90, 'COT-2026-090', 3, NULL, 7, '2026-12-04', 15, 'DIRECTA', 'enviada', 255000.00, 0.00, 255000.00, 255000.00, 255000.00, 38250.00, 293250.00, 0.00, 0.00, 293250.00, 'Solicitud SOL-2026-007 — solicitó: OSMAR ANTONIO JOVEL GUEVARA', NULL, NULL, 'V6446', NULL, 'OSMAR JOVEL', NULL, '2026-12-04 11:57:01'),
+(91, 'COT-2026-091', 2, 41, 6, '2026-12-04', 15, 'POST_TRABAJO', 'enviada', 0.00, 9200.00, 9200.00, 9200.00, 9200.00, 1380.00, 10580.00, 0.00, 0.00, 0.00, 'SOLICITUD SOL-2026-010 — SOLICITÓ: OSMAR ANTONIO JOVEL GUEVARA\n\n OT_S613_011226_1027', NULL, NULL, '613', NULL, 'ELBIN ARITA', '9596-9903', '2026-12-04 13:41:54');
 
 -- --------------------------------------------------------
 
@@ -684,7 +841,35 @@ INSERT INTO `detalle_cotizacion` (`id_detalle_cot`, `cotizacion_id`, `tipo`, `de
 (258, 76, 'mano_obra', 'REPARACION DE EXCAVADORA EN EL NISPERO SANTA BARBARA', 1.00, 14000.00, 14000.00, 14000.00, 0.00, 0.00, 14000.00),
 (259, 76, 'mano_obra', 'INCLUYE TRABAJO EN SITIO Y  MATERIALES', 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00),
 (260, 77, 'mano_obra', 'REPARACION ESTRUCTURAL DE CUELLO DE GANSO DESMONTABLE', 1.00, 50000.00, 50000.00, 50000.00, 0.00, 0.00, 50000.00),
-(261, 77, 'mano_obra', 'REPARAR PUENTES QUE SOPORTAN EL PISTON HIDRAULICO, FABRICAR BARRA DE SOPORTES DE FIJACION Y BARRA DE SEGURIDAD, FABRICACION DE ESTRUTURA FRONTAL EN PISO,CAMBIO DE MADERA DE PISO', 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00);
+(261, 77, 'mano_obra', 'REPARAR PUENTES QUE SOPORTAN EL PISTON HIDRAULICO, FABRICAR BARRA DE SOPORTES DE FIJACION Y BARRA DE SEGURIDAD, FABRICACION DE ESTRUTURA FRONTAL EN PISO,CAMBIO DE MADERA DE PISO', 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00),
+(262, 78, 'material', '0MANO DE OBRA INSTALACION DE PISO DE METAL', 1.00, 12000.00, 12000.00, 12000.00, 0.00, 0.00, 12000.00),
+(263, 78, 'material', 'MATERIALES', 1.00, 17264.32, 17264.32, 17264.32, 0.00, 0.00, 17264.32),
+(264, 79, 'material', 'INSTALACIÓN DE 3 LÁMINAS DE METAL ANTIDERRAPANTE EN PISO.', 1.00, 29264.32, 29264.32, 29264.32, 0.00, 0.00, 29264.32),
+(265, 79, 'material', 'REPARAR FILTRACIONES DE AGUA EN PAREDES Y TECHO', 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00),
+(266, 79, 'material', 'INSTALAR EMPAQUES DE COMPUERTA PARA ELIMINAR FILTRACIÓN DE LUZ', 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00),
+(267, 79, 'material', 'INSTALAR LUZ EN INTERIOR DEL CAJÓN', 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00),
+(268, 80, 'material', 'MANO DE OBRA', 1.00, 35120.00, 35120.00, 35120.00, 0.00, 0.00, 35120.00),
+(269, 80, 'material', 'MATERIALES', 1.00, 62111.93, 62111.93, 62111.93, 0.00, 0.00, 62111.93),
+(270, 80, 'material', 'REPARACION DE 25 CHANELES', 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00),
+(271, 81, 'material', 'MANO DE OBRA', 1.00, 80200.05, 80200.05, 80200.05, 0.00, 0.00, 80200.05),
+(272, 81, 'material', 'MATERIALES', 1.00, 48120.24, 48120.24, 48120.24, 0.00, 0.00, 48120.24),
+(273, 81, 'material', 'REPARACION DE 25 CHANELES', 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00),
+(274, 82, 'material', 'MANO DE OBRA POR RECONSTRUCCION DE CHASIS', 1.00, 48500.00, 48500.00, 48500.00, 0.00, 0.00, 48500.00),
+(275, 82, 'material', 'SUMINISTRO DE MATERIALES', 1.00, 69620.00, 69620.00, 69620.00, 0.00, 0.00, 69620.00),
+(276, 82, 'material', 'DAÑOS CRITICOS EN COMPONENTES QUE PUEDEN OCACIONAR  UN ACCIDNETE EN CARRETERA POR EL DETERIORO  ACELERADO QUE TIENEN, SON LOS SIGUIENTES: HANGER DE  FIJACION DE LOS EJES  Y SUSPENSION, KINPING DE  TORNAMESA, Y TODO EL SISTEMA DE FRENOS', 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00),
+(277, 83, 'material', 'REPARACION ESTRUCTURAL DE CUELLO DE GANSO  DESMONTABLE', 1.00, 47500.00, 47500.00, 47500.00, 0.00, 0.00, 47500.00),
+(278, 83, 'material', 'REPARAR PUENTES QUE SOPORTAN EL PISTON HIDRAULICO,  FABRICAR BARRA DE SOPORTES DE FIJACION Y BARRA DE  SEGURIDAD, FABRICACION DE ESTRUTURA FRONTAL EN  PISO,CAMBIO DE MADERA DE PISO', 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00),
+(279, 84, 'material', 'PINTURA GENERAL EXTERNA DE LOWBOY', 1.00, 20700.00, 20700.00, 20700.00, 0.00, 0.00, 20700.00),
+(280, 85, 'mano_obra', 'REPARACION DE COSTADO LATERAL DERECHO', 1.00, 7600.00, 7600.00, 7600.00, 0.00, 0.00, 7600.00),
+(281, 86, 'mano_obra', 'REPARACION DE SOLDADURA DE ALUMINIO DE BASE DE PISTON,', 1.00, 4500.00, 4500.00, 4500.00, 0.00, 0.00, 4500.00),
+(282, 86, 'mano_obra', 'PULIDO DE CANOA', 1.00, 12000.00, 12000.00, 12000.00, 0.00, 0.00, 12000.00),
+(283, 87, 'mano_obra', 'REPARACION DE PISTON', 2.00, 29400.00, 58800.00, 58800.00, 0.00, 0.00, 58800.00),
+(284, 88, 'material', 'REPARACION DE BASE Y CAJA DE GIRO DEL BOOM VERTICAL', 1.00, 9200.00, 9200.00, 9200.00, 0.00, 0.00, 9200.00),
+(285, 89, 'material', 'MANO DE OBRA POR REPARACION LATERAL DERECHO DE CAJON DE CAMION', 1.00, 6800.00, 6800.00, 6800.00, 0.00, 0.00, 6800.00),
+(286, 89, 'material', 'SUMINISTRO DE MATERIALES', 1.00, 8200.00, 8200.00, 8200.00, 0.00, 0.00, 8200.00),
+(287, 90, 'material', 'MANO DE OBRA POR RECONSTRUCCION DE FURGON', 1.00, 115000.00, 115000.00, 115000.00, 0.00, 0.00, 115000.00),
+(288, 90, 'material', 'SUMINISTRO DE MATERIALES', 1.00, 140000.00, 140000.00, 140000.00, 0.00, 0.00, 140000.00),
+(289, 91, 'mano_obra', 'TRABAJO 1 REPARACION DE BASE Y CAJA DE GIRO DEL BOOM VERTICAL', 1.00, 9200.00, 9200.00, 9200.00, 0.00, 0.00, 0.00);
 
 -- --------------------------------------------------------
 
@@ -915,7 +1100,39 @@ INSERT INTO `detalle_factura` (`id_detalle_fac`, `factura_id`, `tipo`, `descripc
 (206, 64, 'otro', 'PILOTO WILLIAN ARDON', 1.00, 14332.50, 14332.50, 14332.50),
 (207, 65, 'mano_obra', 'REPARACION DE LINEA DE AIRE DE TANQUE', 1.00, 1600.00, 1600.00, 1600.00),
 (208, 65, 'otro', 'MANO DE OBRA Y SUMINISTRO', 1.00, 0.00, 0.00, 0.00),
-(209, 66, 'otro', 'REPARACION DE LINEA DE AIRE DE FRENOS DE CHASIS, REGULACION DE FRENOS DE CHASIS, ASISTENCIA EN INSTALACIONES DEL CLIENTE', 1.00, 3200.00, 3200.00, 3200.00);
+(209, 66, 'otro', 'REPARACION DE LINEA DE AIRE DE FRENOS DE CHASIS, REGULACION DE FRENOS DE CHASIS, ASISTENCIA EN INSTALACIONES DEL CLIENTE', 1.00, 3200.00, 3200.00, 3200.00),
+(210, 67, 'otro', 'SERVICIO DE TRANSPORTE UNIDAD TCA8437 RUBEN/VICTOR', 1.00, 47500.00, 47500.00, 47500.00),
+(211, 68, 'otro', 'RESCATE EN CARRETERA', 1.00, 15000.00, 15000.00, 15000.00),
+(212, 68, 'otro', 'MANO DE OBRA', 1.00, 0.00, 0.00, 0.00),
+(213, 68, 'otro', 'SUMINISTRO DE DOS BOLSAS DE AIRE DE CABEZAL', 1.00, 0.00, 0.00, 0.00),
+(214, 69, 'otro', 'SERVICIO DE TRANSPORTE UNIDAD TCA8427 RUBEN/VICTOR', 1.00, 47500.00, 47500.00, 47500.00),
+(215, 70, '', 'MOVIMIENTOS MAERSK OCTUBRE 2026', 1.00, 68530.00, 68530.00, 68530.00),
+(216, 71, 'otro', 'MOVIMIENTOS MAERSK DEL 02/11/26 AL 17/11/26', 1.00, 58744.00, 58744.00, 58744.00),
+(217, 72, '', 'MOVIMIENTOS MAERSK DEL 02/11/26 AL 17/11/26', 1.00, 53411.00, 53411.00, 53411.00),
+(218, 73, 'otro', 'DANIEL MEJIA', 1.00, 14759.53, 14759.53, 14759.53),
+(219, 73, 'otro', 'DENIS LOPEZ', 1.00, 25419.19, 25419.19, 25419.19),
+(220, 73, 'otro', 'WILSON FUNEZ', 1.00, 24599.22, 24599.22, 24599.22),
+(221, 73, 'otro', 'ESDRAS CALIX', 1.00, 29355.97, 29355.97, 29355.97),
+(222, 73, 'otro', 'JUAN ECHEVERRIA', 1.00, 29165.70, 29165.70, 29165.70),
+(223, 73, 'otro', 'LUANIS RIVERA', 1.00, 24599.22, 24599.22, 24599.22),
+(224, 73, 'otro', 'WILLIAN BAUTISTA', 1.00, 15579.50, 15579.50, 15579.50),
+(225, 73, 'otro', 'YEFRY ESTRADA', 1.00, 23779.24, 23779.24, 23779.24),
+(226, 73, 'otro', 'ELTHON URBINA', 1.00, 29355.97, 29355.97, 29355.97),
+(227, 73, 'otro', 'HERRAMIENTAS', 1.00, 16000.00, 16000.00, 16000.00),
+(228, 73, 'otro', 'JORAS EXTRA', 1.00, 255.00, 255.00, 255.00),
+(229, 74, 'otro', 'DANIEL MEJIA', 1.00, 182.27, 182.27, 182.27),
+(230, 74, 'otro', 'DENIS LOPEZ', 1.00, 287.79, 287.79, 287.79),
+(231, 74, 'otro', 'ELTHON URBINA', 1.00, 287.79, 287.79, 287.79),
+(232, 74, 'otro', 'ESDRAS CALIX', 1.00, 287.79, 287.79, 287.79),
+(233, 74, 'otro', 'JUAN ECHEVERRIA', 1.00, 287.79, 287.79, 287.79),
+(234, 74, 'otro', 'LUANIS RIVERA', 1.00, 287.79, 287.79, 287.79),
+(235, 74, 'otro', 'WILLIAN BAUTISTA', 1.00, 182.27, 182.27, 182.27),
+(236, 74, 'otro', 'YAFRY ESTRADA', 1.00, 287.79, 287.79, 287.79),
+(237, 75, '', 'MOVIMIENTOS MAERSK DEL 20/11/2026 AL 27/11/26', 1.00, 18254.80, 18254.80, 18254.80),
+(238, 76, '', 'MOVIMIENTOS ALPLA DEL 23/11/26 AL 24/11/26', 1.00, 8512.00, 8512.00, 8512.00),
+(239, 77, 'otro', 'AJUSTE DE VALINERAS', 1.00, 3800.00, 3800.00, 3800.00),
+(240, 78, 'otro', 'AJUSTE DE VALINERAS DE EJE DE DOS CHASIS Y REVISION DE LOS 4 EJES', 1.00, 3800.00, 3800.00, 3800.00),
+(241, 78, 'otro', 'ASISTENCIA EN SITIO DEL CLIENTE', 1.00, 0.00, 0.00, 0.00);
 
 -- --------------------------------------------------------
 
@@ -940,7 +1157,22 @@ INSERT INTO `detalle_orden_mano_obra` (`id_mano_obra`, `orden_id`, `descripcion`
 (10, 10, 'TRABAJO 1: CAMBIAR PUENTE DE EJE MUERTO', 1.00, 666.67, 900.00),
 (16, 18, 'MOVIMIENTO TALLER ULTRA REPUESTOS', 1.00, 518.52, 700.00),
 (17, 19, 'TRABAJO 1: REPARACION DE PIERNA DE EJE DE LEVANTE, MATERIAL Y MANO DE OBRA', 1.00, 13500.00, 18225.00),
-(18, 20, 'TRASLADO DE PLANTEL VAMER A ULTRA REPUESTOS SPS', 1.00, 518.52, 700.00);
+(18, 20, 'TRASLADO DE PLANTEL VAMER A ULTRA REPUESTOS SPS', 1.00, 518.52, 700.00),
+(20, 32, 'TRABAJO 1 REPARACION DE PISTON DE CUELLO DE GANZO', 1.00, 933.33, 1260.00),
+(22, 33, 'TRABAJO 1 PULIDO DE CANOA DE PIPA', 3.00, 533.33, 2159.99),
+(23, 33, 'PULIDO DE CANOA', 2.00, 1466.67, 3960.01),
+(28, 35, 'TRABAJO 3 REPARACION DE SOLDADURAS DE BOOM VERTICAL', 1.00, 1500.00, 2025.00),
+(30, 35, 'TRABAJO 5 REPARACION DE 2 COMPUERTAS DE CANOA', 2.00, 500.00, 1350.00),
+(32, 35, 'TRABAJO 2 SOLDADURA DE GUARDA FANGO DEL LADO DE LOS MANDOS *', 1.00, 2500.00, 3375.00),
+(33, 35, 'TRABAJO 1 REPARACION DE SOLDADURA DE ESCALERA', 1.00, 3000.00, 4050.00),
+(34, 35, 'TRABAJO 4 REPARACION DE FISURAS LATERALES IZQ Y DER', 1.00, 2000.00, 2700.00),
+(35, 37, 'TRABAJO 1  INSTALACION DE PISO DE METAL MATERIALES LAM. HIERRO ANTIDERRAPANTE RHINOCERONTE 3/32-4X8 SIKAFLEX CONSUMIBLES PINTURA TORNILLOS DE PISO EMPAQUE PARA PUERTA LUZ DE CAJON Y CABLE', 1.00, 12000.00, 12000.00),
+(37, 38, 'TRABAJO 2. ASEGURAR FIJACIÓN DE TORNILLOS QUE SUJETAN TANQUE AL CHASIS.', 1.00, 1200.00, 1200.00),
+(38, 39, 'TRABAJO 1 RECONSTRUCCION DE SOPORTE DE TUBO VERTICAL Y FABRICAR SOPORTES', 1.00, 17000.00, 17000.00),
+(39, 41, 'TRABAJO 1 REPARACION DE BASE Y CAJA DE GIRO DEL BOOM VERTICAL', 1.00, 9200.00, 9200.00),
+(40, 42, 'ASISTENCIA EN GRANJA  MARTA GARAY, DESMONAJE Y MONTAJE DE SIN FIN DAÑADO', 1.00, 16000.00, 16000.00),
+(41, 42, 'FABRICACION DE 1 SECCION DE TRANSPORTADOR DE ALIMENTOS', 1.00, 33200.00, 33200.00),
+(42, 38, 'TRABAJO 11. REPARAR VARIAS SOLDADURAS (  REFUERSOS DE GAURDAFANGO IZQ, REPARACION BASE DEL BOOM PLUMA)', 1.00, 22000.00, 22000.00);
 
 -- --------------------------------------------------------
 
@@ -958,6 +1190,18 @@ CREATE TABLE `detalle_orden_materiales` (
   `precio_unitario` decimal(12,2) NOT NULL COMMENT 'Precio al momento del uso',
   `subtotal` decimal(12,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `detalle_orden_materiales`
+--
+
+INSERT INTO `detalle_orden_materiales` (`id_detalle_om`, `orden_id`, `material_id`, `descripcion`, `unidad_medida`, `cantidad`, `precio_unitario`, `subtotal`) VALUES
+(9, 2, NULL, 'DISCO PARA CORTAR METAL DE 7', 'unidad', 1.00, 1.00, 1.00),
+(10, 29, NULL, 'OT_S616_251126_0843', 'unidad', 1.00, 0.00, 0.00),
+(11, 31, NULL, 'CAMBIO DE CHANEL', 'unidad', 8.00, 500.00, 4000.00),
+(12, 32, NULL, 'REPARACION', 'unidad', 1.00, 34000.00, 34000.00),
+(13, 33, NULL, 'PULIDO DE CANOA', 'unidad', 1.00, 9000.00, 9000.00),
+(14, 37, NULL, 'MATERIALES', 'unidad', 1.00, 17264.32, 17264.32);
 
 -- --------------------------------------------------------
 
@@ -1350,7 +1594,58 @@ INSERT INTO `detalle_planilla` (`id_detalle`, `planilla_id`, `empleado_id`, `sal
 (3274, 218, 12, 5000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 5000.00, 0.00, 0.00, NULL),
 (3275, 218, 8, 7500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 359.74, 1, 0.00, 359.74, 7140.26, 0.00, 0.00, NULL),
 (3276, 218, 7, 8500.00, 3.00, 255.00, 1.00, 566.67, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 215.84, 1, 0.00, 782.51, 7972.49, 0.00, 0.00, NULL),
-(3277, 218, 37, 7000.00, 0.00, 0.00, 11.00, 5133.33, 0.00, 0.00, 0.00, 0.00, 0.00, 1666.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 5133.33, 3532.67, 0.00, 0.00, NULL);
+(3277, 218, 37, 7000.00, 0.00, 0.00, 11.00, 5133.33, 0.00, 0.00, 0.00, 0.00, 0.00, 1666.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 5133.33, 3532.67, 0.00, 0.00, NULL),
+(3421, 228, 19, 7000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 3500.00, 3500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 14000.00, 0.00, 0.00, NULL),
+(3422, 228, 6, 11000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 11000.00, 0.00, 0.00, NULL),
+(3423, 228, 18, 8000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 8000.00, 0.00, 0.00, NULL),
+(3424, 228, 9, 9000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 9000.00, 0.00, 0.00, NULL),
+(3425, 228, 15, 14000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 14000.00, 0.00, 0.00, NULL),
+(3426, 228, 13, 9000.00, 11.00, 935.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 9935.00, 0.00, 0.00, NULL),
+(3427, 228, 21, 6250.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 6250.00, 0.00, 0.00, NULL),
+(3428, 228, 20, 5000.00, 0.00, 0.00, 1.00, 333.33, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 333.33, 4666.67, 0.00, 0.00, NULL),
+(3429, 228, 16, 14000.00, 0.00, 0.00, 0.00, 0.00, 500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 500.00, 13500.00, 0.00, 0.00, NULL),
+(3430, 228, 38, 25000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 25000.00, 0.00, 0.00, NULL),
+(3431, 228, 36, 7000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 3500.00, 3500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 14000.00, 0.00, 0.00, NULL),
+(3432, 228, 31, 20000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 20000.00, 0.00, 0.00, NULL),
+(3433, 228, 33, 7500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 7500.00, 0.00, 0.00, NULL),
+(3434, 228, 5, 6000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 6000.00, 0.00, 0.00, NULL),
+(3435, 228, 4, 7500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 7500.00, 0.00, 0.00, NULL),
+(3436, 228, 34, 14000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 14000.00, 0.00, 0.00, NULL),
+(3437, 228, 14, 6000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 6000.00, 0.00, 0.00, NULL),
+(3438, 228, 25, 7000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 3500.00, 3500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 14000.00, 0.00, 0.00, NULL),
+(3439, 228, 12, 5000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 5000.00, 0.00, 0.00, NULL),
+(3440, 228, 8, 7500.00, 0.00, 0.00, 5.00, 2500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 2500.00, 5000.00, 0.00, 0.00, NULL),
+(3441, 228, 7, 8500.00, 0.00, 0.00, 1.00, 566.67, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 566.67, 7933.33, 0.00, 0.00, NULL),
+(3442, 228, 37, 7000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 3500.00, 3500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 14000.00, 0.00, 0.00, NULL),
+(3443, 229, 22, 10000.00, 7.00, 490.00, 0.00, 0.00, 0.00, 2000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 2000.00, 8490.00, 0.00, 0.00, NULL),
+(3444, 229, 1, 14000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 3000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 3000.00, 11000.00, 0.00, 0.00, NULL),
+(3445, 229, 32, 9000.00, 6.00, 420.00, 1.00, 600.00, 0.00, 2000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 2600.00, 6820.00, 0.00, 0.00, NULL),
+(3446, 229, 17, 10000.00, 7.00, 490.00, 0.00, 0.00, 0.00, 2000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 2000.00, 8490.00, 0.00, 0.00, NULL),
+(3531, 234, 19, 7000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 3500.00, 3500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0.00, 0.00, 14000.00, 0.00, 0.00, NULL),
+(3532, 234, 6, 11000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 359.74, 1, 0.00, 359.74, 10640.26, 0.00, 0.00, NULL),
+(3533, 234, 18, 8000.00, 0.00, 0.00, 2.00, 1066.67, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 359.74, 1, 0.00, 1426.41, 6573.59, 0.00, 0.00, NULL),
+(3534, 234, 9, 9000.00, 0.00, 0.00, 1.00, 600.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 215.84, 1, 0.00, 815.84, 8184.16, 0.00, 0.00, NULL),
+(3535, 234, 15, 14000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 359.74, 1, 0.00, 359.74, 13640.26, 0.00, 0.00, NULL),
+(3536, 234, 13, 9000.00, 0.00, 0.00, 3.00, 1800.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 215.84, 1, 0.00, 2015.84, 6984.16, 0.00, 0.00, NULL),
+(3537, 234, 21, 6250.00, 0.00, 0.00, 1.00, 416.67, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 215.84, 1, 0.00, 632.51, 5617.49, 0.00, 0.00, NULL),
+(3538, 234, 20, 5000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 5000.00, 0.00, 0.00, NULL),
+(3539, 234, 16, 14000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 359.74, 1, 0.00, 359.74, 13640.26, 0.00, 0.00, NULL),
+(3540, 234, 38, 25000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 359.74, 1, 0.00, 359.74, 24640.26, 0.00, 0.00, NULL),
+(3541, 234, 36, 7000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 3500.00, 2500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 13000.00, 0.00, 0.00, NULL),
+(3542, 234, 31, 20000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0, 0.00, 0.00, 20000.00, 0.00, 0.00, NULL),
+(3543, 234, 33, 7500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 7500.00, 0.00, 0.00, NULL),
+(3544, 234, 5, 6000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 215.84, 1, 0.00, 215.84, 5784.16, 0.00, 0.00, NULL),
+(3545, 234, 4, 7500.00, 0.00, 0.00, 1.00, 500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 215.84, 1, 0.00, 715.84, 6784.16, 0.00, 0.00, NULL),
+(3546, 234, 34, 14000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 14000.00, 0.00, 0.00, NULL),
+(3547, 234, 14, 6000.00, 3.00, 255.00, 1.00, 400.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 215.84, 1, 0.00, 615.84, 5639.16, 0.00, 0.00, NULL),
+(3548, 234, 25, 7000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 3500.00, 3500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 14000.00, 0.00, 0.00, NULL),
+(3549, 234, 12, 5000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 5000.00, 0.00, 0.00, NULL),
+(3550, 234, 7, 8500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 215.84, 1, 0.00, 215.84, 8284.16, 0.00, 0.00, NULL),
+(3551, 234, 37, 7000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 3500.00, 3500.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 14000.00, 0.00, 0.00, NULL),
+(3552, 235, 22, 10000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 359.74, 1, 0.00, 359.74, 9640.26, 0.00, 0.00, NULL),
+(3553, 235, 1, 14000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 359.74, 1, 0.00, 359.74, 13640.26, 0.00, 0.00, NULL),
+(3554, 235, 32, 9000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1, 0.00, 0.00, 9000.00, 0.00, 0.00, NULL),
+(3555, 235, 17, 10000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 359.74, 1, 0.00, 359.74, 9640.26, 0.00, 0.00, NULL);
 
 -- --------------------------------------------------------
 
@@ -1375,6 +1670,7 @@ CREATE TABLE `empleados` (
   `correo` varchar(100) DEFAULT NULL,
   `telefono` varchar(20) DEFAULT NULL,
   `direccion` varchar(255) DEFAULT NULL,
+  `foto` varchar(255) DEFAULT NULL COMMENT 'Ruta relativa de la foto',
   `cuenta_banco` varchar(30) DEFAULT NULL,
   `banco` varchar(60) DEFAULT NULL,
   `aplica_ihss` tinyint(1) NOT NULL DEFAULT 1,
@@ -1389,45 +1685,46 @@ CREATE TABLE `empleados` (
 -- Volcado de datos para la tabla `empleados`
 --
 
-INSERT INTO `empleados` (`id_empleado`, `nombres`, `apellidos`, `ubicacion`, `empresa_id`, `departamento_id`, `identidad`, `puesto`, `tipo_contrato`, `salario_mensual`, `fecha_ingreso`, `ihss_numero`, `rap_numero`, `correo`, `telefono`, `direccion`, `cuenta_banco`, `banco`, `aplica_ihss`, `aplica_rap`, `aplica_isr`, `seguro_privado`, `estado`, `fecha_creacion`) VALUES
-(1, 'ANGEL DANIEL', 'GUDIEL DIAZ', 'SOLDYMEG', 1, 1, '1503-1992-00266', 'MECANICO INDUSTRIAL', 'tiempo_completo', 28000.00, '2022-12-02', '', '', '', '', '', '753579951', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-04-01 12:35:23'),
-(2, 'ANGEL DAVID', 'GEORGE ORELLANA', 'SOLDYMEG', 1, NULL, '', 'SOLDADOR', 'tiempo_completo', 22000.00, '2026-04-01', '', '', '', '', '', '', 'BAC', 0, 0, 0, 359.74, 'inactivo', '2026-04-01 12:36:25'),
-(3, 'DANI DANIEL', 'MARTINEZ MANZANAREZ', 'VESTA', 2, 1, '', 'SOLDADOR', 'tiempo_completo', 18000.00, '2025-02-01', '', '', '', '', '', '754428011', 'BAC', 0, 0, 0, 215.84, 'inactivo', '2026-04-01 12:37:10'),
-(4, 'DANIEL EDGARDO', 'MEJIA RODRIGUEZ', 'VESTA', 2, 1, '1804-2003-00053', 'AYUDANTE', 'tiempo_completo', 15000.00, '2025-02-01', '', '', '', '', '', '750475481', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:46:45'),
-(5, 'DENIS JOEL', 'LOPEZ MARADIAGA', 'VESTA', 2, 1, '0606-1987-01049', 'AYUDANTE', 'tiempo_completo', 12000.00, '2025-06-10', '', '', '', '', '', '758308591', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:47:15'),
-(6, 'ELBIN MAURICIO', 'ARITA ARITA', 'SOLDYMEG', 2, 6, '0421-1987-00799', 'ADMINISTRACION', 'tiempo_completo', 22000.00, '2026-01-21', '', '', '', '9596-9903', '', '741455171', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-04-01 14:48:06'),
-(7, 'ELTHON SAMUEL', 'URBINA MELGAR', 'VESTA', 2, 1, '0501-2006-14093', 'SOLDADOR', 'tiempo_completo', 17000.00, '2025-02-26', '', '', '', '', '', '756000051', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:48:24'),
-(8, 'ERICK FERNANDO', 'ULLOA MIRANDA', 'SOLDYMEG', 2, 1, '0510-1998-01192', 'AYUDANTE', 'tiempo_completo', 15000.00, '2025-02-01', '', '', '', '', '', '750504391', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-04-01 14:48:53'),
-(9, 'ESDRAS JOEL', 'CALIX MOREIRA', 'VESTA', 2, 1, '1801-2006-01513', 'SOLDADOR', 'tiempo_completo', 18000.00, '2025-01-02', '', '', '', '', '', '753361471', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:49:47'),
-(10, 'GERSON MANUEL', 'LOPEZ URBINA', 'SOLDYMEG', 1, 1, '', 'AYUDANTE', 'tiempo_completo', 10000.00, '2026-04-01', '', '', '', '', '', '', 'BAC', 0, 0, 0, 0.00, 'inactivo', '2026-04-01 14:50:18'),
-(11, 'JOEL ANDRES', 'JIMENEZ TORRES', 'VESTA', 2, 1, '', 'MECANICO AUTOMOTRIZ', 'tiempo_completo', 18000.00, '2025-02-17', '', '', '', '', '', '755862501', 'BAC', 0, 0, 0, 215.84, 'inactivo', '2026-04-01 14:50:50'),
-(12, 'JUAN ANGEL', 'ULLOA GUTIERREZ', 'SOLDYMEG', 2, 1, '1804-1954-00223', 'MECANICO AUTOMOTRIZ', 'tiempo_completo', 10000.00, '2025-01-16', '', '', '', '', '', '755861871', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-04-01 14:52:22'),
-(13, 'JUAN CARLOS', 'ECHEVERRIA MARTINEZ', 'VESTA', 2, 1, '0314-1999-00020', 'MECANICO AUTOMOTRIZ', 'tiempo_completo', 18000.00, '2025-08-11', '', '', '', '', '', '759305841', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:52:59'),
-(14, 'LUANIS ISRAEL', 'RIVERA MARADIAGA', 'VESTA', 2, 1, '0606-2001-00166', 'AYUDANTE', 'tiempo_completo', 12000.00, '2025-07-15', '', '', '', '', '', '759232041', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:53:33'),
-(15, 'MARLENI YOSIBEL', 'CALIX MOREIRA', 'SOLDYMEG', 2, 6, '1801-1993-00896', 'ADMINISTRACION', 'tiempo_completo', 28000.00, '2023-02-20', '', '', '', '', '', '747238281', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-04-01 14:53:58'),
-(16, 'MELVIN DANILSON', 'GOMEZ AGUILAR', 'SOLDYMEG', 2, 1, '0606-1992-01062', 'JEFE DE TALLER', 'tiempo_completo', 28000.00, '2026-04-01', '', '', '', '', '', '725949601', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-04-01 14:54:26'),
-(17, 'WALTER ISAIAS', 'OVIEDO ESPINAL', 'SOLDYMEG', 1, 1, '0609-1996-00452', 'SOLDADOR', 'tiempo_completo', 20000.00, '2026-04-01', '', '', '', '', '', '759921081', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-04-01 14:54:49'),
-(18, 'WILLIAN DANIEL', 'BAUTISTA GUEVARA', 'VESTA', 2, 2, '1413-2004-00278', 'AYUDANTE', 'tiempo_completo', 16000.00, '2025-01-02', '', '', '', '', '', '755833971', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:55:11'),
-(19, 'WILLIAM NORTIE', 'ARDON CRUZ', 'SOLDYMEG', 2, 8, '0703-1981-05217', 'MOTORISTA', 'tiempo_completo', 14000.00, '2025-02-16', '', '', '', '', '', '740336441', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-04-01 14:55:34'),
-(20, 'WILSON JOSUE', 'FUNEZ FIGUEROA', 'VESTA', 2, 8, '1709-2025-00159', 'AYUDANTE', 'tiempo_completo', 10000.00, '2026-04-01', '', '', '', '', '', '759920611', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-04-01 14:56:00'),
-(21, 'YEFRY YAFETH', 'ESTRADA MURILLO', 'VESTA', 2, 1, '0501-2012-16478', 'AYUDANTE', 'tiempo_completo', 12500.00, '2025-01-06', '', '', '', '', '', '755849311', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:56:28'),
-(22, 'JASON ARIEL', 'ACEVEDO MEJIA', 'SOLDYMEG', 1, 1, '0501-2005-02527', 'SOLDADOR', 'tiempo_completo', 20000.00, '2026-05-08', '', '', '', '', '', '754573291', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-05-09 11:29:50'),
-(23, 'SANTOS', 'ARITA BELLOZA', 'SOLDYMEG', 2, 6, '0421197400393', 'ADMINISTRACION', 'tiempo_completo', 16000.00, '2026-06-01', '', '', 'ARITASANTOS319@GMAIL.COM', '96271914', '', '746254741', 'BAC', 0, 0, 0, 359.74, 'inactivo', '2026-06-01 14:17:24'),
-(24, 'VALENTIN', 'MEJIA GOMEZ', 'SOLDYMEG', 2, 8, '1001-1967-00072', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-06-16', '', '', '', '3309-0619', '', '', '', 0, 0, 0, 0.00, 'inactivo', '2026-07-02 17:23:39'),
-(25, 'RUBEN DARIO', 'RODRIGUEZ AMAYA', 'SOLDYMEG', 2, 8, '0509-1967-00116', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-06-16', '', '', '', '', '', '752936941', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-07-06 14:51:58'),
-(26, 'EFRAIN ALBERTO', 'SARMIENTO REYES', 'SOLDYMEG', 2, 8, '0501197707441', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-06-16', '', '', '', '', '', '', '', 0, 0, 0, 0.00, 'inactivo', '2026-07-06 14:53:19'),
-(27, 'ORLANDO GUEVARA', 'CHAVEZ', 'SOLDYMEG', 2, 8, '0511198600120', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-08-01', '', '', '', '', '', '', '', 0, 0, 0, 0.00, 'inactivo', '2026-08-19 12:10:22'),
-(28, 'MANUEL ANTONIO', 'AGUILAR DIAZ', 'SOLDYMEG', 2, 8, '1613197200942', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-08-04', '', '', '', '', '', '', '', 0, 0, 0, 359.74, 'inactivo', '2026-08-19 12:11:08'),
-(29, 'JOSE LUIS', 'HERNANDEZ ZUNIGA', 'SOLDYMEG', 2, 8, '0511199200104', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-08-13', '', '', '', '', '', '', '', 0, 0, 0, 0.00, 'inactivo', '2026-08-19 12:12:17'),
-(30, 'BIENVENIDO', 'MONCADA', 'SOLDYMEG', 2, 8, '0801-1979-17520', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-08-31', '', '', '', '', '', '759515461', 'BAC', 0, 0, 0, 0.00, 'inactivo', '2026-09-04 10:08:11'),
-(31, 'OSMAR ANTONIO', 'JOVEL GUEVARA', 'SOLDYMEG', 2, 6, '0411-1990-00188', 'OPERACIONES', 'tiempo_completo', 40000.00, '2026-09-01', '', '', '', '', '', '', '', 0, 0, 0, 359.74, 'activo', '2026-09-09 15:39:46'),
-(32, 'FRANKLIN DONAY', 'LIRA MARADIAGA', 'SOLDYMEG', 1, 1, '0719-1989-00485', 'SOLDADOR', 'tiempo_completo', 18000.00, '2026-09-07', '', '', '', '', '', '791713910', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-09-19 08:00:10'),
-(33, 'JEIMY SCARLETH', 'LOPEZ BU', 'SOLDYMEG', 2, 6, '0501-2001-04348', 'ASISTENTE ADMINISTRACION', 'tiempo_completo', 15000.00, '2026-09-23', '', '', '', '', '', '749877461', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-09-23 09:56:02'),
-(34, 'EDUARDO FALCONERY', 'POLANCO PERELLO', 'SOLDYMEG', 2, 6, '1804-1991-01215', '', 'tiempo_completo', 28000.00, '2026-10-21', '', '', '', '', '', '750019251', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-10-21 18:33:03'),
-(35, 'JUAN RENEE', 'CASTILLO FERNANDEZ', 'SOLDYMEG', 2, 8, '0511-1980-00218', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-10-21', '', '', '', '', '', '', '', 0, 0, 0, 0.00, 'inactivo', '2026-10-22 09:20:02'),
-(36, 'DONNY MARIANO', 'HERNANDEZ GODOY', 'SOLDYMEG', 2, 8, '1503-1978-01296', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-10-24', '', '', '', '', '', '754835881', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-10-26 09:23:09'),
-(37, 'VICTOR MANUEL', 'VIERA VAN GELDREN', 'SOLDYMEG', 2, 8, '0501-1970-07914', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-10-27', '', '', '', '', '', '', '', 0, 0, 0, 0.00, 'activo', '2026-10-28 10:12:59'),
-(38, 'HENRY JOSUE', 'GUDIEL DIAZ', 'SOLDYMEG', 2, 6, '1503-1983-01053', 'PRESIDENTE', 'tiempo_completo', 50000.00, '2026-01-21', '', '', '', '', '', '756364931', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-10-28 13:23:24');
+INSERT INTO `empleados` (`id_empleado`, `nombres`, `apellidos`, `ubicacion`, `empresa_id`, `departamento_id`, `identidad`, `puesto`, `tipo_contrato`, `salario_mensual`, `fecha_ingreso`, `ihss_numero`, `rap_numero`, `correo`, `telefono`, `direccion`, `foto`, `cuenta_banco`, `banco`, `aplica_ihss`, `aplica_rap`, `aplica_isr`, `seguro_privado`, `estado`, `fecha_creacion`) VALUES
+(1, 'ANGEL DANIEL', 'GUDIEL DIAZ', 'SOLDYMEG', 1, 1, '1503-1992-00266', 'MECANICO INDUSTRIAL', 'tiempo_completo', 28000.00, '2022-12-02', '', '', '', '', '', 'assets/uploads/empleados/emp_1_1794347185.jpg', '753579951', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-04-01 12:35:23'),
+(2, 'ANGEL DAVID', 'GEORGE ORELLANA', 'SOLDYMEG', 1, NULL, '', 'SOLDADOR', 'tiempo_completo', 22000.00, '2026-04-01', '', '', '', '', '', NULL, '', 'BAC', 0, 0, 0, 359.74, 'inactivo', '2026-04-01 12:36:25'),
+(3, 'DANI DANIEL', 'MARTINEZ MANZANAREZ', 'VESTA', 2, 1, '', 'SOLDADOR', 'tiempo_completo', 18000.00, '2025-02-01', '', '', '', '', '', NULL, '754428011', 'BAC', 0, 0, 0, 215.84, 'inactivo', '2026-04-01 12:37:10'),
+(4, 'DANIEL EDGARDO', 'MEJIA RODRIGUEZ', 'VESTA', 2, 1, '1804-2003-00053', 'AYUDANTE', 'tiempo_completo', 15000.00, '2025-02-01', '', '', '', '', '', NULL, '750475481', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:46:45'),
+(5, 'DENIS JOEL', 'LOPEZ MARADIAGA', 'VESTA', 2, 1, '0606-1987-01049', 'AYUDANTE', 'tiempo_completo', 12000.00, '2025-06-10', '', '', '', '', '', NULL, '758308591', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:47:15'),
+(6, 'ELBIN MAURICIO', 'ARITA ARITA', 'SOLDYMEG', 2, 6, '0421-1987-00799', 'ADMINISTRACION', 'tiempo_completo', 22000.00, '2026-01-21', '', '', '', '9596-9903', '', 'assets/uploads/empleados/emp_6_1794347515.jpg', '741455171', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-04-01 14:48:06'),
+(7, 'ELTHON SAMUEL', 'URBINA MELGAR', 'VESTA', 2, 1, '0501-2006-14093', 'SOLDADOR', 'tiempo_completo', 17000.00, '2025-02-26', '', '', '', '', '', 'assets/uploads/empleados/emp_7_1794346303.jpg', '756000051', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:48:24'),
+(8, 'ERICK FERNANDO', 'ULLOA MIRANDA', 'SOLDYMEG', 2, 1, '0510-1998-01192', 'AYUDANTE', 'tiempo_completo', 15000.00, '2025-02-01', '', '', '', '', '', NULL, '750504391', 'BAC', 0, 0, 0, 359.74, 'inactivo', '2026-04-01 14:48:53'),
+(9, 'ESDRAS JOEL', 'CALIX MOREIRA', 'VESTA', 2, 1, '1801-2006-01513', 'SOLDADOR', 'tiempo_completo', 18000.00, '2025-01-02', '', '', '', '', '', NULL, '753361471', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:49:47'),
+(10, 'GERSON MANUEL', 'LOPEZ URBINA', 'SOLDYMEG', 1, 1, '', 'AYUDANTE', 'tiempo_completo', 10000.00, '2026-04-01', '', '', '', '', '', NULL, '', 'BAC', 0, 0, 0, 0.00, 'inactivo', '2026-04-01 14:50:18'),
+(11, 'JOEL ANDRES', 'JIMENEZ TORRES', 'VESTA', 2, 1, '', 'MECANICO AUTOMOTRIZ', 'tiempo_completo', 18000.00, '2025-02-17', '', '', '', '', '', NULL, '755862501', 'BAC', 0, 0, 0, 215.84, 'inactivo', '2026-04-01 14:50:50'),
+(12, 'JUAN ANGEL', 'ULLOA GUTIERREZ', 'SOLDYMEG', 2, 1, '1804-1954-00223', 'MECANICO AUTOMOTRIZ', 'tiempo_completo', 10000.00, '2025-01-16', '', '', '', '', '', NULL, '755861871', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-04-01 14:52:22'),
+(13, 'JUAN CARLOS', 'ECHEVERRIA MARTINEZ', 'VESTA', 2, 1, '0314-1999-00020', 'MECANICO AUTOMOTRIZ', 'tiempo_completo', 18000.00, '2025-08-11', '', '', '', '', '', NULL, '759305841', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:52:59'),
+(14, 'LUANIS ISRAEL', 'RIVERA MARADIAGA', 'VESTA', 2, 1, '0606-2001-00166', 'AYUDANTE', 'tiempo_completo', 12000.00, '2025-07-15', '', '', '', '', '', NULL, '759232041', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:53:33'),
+(15, 'MARLENY YOSIBEL', 'CALIX MOREIRA', 'SOLDYMEG', 2, 6, '1801-1993-00896', 'ADMINISTRACION', 'tiempo_completo', 28000.00, '2023-02-20', '', '', '', '', '', NULL, '747238281', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-04-01 14:53:58'),
+(16, 'MELVIN DANILSON', 'GOMEZ AGUILAR', 'SOLDYMEG', 2, 1, '0606-1992-01062', 'JEFE DE TALLER', 'tiempo_completo', 28000.00, '2026-04-01', '', '', '', '', '', 'assets/uploads/empleados/emp_16_1794347226.jpg', '725949601', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-04-01 14:54:26'),
+(17, 'WALTER ISAIAS', 'OVIEDO ESPINAL', 'SOLDYMEG', 1, 1, '0609-1996-00452', 'SOLDADOR', 'tiempo_completo', 20000.00, '2026-04-01', '', '', '', '', '', 'assets/uploads/empleados/emp_17_1794347205.jpg', '759921081', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-04-01 14:54:49'),
+(18, 'WILLIAN DANIEL', 'BAUTISTA GUEVARA', 'SOLDYMEG', 2, 2, '1413-2004-00278', 'AYUDANTE', 'tiempo_completo', 16000.00, '2025-01-02', '', '', '', '', '', NULL, '755833971', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-04-01 14:55:11'),
+(19, 'WILLIAM NORTIE', 'ARDON CRUZ', 'SOLDYMEG', 2, 8, '0703-1981-05217', 'MOTORISTA', 'tiempo_completo', 14000.00, '2025-02-16', '', '', '', '', '', NULL, '740336441', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-04-01 14:55:34'),
+(20, 'WILSON JOSUE', 'FUNEZ FIGUEROA', 'VESTA', 2, 8, '1709-2025-00159', 'AYUDANTE', 'tiempo_completo', 10000.00, '2026-04-01', '', '', '', '', '', NULL, '759920611', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-04-01 14:56:00'),
+(21, 'YEFRY YAFETH', 'ESTRADA MURILLO', 'VESTA', 2, 1, '0501-2012-16478', 'AYUDANTE', 'tiempo_completo', 12500.00, '2025-01-06', '', '', '', '', '', NULL, '755849311', 'BAC', 0, 0, 0, 215.84, 'activo', '2026-04-01 14:56:28'),
+(22, 'JASON ARIEL', 'ACEVEDO MEJIA', 'SOLDYMEG', 1, 1, '0501-2005-02527', 'SOLDADOR', 'tiempo_completo', 20000.00, '2026-05-08', '', '', '', '', '', 'assets/uploads/empleados/emp_22_1794347159.jpg', '754573291', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-05-09 11:29:50'),
+(23, 'SANTOS', 'ARITA BELLOZA', 'SOLDYMEG', 2, 6, '0421197400393', 'ADMINISTRACION', 'tiempo_completo', 16000.00, '2026-06-01', '', '', 'ARITASANTOS319@GMAIL.COM', '96271914', '', NULL, '746254741', 'BAC', 0, 0, 0, 359.74, 'inactivo', '2026-06-01 14:17:24'),
+(24, 'VALENTIN', 'MEJIA GOMEZ', 'SOLDYMEG', 2, 8, '1001-1967-00072', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-06-16', '', '', '', '3309-0619', '', NULL, '', '', 0, 0, 0, 0.00, 'inactivo', '2026-07-02 17:23:39'),
+(25, 'RUBEN DARIO', 'RODRIGUEZ AMAYA', 'SOLDYMEG', 2, 8, '0509-1967-00116', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-06-16', '', '', '', '', '', NULL, '752936941', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-07-06 14:51:58'),
+(26, 'EFRAIN ALBERTO', 'SARMIENTO REYES', 'SOLDYMEG', 2, 8, '0501197707441', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-06-16', '', '', '', '', '', NULL, '', '', 0, 0, 0, 0.00, 'inactivo', '2026-07-06 14:53:19'),
+(27, 'ORLANDO GUEVARA', 'CHAVEZ', 'SOLDYMEG', 2, 8, '0511198600120', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-08-01', '', '', '', '', '', NULL, '', '', 0, 0, 0, 0.00, 'inactivo', '2026-08-19 12:10:22'),
+(28, 'MANUEL ANTONIO', 'AGUILAR DIAZ', 'SOLDYMEG', 2, 8, '1613197200942', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-08-04', '', '', '', '', '', NULL, '', '', 0, 0, 0, 359.74, 'inactivo', '2026-08-19 12:11:08'),
+(29, 'JOSE LUIS', 'HERNANDEZ ZUNIGA', 'SOLDYMEG', 2, 8, '0511199200104', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-08-13', '', '', '', '', '', NULL, '', '', 0, 0, 0, 0.00, 'inactivo', '2026-08-19 12:12:17'),
+(30, 'BIENVENIDO', 'MONCADA', 'SOLDYMEG', 2, 8, '0801-1979-17520', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-08-31', '', '', '', '', '', NULL, '759515461', 'BAC', 0, 0, 0, 0.00, 'inactivo', '2026-09-04 10:08:11'),
+(31, 'OSMAR ANTONIO', 'JOVEL GUEVARA', 'SOLDYMEG', 2, 6, '0411-1990-00188', 'OPERACIONES', 'tiempo_completo', 40000.00, '2026-09-01', '', '', '', '', '', 'assets/uploads/empleados/emp_31_1794346674.jpg', '', '', 0, 0, 0, 359.74, 'activo', '2026-09-09 15:39:46'),
+(32, 'FRANKLIN DONAY', 'LIRA MARADIAGA', 'SOLDYMEG', 1, 1, '0719-1989-00485', 'SOLDADOR', 'tiempo_completo', 18000.00, '2026-09-07', '', '', '', '', '', NULL, '791713910', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-09-19 08:00:10'),
+(33, 'JEIMY SCARLETH', 'LOPEZ BU', 'SOLDYMEG', 2, 6, '0501-2001-04348', 'ASISTENTE ADMINISTRACION', 'tiempo_completo', 15000.00, '2026-09-23', '', '', '', '', '', NULL, '749877461', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-09-23 09:56:02'),
+(34, 'EDUARDO FALCONERY', 'POLANCO PERELLO', 'SOLDYMEG', 2, 6, '1804-1991-01215', 'JEFE DE TRANSPORTE', 'tiempo_completo', 28000.00, '2026-10-21', '', '', '', '', '', 'assets/uploads/empleados/emp_34_1794346575.jpg', '750019251', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-10-21 18:33:03'),
+(35, 'JUAN RENEE', 'CASTILLO FERNANDEZ', 'SOLDYMEG', 2, 8, '0511-1980-00218', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-10-21', '', '', '', '', '', NULL, '', '', 0, 0, 0, 0.00, 'inactivo', '2026-10-22 09:20:02'),
+(36, 'DONNY MARIANO', 'HERNANDEZ GODOY', 'SOLDYMEG', 2, 8, '1503-1978-01296', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-10-24', '', '', '', '', '', 'assets/uploads/empleados/emp_36_1794348254.jpg', '754835881', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-10-26 09:23:09'),
+(37, 'VICTOR MANUEL', 'VIERA VAN GELDREN', 'SOLDYMEG', 2, 8, '0501-1970-07914', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-10-27', '', '', '', '', '', NULL, '', '', 0, 0, 0, 0.00, 'activo', '2026-10-28 10:12:59'),
+(38, 'HENRY JOSUE', 'GUDIEL DIAZ', 'SOLDYMEG', 2, 6, '1503-1983-01053', 'PRESIDENTE', 'tiempo_completo', 50000.00, '2026-01-21', '', '', '', '', '', 'assets/uploads/empleados/emp_38_1794347139.jpg', '756364931', 'BAC', 0, 0, 0, 359.74, 'activo', '2026-10-28 13:23:24'),
+(39, 'EDUARDO ALFREDO', 'GOMEZ MEDINA', 'SOLDYMEG', 2, 8, '0501-1970-05726', 'MOTORISTA', 'tiempo_completo', 14000.00, '2026-11-29', '', '', '', '', '', NULL, '756348001', 'BAC', 0, 0, 0, 0.00, 'activo', '2026-12-01 16:07:48');
 
 -- --------------------------------------------------------
 
@@ -1528,28 +1825,40 @@ INSERT INTO `facturas` (`id_factura`, `numero_factura`, `cai_id`, `cliente_id`, 
 (41, '000-001-01-00000041', 1, 3, NULL, NULL, 6, '2026-09-23', 284347.61, 42652.14, 326999.75, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-09-23 14:34:45'),
 (42, '000-001-01-00000042', 1, 3, 53, NULL, 6, '2026-09-23', 2877.90, 431.69, 3309.59, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-09-23 14:35:10'),
 (43, '000-001-01-00000043', 1, 3, NULL, NULL, 8, '2026-09-28', 33075.00, 4961.25, 38036.25, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-09-28 14:22:08'),
-(44, '000-001-01-00000044', 1, 3, 32, NULL, 8, '2026-10-03', 19700.00, 2955.00, 22655.00, 0.00, 0.00, 'credito', NULL, 'pendiente', NULL, '2026-10-03 10:50:24'),
-(45, '000-001-01-00000045', 1, 3, 31, NULL, 8, '2026-10-01', 25650.00, 3847.50, 29497.50, 0.00, 0.00, 'credito', NULL, 'pendiente', NULL, '2026-10-01 10:51:19'),
+(44, '000-001-01-00000044', 1, 3, 32, NULL, 8, '2026-10-03', 19700.00, 2955.00, 22655.00, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-10-03 10:50:24'),
+(45, '000-001-01-00000045', 1, 3, 31, NULL, 8, '2026-10-01', 25650.00, 3847.50, 29497.50, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-10-01 10:51:19'),
 (46, '000-001-01-00000046', 1, 3, NULL, NULL, 8, '2026-10-03', 19700.00, 2955.00, 22655.00, 0.00, 0.00, 'credito', NULL, 'anulada', ' | ANULADA: ERROR EN DETALLE DE FACTURA', '2026-10-03 10:54:50'),
-(47, '000-001-01-00000047', 1, 3, 58, NULL, 6, '2026-10-12', 26000.00, 3900.00, 29900.00, 0.00, 0.00, 'credito', NULL, 'pendiente', NULL, '2026-10-12 11:18:32'),
+(47, '000-001-01-00000047', 1, 3, 58, NULL, 6, '2026-10-12', 26000.00, 3900.00, 29900.00, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-10-12 11:18:32'),
 (48, '000-001-01-00000048', 1, 10, NULL, NULL, 8, '2026-10-13', 115955.00, 17393.25, 133348.25, 0.00, 0.00, 'credito', NULL, 'anulada', ' | ANULADA: ERROR EN EL VALOR', '2026-10-13 11:52:42'),
 (49, '000-001-01-00000049', 1, 10, NULL, NULL, 8, '2026-10-13', 2128.00, 319.20, 2447.20, 0.00, 0.00, 'credito', NULL, 'anulada', ' | ANULADA: ERROR EN VALORES', '2026-10-13 11:55:15'),
 (51, '000-001-01-00000050', 1, 10, NULL, NULL, 6, '2026-10-14', 2128.00, 319.20, 2447.20, 0.00, 0.00, 'credito', NULL, 'anulada', ' | ANULADA: ERROR EN VALORES', '2026-10-14 08:17:52'),
 (52, '000-001-01-00000051', 2, 10, NULL, NULL, 6, '2026-10-14', 79955.00, 11993.25, 91948.25, 0.00, 0.00, 'credito', NULL, 'anulada', 'Se dedujo L. 36,000.00 por combustible cobrado directamente por el cliente. | ANULADA: ERROR EN VALOR', '2026-10-14 09:42:43'),
-(53, '000-001-01-00000052', 2, 10, NULL, NULL, 8, '2026-10-14', 2128.00, 319.20, 2447.20, 0.00, 0.00, 'credito', NULL, 'pendiente', NULL, '2026-10-14 09:46:32'),
+(53, '000-001-01-00000052', 2, 10, NULL, NULL, 8, '2026-10-14', 2128.00, 319.20, 2447.20, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-10-14 09:46:32'),
 (54, '000-001-01-00000053', 2, 3, NULL, NULL, 8, '2026-10-15', 44177.08, 6626.56, 50803.64, 0.00, 0.00, 'credito', NULL, 'anulada', ' | ANULADA: RECHAZADA POR CLIENTE', '2026-10-15 16:57:16'),
 (55, '000-001-01-00000054', 2, 3, NULL, NULL, 8, '2026-10-16', 43878.99, 6581.85, 50460.84, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-10-16 11:04:15'),
-(56, '000-001-01-00000055', 2, 15, NULL, NULL, 6, '2026-10-22', 4800.00, 720.00, 5520.00, 0.00, 0.00, 'efectivo', NULL, 'pagada', NULL, '2026-10-26 10:41:15'),
+(56, '000-001-01-00000055', 2, 15, NULL, NULL, 6, '2026-10-22', 4800.00, 720.00, 5520.00, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-10-26 10:41:15'),
 (57, '000-001-01-00000056', 2, 3, NULL, NULL, 6, '2026-10-26', 258557.32, 38783.60, 297340.92, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-10-26 10:43:22'),
 (58, '000-001-01-00000057', 2, 3, NULL, NULL, 6, '2026-10-26', 2877.90, 431.69, 3309.59, 0.00, 0.00, 'credito', NULL, 'anulada', ' | ANULADA: ERROR EN DESCRIPCION', '2026-10-26 10:44:13'),
 (59, '000-001-01-00000058', 2, 3, NULL, NULL, 6, '2026-10-26', 2877.90, 431.69, 3309.59, 0.00, 0.00, 'credito', NULL, 'anulada', ' | ANULADA: ERROR EN VALORES', '2026-10-26 10:45:14'),
 (60, '000-001-01-00000059', 2, 3, NULL, NULL, 6, '2026-10-26', 2591.11, 388.67, 2979.78, 0.00, 0.00, 'credito', NULL, 'anulada', ' | ANULADA: ERROR EN VALORES', '2026-10-26 10:46:33'),
 (61, '000-001-01-00000060', 2, 3, NULL, NULL, 6, '2026-10-26', 2590.11, 388.52, 2978.63, 0.00, 0.00, 'credito', NULL, 'anulada', ' | ANULADA: ERROR EN VALORES', '2026-10-26 10:48:39'),
-(62, '000-001-01-00000061', 2, 3, NULL, NULL, 6, '2026-10-26', 2302.32, 345.35, 2647.67, 0.00, 0.00, 'credito', NULL, 'pendiente', NULL, '2026-10-26 10:51:30'),
-(63, '000-001-01-00000062', 2, 10, NULL, NULL, 6, '2026-10-26', 78765.00, 11814.75, 90579.75, 0.00, 0.00, 'credito', NULL, 'pendiente', 'Se dedujo L. 36,000.00 por combustible cobrado directamente por el cliente. ', '2026-10-26 10:52:24'),
-(64, '000-001-01-00000063', 2, 3, NULL, NULL, 6, '2026-10-28', 14332.50, 2149.88, 16482.38, 0.00, 0.00, 'credito', NULL, 'pendiente', NULL, '2026-10-28 14:23:41'),
-(65, '000-001-01-00000064', 2, 15, NULL, NULL, 6, '2026-10-29', 1600.00, 240.00, 1840.00, 0.00, 0.00, 'efectivo', NULL, 'pagada', NULL, '2026-10-29 14:30:43'),
-(66, '000-001-01-00000065', 2, 15, NULL, NULL, 8, '2026-10-31', 3200.00, 480.00, 3680.00, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-11-03 15:52:00');
+(62, '000-001-01-00000061', 2, 3, NULL, NULL, 6, '2026-10-26', 2302.32, 345.35, 2647.67, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-10-26 10:51:30'),
+(63, '000-001-01-00000062', 2, 10, NULL, NULL, 6, '2026-10-26', 78765.00, 11814.75, 90579.75, 0.00, 0.00, 'credito', NULL, 'pagada', 'Se dedujo L. 36,000.00 por combustible cobrado directamente por el cliente. ', '2026-10-26 10:52:24'),
+(64, '000-001-01-00000063', 2, 3, NULL, NULL, 6, '2026-10-28', 14332.50, 2149.88, 16482.38, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-10-28 14:23:41'),
+(65, '000-001-01-00000064', 2, 15, NULL, NULL, 6, '2026-10-29', 1600.00, 240.00, 1840.00, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-10-29 14:30:43'),
+(66, '000-001-01-00000065', 2, 15, NULL, NULL, 8, '2026-10-31', 3200.00, 480.00, 3680.00, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-11-03 15:52:00'),
+(67, '000-001-01-00000066', 2, 3, NULL, NULL, 6, '2026-11-16', 47500.00, 7125.00, 54625.00, 0.00, 0.00, 'credito', NULL, 'anulada', ' | ANULADA: ERROR EN FECHA', '2026-11-16 12:33:43'),
+(68, '000-001-01-00000067', 2, 15, NULL, NULL, 6, '2026-11-16', 15000.00, 2250.00, 17250.00, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-11-16 12:35:01'),
+(69, '000-001-01-00000068', 2, 3, NULL, NULL, 6, '2026-11-16', 47500.00, 7125.00, 54625.00, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-11-16 12:36:27'),
+(70, '000-001-01-00000069', 2, 10, NULL, NULL, 6, '2026-11-18', 68530.00, 10279.50, 78809.50, 0.00, 0.00, 'credito', NULL, 'pendiente', 'Se dedujo L. 15,000.00 por combustible cobrado directamente por el cliente.', '2026-11-23 13:38:35'),
+(71, '000-001-01-00000070', 2, 10, NULL, NULL, 6, '2026-11-18', 58744.00, 8811.60, 67555.60, 0.00, 0.00, 'credito', NULL, 'anulada', ' | ANULADA: ERROR EN VALOR', '2026-11-23 13:42:16'),
+(72, '000-001-01-00000071', 2, 10, NULL, NULL, 6, '2026-11-18', 53411.00, 8011.65, 61422.65, 0.00, 0.00, 'credito', NULL, 'pendiente', 'Se dedujo L. 58,744.00 por combustible cobrado directamente por el cliente.', '2026-11-23 13:50:13'),
+(73, '000-001-01-00000072', 2, 3, NULL, NULL, 6, '2026-11-24', 232868.54, 34930.28, 267798.82, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-11-25 07:50:52'),
+(74, '000-001-01-00000073', 2, 3, NULL, NULL, 6, '2026-11-24', 2091.28, 313.69, 2404.97, 0.00, 0.00, 'credito', NULL, 'pagada', NULL, '2026-11-25 07:54:49'),
+(75, '000-001-01-00000074', 2, 10, NULL, NULL, 6, '2026-11-27', 18254.80, 2738.22, 20993.02, 0.00, 0.00, 'credito', NULL, 'pendiente', 'Se dedujo L. 11,795.20 por combustible cobrado directamente por el cliente.', '2026-11-27 16:18:41'),
+(76, '000-001-01-00000075', 2, 10, NULL, NULL, 6, '2026-11-27', 8512.00, 1276.80, 9788.80, 0.00, 0.00, 'credito', NULL, 'pendiente', NULL, '2026-11-27 16:19:44'),
+(77, '000-001-01-00000076', 2, 15, NULL, NULL, 6, '2026-12-03', 3800.00, 570.00, 4370.00, 0.00, 0.00, 'credito', NULL, 'anulada', ' | ANULADA: ERROR EN NOMBRE', '2026-12-03 13:27:33'),
+(78, '000-001-01-00000077', 2, 15, NULL, NULL, 6, '2026-12-03', 3800.00, 570.00, 4370.00, 0.00, 0.00, 'credito', NULL, 'pendiente', NULL, '2026-12-03 13:28:53');
 
 -- --------------------------------------------------------
 
@@ -1716,107 +2025,163 @@ INSERT INTO `gastos_dmc` (`id_gasto`, `fecha`, `rtn_proveedor`, `nombre_proveedo
 (144, '2026-09-28', '05019995142927', 'REFRIGERACION Y TRANSPORTE S.A DE C.V', 'factura', '000-003-01-00005217', 'materiales', 'EMPAQUE PARA PUERTA DE CARROCERIA DE 3/4', NULL, 1800.00, 15, 270.00, 2070.00, 1, 9, 2026, 'declarado', NULL, 8, '2026-09-28 13:53:23'),
 (145, '2026-09-28', '05019998173837', 'FERRETERIA CALPULES S. DE R.L', 'factura', '000-001-01-00111447', 'materiales', 'THINER', NULL, 113.04, 15, 16.96, 130.00, 1, 9, 2026, 'declarado', NULL, 8, '2026-09-30 08:06:06'),
 (146, '2026-09-29', '05019001188508', 'COMERCIALIZADORA ELVIR COELLO S. DE. R.L', 'factura', '000-001-01-00210645', 'combustible', 'DIESEL', NULL, 500.00, 0, 0.00, 500.00, 1, 9, 2026, 'declarado', NULL, 8, '2026-09-30 08:09:18'),
-(147, '2026-10-01', '08019002282087', 'FERROMAX S.A DE C.V', 'factura', '010-001-01-00079725', 'materiales', 'COLARUM BLCO', NULL, 2062.27, 15, 309.34, 2371.61, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-01 11:17:59'),
-(148, '2026-10-01', '05019995128071', 'FERRETERIA ZUMMAR S.A. DE C.V.', 'factura', '000-009-01-00181353', 'materiales', 'LAMINA 1/16X4X10 | REMACHE ALUMINIO LARGE FLANGE', NULL, 3825.86, 15, 573.88, 4399.74, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-01 11:20:15'),
+(147, '2026-10-01', '08019002282087', 'FERROMAX S.A DE C.V', 'factura', '010-001-01-00079725', 'materiales', 'COLARUM BLCO', NULL, 2062.27, 15, 309.34, 2371.61, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-01 11:17:59'),
+(148, '2026-10-01', '05019995128071', 'FERRETERIA ZUMMAR S.A. DE C.V.', 'factura', '000-009-01-00181353', 'materiales', 'LAMINA 1/16X4X10 | REMACHE ALUMINIO LARGE FLANGE', NULL, 3825.86, 15, 573.88, 4399.74, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-01 11:20:15'),
 (149, '2026-09-27', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00260116', 'combustible', 'GASOLINA SUPER', NULL, 843.00, 0, 0.00, 843.00, 1, 9, 2026, 'declarado', NULL, 8, '2026-10-02 08:36:58'),
-(150, '2026-10-01', '05019019094968', 'GASOLINERA NACO BELLA VISTA', 'factura', '000-001-01-00260297', 'combustible', 'GASOLINA REGULAR', NULL, 870.00, 0, 0.00, 870.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-02 08:39:39'),
-(152, '2026-10-03', '05019995128071', 'FERRETERIA ZUMMAR S.A. DE C.V.', 'factura', '000-008-01-00290985', 'materiales', 'REMACHE ALUMINIO LARGE FLANGE', NULL, 665.25, 15, 99.79, 765.04, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-03 10:18:52'),
-(153, '2026-10-01', '18049018017451', 'SOLUCIONES INTEGRALES S. DE R.L DE C.V', 'factura', '000-004-01-00026135', 'combustible', 'GASOLINA SUPER', NULL, 1000.01, 0, 0.00, 1000.01, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-03 11:07:08'),
-(154, '2026-09-29', '18049018017451', 'SOLUCIONES INTEGRALES S. DE R.L DE C.V', 'factura', '000-004-01-00025929', 'combustible', 'GASOLINA SUPER', NULL, 399.87, 0, 0.00, 399.87, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-03 11:10:22'),
-(155, '2026-10-05', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00260553', 'combustible', 'GASOLINA SUPER', NULL, 974.00, 0, 0.00, 974.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-05 09:17:45'),
-(156, '2026-10-05', '05019998173837', 'FERRETERIA CALPULES S. DE R.L', 'factura', '000-001-01-00111539', 'materiales', 'BROCA 1/4 | BROCA 9/32 | BROCA 3/8', NULL, 320.00, 0, 0.00, 320.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-05 09:20:38'),
-(157, '2026-10-03', '05011940011860', 'ESTACION DE SERVICIO TARA NORTE', 'factura', '001-001-01-00294569', 'combustible', 'GASOLINA SUPER', NULL, 50.00, 0, 0.00, 50.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-05 09:26:28'),
-(158, '2026-10-05', '18049995000264', 'PURIFICADORA DE AGUA EL PROGRESO S. DE R.L DE C.V', 'factura', '005-001-01-00016819', 'materiales', 'BOTELLONES CON AGUA', NULL, 377.00, 0, 0.00, 377.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-06 08:31:59'),
-(159, '2026-10-05', '08011975206706', 'INSA TEXACO ARENALES', 'factura', '007-002-01-00175565', 'combustible', 'GASOLINA SUPER', NULL, 100.00, 0, 0.00, 100.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-06 08:36:14'),
-(160, '2026-10-06', '05019003076139', 'AGENCIA LA MUNDIAL S.A DE C.V', 'factura', '021-001-01-01693461', 'materiales', 'MASILLA | SELLADOR ADHESIVO SALCHICHA', NULL, 514.78, 15, 77.22, 592.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-06 10:17:23'),
-(161, '2026-10-06', '05019995125457', 'UNO SATELITE', 'factura', '003-001-01-00493904', 'combustible', 'GASOLINA SUPER', NULL, 100.00, 0, 0.00, 100.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-06 10:29:03'),
-(162, '2026-10-06', '05019998173837', 'FERRETERIA CALPULES S. DE R.L', 'factura', '000-001-01-00111656', 'materiales', 'REMACHE 1/4 X1', NULL, 260.87, 15, 39.13, 300.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-06 10:37:06'),
-(163, '2026-10-06', '05019998173837', 'FERRETERIA CALPULES S. DE R.L', 'factura', '000-001-01-00111614', 'materiales', 'THINER', NULL, 130.00, 0, 0.00, 130.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-06 11:54:36'),
-(164, '2026-10-06', '05019998173837', 'FERRETERIA CALPULES S. DE R.L', 'factura', '000-001-01-00111659', 'materiales', 'TORNILLOS 3/8 X1', NULL, 81.00, 0, 0.00, 81.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-06 11:55:29'),
-(165, '2026-10-10', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00260877', 'combustible', 'GASOLINA SUPER', NULL, 950.00, 0, 0.00, 950.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-12 13:57:28'),
-(166, '2026-10-03', '05019017923435', 'LUBRICANTES Y COMBUSTIBLES S.A DE C.V.', 'factura', '000-001-01-02278193', 'combustible', 'GASOLINA REGULAR', NULL, 200.01, 0, 0.00, 200.01, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-12 13:59:43'),
-(167, '2026-10-08', '06011965008257', 'ASADOS Y LACTEOS DON MARIO', 'factura', '000-004-01-00010474', 'materiales', 'ARROZ Y SHOP SUEY | PLATOS | KIT TENEDOR', NULL, 843.51, 15, 126.53, 970.04, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-12 14:05:28'),
-(168, '2026-10-07', '08011975206706', 'INSA TEXACO ARENALES', 'factura', '007-002-01-00176121', 'combustible', 'DIESEL', NULL, 2000.01, 0, 0.00, 2000.01, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-13 15:25:55'),
-(169, '2026-10-13', '05019013595890', 'INVERSIONES ROHI SIVEL S DE R.L', 'factura', '000-002-01-01794168', 'combustible', 'GASOLINA SUPER', NULL, 1500.02, 0, 0.00, 1500.02, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-13 15:27:59'),
-(170, '2026-10-13', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '007-656-41', 'servicios', 'PEAJE', NULL, 15.00, 0, 0.00, 15.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-13 15:30:58'),
-(171, '2026-10-13', '05019020214097', 'RECASER S. DE R.L DE C.V', 'factura', '000-001-01-00000615', 'servicios', 'DIAGNOSTICO ELECTRONICO, REVISION DE TRANSMISION', NULL, 1500.00, 15, 225.00, 1725.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-13 15:34:04'),
-(172, '2026-10-14', '05019000046793', 'CEMCOL COMERCIAL, S.A DE C.V.', 'factura', '000-006-01-00221473', 'materiales', 'MACHO DE CABEZA HEXAGONAL', NULL, 12.22, 15, 1.83, 14.05, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-14 10:15:35'),
-(173, '2026-10-13', '08019003250060', 'SERCOM DE HONDURAS S.A DE C.V', 'factura', '000-009-01-25896752', 'servicios', 'PAQUETE DE INTERNET CELULAR', NULL, 108.69, 15, 16.30, 124.99, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-14 10:28:08'),
-(174, '2026-10-13', '05019011369436', 'RECOINFE', 'factura', '000-001-01-00018948', 'materiales', 'CODO TUERCA Y ANILLO DE 5/8X1/2 SOLDAD EN ROCA DE MEDIA', NULL, 610.00, 15, 91.50, 701.50, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-14 10:31:06'),
-(175, '2026-10-14', '05019995125457', 'UNO SATELITE', 'factura', '003-001-01-00497437', 'combustible', 'GASOLINA SUPER', NULL, 50.00, 0, 0.00, 50.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-14 13:29:27'),
-(176, '2026-10-14', '05019995108892', 'ACCESORIOS PARA COMPUTADORAS Y OFICINAS S.A DE C.V', 'factura', '032-001-01-00017833', 'materiales', 'RESMA DE PAPEL BOND', NULL, 83.48, 15, 12.52, 96.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-14 13:31:34'),
-(177, '2026-10-14', '05019995119481', 'REPUESTOS PARA CAMIONES , S.A DE C.V.', 'factura', '000-002-01-00813862', 'materiales', 'KIT MANGUERA  ROJO AZUL | MANITO UNIVERSAL', NULL, 1249.28, 15, 187.39, 1436.67, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-14 16:53:56'),
-(178, '2026-10-15', '05019007065665', 'OXIMAYA S.A DE C.V', 'factura', '000-001-01-00100576', 'materiales', 'RECARGA DE ARGON 220', NULL, 2869.57, 15, 430.44, 3300.01, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-15 11:54:56'),
-(179, '2026-10-14', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00261075', 'combustible', 'GASOLINA SUPER', NULL, 888.00, 0, 0.00, 888.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-15 12:54:36'),
-(180, '2026-10-16', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '008-807-60', 'servicios', 'PEAJE', NULL, 6.00, 0, 0.00, 6.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-16 16:20:09'),
-(181, '2026-10-19', '08019003243825', 'EMPRESA NACIONAL DE ENERGIA ELECTRICA', 'factura', NULL, 'servicios', 'ENERGIA ELECTRICA OCTUBRE 2026', NULL, 4566.98, 0, 0.00, 4566.98, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-19 13:28:34'),
-(182, '2026-10-17', '05019026315890', 'AGENCIA LA MUNDIAL, S.A DE C.V', 'factura', '007-001-01-07101744', 'materiales', 'LIMPIAPARABRISAS 16 | LIMPIAPARABRISAS 24', NULL, 137.40, 15, 20.61, 158.01, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-19 13:30:43'),
-(183, '2026-10-17', '05019011413357', 'SUPER PUNTAS DE SULA', 'factura', '001-001-01-00002007', 'materiales', 'PEINE / BARRAS EST / MEDIA LUNA / ALINEAMIENTO', NULL, 6869.56, 15, 1030.43, 7899.99, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-19 13:34:16'),
-(184, '2026-10-19', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00261451', 'combustible', 'GASOLINA SUPER', NULL, 1215.00, 0, 0.00, 1215.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-19 13:36:02'),
-(185, '2026-10-17', '08011975206706', 'INSA TEXACO ARENALES', 'factura', '007-002-01-00178980', 'combustible', 'DIESEL', NULL, 3000.00, 0, 0.00, 3000.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-19 13:39:21'),
-(186, '2026-10-15', '18049018017451', 'SOLUCIONES INTEGRALES S. DE R.L DE C.V', 'factura', '000-004-01-00027177', 'combustible', 'GASOLINA SUPER', NULL, 2554.00, 0, 0.00, 2554.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-19 13:42:59'),
-(187, '2026-10-19', '05019995119481', 'REPUESTOS PARA CAMIONES , S.A DE C.V.', 'factura', '000-002-01-00815345', 'materiales', 'AIR SPRING | MEMBRANA 3030', NULL, 2287.21, 15, 343.08, 2630.29, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-20 09:05:31'),
-(188, '2026-10-21', '08011975206706', 'INSA TEXACO ARENALES', 'factura', '007-002-01-00180469', 'combustible', 'DIESEL', NULL, 2000.01, 0, 0.00, 2000.01, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-22 08:38:07'),
-(189, '2026-10-23', '05019017923435', 'LUBRICANTES Y COMBUSTIBLES S.A DE C.V.', 'factura', '000-001-01-02298391', 'combustible', 'DIESEL', 'JDK8613', 3000.02, 0, 0.00, 3000.02, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 14:35:42'),
-(190, '2026-10-22', '18049018017451', 'TEXACO ABASTOS', 'factura', '000-004-01-00027691', 'combustible', 'DIESEL', NULL, 2000.00, 0, 0.00, 2000.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 14:38:25'),
-(191, '2026-10-22', '04011990001918', 'POLLOS EL PECHUGON', 'factura', NULL, 'materiales', 'ALMUERZO TALLER', NULL, 207.83, 15, 31.17, 239.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 14:44:27'),
-(192, '2026-10-23', '08011975206706', 'INSA TEXACO ARENALES', 'factura', '007-002-01-00181042', 'combustible', 'DIESEL', NULL, 2000.01, 0, 0.00, 2000.01, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 14:47:32'),
-(193, '2026-10-23', '05019017923435', 'LUBRICANTES Y COMBUSTIBLES S.A DE C.V.', 'factura', '000-001-01-02298399', 'combustible', 'DIESEL', NULL, 200.02, 0, 0.00, 200.02, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 14:49:29'),
-(194, '2026-10-23', '05019998173837', 'FERRETERIA CALPULES S. DE R.L', 'factura', '000-001-01-00111863', 'materiales', 'VARILLA BRONCE', 'TALLER', 130.00, 0, 0.00, 130.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 15:00:46'),
-(195, '2026-10-23', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00261775', 'combustible', 'GASOLINA SUPER', NULL, 1061.00, 0, 0.00, 1061.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 15:03:16'),
-(196, '2026-10-23', '05061987018314', 'LLANTERA LA BENDICION', 'factura', '000-001-01-00007034', 'materiales', 'RESOCADAS DE TUERCAS', 'JAH9044', 120.00, 0, 0.00, 120.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 15:08:16'),
-(197, '2026-10-24', '05019013587390', 'INVERSIONES GOYBI S.A DE C.V', 'factura', '000-005-01-00180865', 'combustible', 'DIESEL', 'JAH6040', 2000.01, 0, 0.00, 2000.01, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 15:11:36'),
-(198, '2026-10-26', '05019995119481', 'REPUESTOS PARA CAMIONES , S.A DE C.V.', 'factura', '000-002-01-00817163', 'materiales', 'PRENSA | PARACLUTCH | BALINERAS DE VOLANTE', 'TCB1850 / TCB5555', 21846.52, 15, 3276.98, 25123.50, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 15:20:00'),
-(199, '2026-10-26', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '009-851-76', 'servicios', 'PEAJE', 'DONNY HERNANDEZ', 15.00, 0, 0.00, 15.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 15:25:17'),
-(200, '2026-10-23', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '009-599-87', 'servicios', 'PEAJE', 'DONNY HERNANDEZ', 15.00, 0, 0.00, 15.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 15:28:48'),
-(201, '2026-10-22', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '009-441-94', 'servicios', 'PEAJE', 'WILLIAM ARDON', 15.00, 0, 0.00, 15.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 15:31:42'),
-(202, '2026-10-23', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '009-599-81', 'servicios', 'PEAJE', 'WILLIAM ARDON', 15.00, 0, 0.00, 15.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 15:33:27'),
-(203, '2026-10-22', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '009-484-81', 'servicios', 'PEAJE', 'JUAN CASTILLO', 6.00, 0, 0.00, 6.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 15:35:09'),
-(204, '2026-10-26', '05019020202415', 'FERREAUTO S DE R. L', 'factura', '000-001-01-00038281', 'materiales', 'LAMPARA DE SEÑAL', 'TCB1850 / TCB5555', 518.28, 15, 77.74, 596.02, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 15:38:36'),
-(205, '2026-10-26', '05019000046793', 'CEMCOL COMERCIAL, S.A DE C.V.', 'factura', '000-006-01-00222327', 'materiales', 'ALARMA DE RETROCESO', 'TCB1850', 593.55, 15, 89.03, 682.58, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-26 15:45:02'),
-(206, '2026-10-27', '08011975206706', 'INSA TEXACO ARENALES', 'factura', '007-002-01-00182239', 'combustible', 'DIESEL', 'JAH9040', 3000.02, 0, 0.00, 3000.02, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-27 09:13:11'),
-(207, '2026-10-27', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00262046', 'combustible', 'GASOLINA SUPER', NULL, 1040.00, 0, 0.00, 1040.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-27 09:14:34'),
-(208, '2026-10-26', '05019000046793', 'CEMCOL COMERCIAL, S.A DE C.V.', 'factura', '000-006-01-00222361', 'materiales', 'GT 1 MALLA TEXTIL R6 3/8 | ACOPLE HIDRAULICO DE 3/8 | ACOPLE HIDRAULICO DE 3/8 | ADAPTADOR MACHO RECTO | ADAPTADOR MACHO 1/2 NTP | NPT MACHO-HEMBRA', 'JAH9040', 1680.44, 15, 252.07, 1932.51, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-27 09:19:37'),
-(209, '2026-10-27', '08011956038279', 'TODO FACIL FERRETERIA', 'factura', '000-001-01-00483300', 'materiales', 'TUBO ESTRUCTURAL CUADRADO', 'TCB1850 / TCB5555', 939.90, 15, 140.99, 1080.89, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-27 11:26:09'),
-(210, '2026-10-27', '05019000044923', 'REENFRIO SULA S. DE R.L', 'factura', '000-001-01-00817774', 'materiales', 'LLANTAS GRENLANDER 295/75R22', 'TCB1850', 9217.39, 15, 1382.61, 10600.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-27 11:32:17'),
-(211, '2026-10-27', '05019000046793', 'CEMCOL COMERCIAL, S.A DE C.V.', 'factura', '017-001-01-00356810', 'materiales', 'MACHO DE COMPRESION | ESPIGA  3/8 | UNION RETA DE 3/8 | MANGUERA BAQUELA PARA LINEA DE AIRE DE CAMION', NULL, 150.28, 15, 22.54, 172.82, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-28 09:25:32'),
-(212, '2026-10-27', '18049995000264', 'PURIFICADORA DE AGUA EL PROGRESO S . DE R.L DE C.V', 'factura', '005-001-01-00016866', 'materiales', 'BOTELLONES CON AGUA', 'OFICINA', 290.00, 0, 0.00, 290.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-28 09:30:39'),
-(213, '2026-10-27', '05019999180979', 'FARMACIA SIMAN', 'factura', '292-004-01-00150946', 'materiales', 'BOTIQUINES', 'TECB1850 / TCB5555', 1113.98, 0, 0.00, 1113.98, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-28 09:33:47'),
-(214, '2026-10-27', '08011975206706', 'INSA TEXACO ARENALES', 'factura', '007-002-01-00182376', 'combustible', 'DIESEL', 'JAH9040', 2000.01, 0, 0.00, 2000.01, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-28 09:38:43'),
-(215, '2026-10-28', NULL, 'BANCO DE OCCIDENTE S.A', 'factura', '749-484', 'servicios', 'TIMBRES COLEGIO PERITOS', NULL, 150.00, 0, 0.00, 150.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-28 15:07:02'),
-(216, '2026-10-27', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '009-935-87', 'servicios', 'PEAJE', 'WILLIAM TCB1850', 15.00, 0, 0.00, 15.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-28 15:09:40'),
-(217, '2026-10-27', '08019003250060', 'SERCOM DE HONDURAS S.A DE C.V', 'factura', '000-009-01-26136906', 'servicios', 'PAQUETE DE MIN.', 'TELEFONO EDUARDO POLANCO', 108.70, 15, 16.31, 125.01, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-28 15:13:18'),
-(218, '2026-10-27', '08019003250060', 'SERCOM DE HONDURAS S.A DE C.V', 'factura', '000-009-01-26136984', 'servicios', 'PAQUETE DE MIN', 'TELEFONO ING. OSMAR', 108.70, 15, 16.31, 125.01, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-28 15:15:36'),
-(219, '2026-10-28', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '010-033-45', 'servicios', 'PEAJE', 'DONNY JAH 9040', 15.00, 0, 0.00, 15.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-28 15:35:52'),
-(220, '2026-10-28', '05019998171687', 'UNO LIMONAR', 'factura', '000-003-01-00261042', 'combustible', 'DIESEL', 'JDK8613', 2000.01, 0, 0.00, 2000.01, 1, 10, 2026, 'pendiente', NULL, 8, '2026-10-29 09:28:23'),
-(221, '2026-10-29', '08241978000687', 'G.D PUMA GUAIMACA', 'factura', '000-005-01-00490051', 'combustible', 'DIESEL', NULL, 500.00, 0, 0.00, 500.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 14:49:11'),
-(222, '2026-10-29', '05019009217340', 'CORPORACION PETROLERA MONTECRISTO S.A DE C.V', 'factura', '004-002-01-01827642', 'combustible', 'URSA PREMIUM | URSA PREMIUM', NULL, 278.26, 15, 41.74, 320.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 14:55:27'),
-(223, '2026-10-29', '05019009217340', 'CORPORACION PETROLERA MONTECRISTO S.A DE C.V', 'factura', '004-002-01-01827642', 'combustible', 'DIESEL', NULL, 500.32, 0, 0.00, 500.32, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 14:57:31'),
-(224, '2026-10-31', '03019021319583', 'INVERSIONES ARIAS S. DE R.L', 'factura', '001-001-01-00042711', 'combustible', 'DIESEL', NULL, 500.00, 0, 0.00, 500.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 14:59:47'),
-(225, '2026-10-31', '03019021319583', 'INVERSIONES ARIAS S. DE R.L', 'factura', '001-001-01-00042711', 'materiales', 'ACEITE PUMA', NULL, 204.35, 15, 30.65, 235.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 15:03:41'),
-(226, '2026-10-31', '15011960008100', 'GASOLINERA PUMA WINGLE', 'factura', '004-001-01-00276347', 'combustible', 'DIESEL', NULL, 1000.27, 0, 0.00, 1000.27, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 15:08:55'),
-(227, '2026-10-31', '03019021319583', 'INVERSIONES ARIAS S. DE R.L', 'factura', '001-001-01-00042718', 'materiales', 'ACEITE PUMA', NULL, 204.35, 15, 30.65, 235.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 15:14:27'),
-(228, '2026-10-29', '18049018017451', 'TEXACO ABASTO', 'factura', '000-004-01-00028286', 'combustible', 'DIESEL', NULL, 500.00, 0, 0.00, 500.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 15:16:45'),
-(229, '2026-10-30', '06011965008257', 'ASADOS Y LACTEOS DON MARIO', 'factura', '000-004-01-00010849', 'materiales', 'ARROZ Y SHOP SUEY 10 PERSONAS', 'ALMUERZO PARA PERSONAL TALLER', 782.61, 15, 117.39, 900.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 15:19:37'),
-(230, '2026-10-30', '05019011413357', 'SUPER PUNTAS DE SULA', 'factura', '001-001-01-00002034', 'materiales', 'BALINERAS', NULL, 1287.00, 15, 193.05, 1480.05, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 15:21:48'),
-(231, '2026-10-31', '16211977003081', 'ESTACION DE SERVICIO UNO NUEVA VIDA', 'factura', '004-001-01-00013980', 'combustible', 'GASOLINA SUPER', NULL, 1038.00, 0, 0.00, 1038.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 15:23:04'),
-(232, '2026-10-31', '05019000046793', 'CEMCOL COMERCIAL, S.A DE C.V.', 'factura', '017-001-01-00357064', 'materiales', 'MACHO RECTO 3/8 X 1/4', 'TRABAJO BAHIA SHIPPING', 63.00, 15, 9.45, 72.45, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 15:25:30'),
-(233, '2026-10-29', '08019012476578', 'CONCESIONARIA VIAL DE HONDURAS', 'factura', '002-86', 'servicios', 'PEAJE', NULL, 19.13, 15, 2.87, 22.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 15:27:05'),
-(234, '2026-10-31', '08019012476578', 'CONCESIONARIA VIAL DE HONDURAS', 'factura', '000-30', 'servicios', 'PEAJE', NULL, 19.13, 15, 2.87, 22.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 15:27:58'),
-(235, '2026-10-31', '08019012476578', 'CONCESIONARIA VIAL DE HONDURAS', 'factura', '003-11', 'servicios', 'PEAJE', NULL, 19.13, 15, 2.87, 22.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 15:29:04'),
-(236, '2026-10-29', '08019012476578', 'CONCESIONARIA VIAL DE HONDURAS', 'factura', '003-20', 'servicios', 'PEAJE', NULL, 19.13, 15, 2.87, 22.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 15:30:06'),
-(237, '2026-10-29', '05019026315890', 'CONCESIONARIA VIAL DE HONDURAS', 'factura', '003-91', 'servicios', 'PEAJE', NULL, 19.13, 15, 2.87, 22.00, 1, 10, 2026, 'pendiente', NULL, 8, '2026-11-02 15:31:23'),
+(150, '2026-10-01', '05019019094968', 'GASOLINERA NACO BELLA VISTA', 'factura', '000-001-01-00260297', 'combustible', 'GASOLINA REGULAR', NULL, 870.00, 0, 0.00, 870.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-02 08:39:39'),
+(152, '2026-10-03', '05019995128071', 'FERRETERIA ZUMMAR S.A. DE C.V.', 'factura', '000-008-01-00290985', 'materiales', 'REMACHE ALUMINIO LARGE FLANGE', NULL, 665.25, 15, 99.79, 765.04, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-03 10:18:52'),
+(153, '2026-10-01', '18049018017451', 'SOLUCIONES INTEGRALES S. DE R.L DE C.V', 'factura', '000-004-01-00026135', 'combustible', 'GASOLINA SUPER', NULL, 1000.01, 0, 0.00, 1000.01, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-03 11:07:08'),
+(154, '2026-09-29', '18049018017451', 'SOLUCIONES INTEGRALES S. DE R.L DE C.V', 'factura', '000-004-01-00025929', 'combustible', 'GASOLINA SUPER', NULL, 399.87, 0, 0.00, 399.87, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-03 11:10:22'),
+(155, '2026-10-05', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00260553', 'combustible', 'GASOLINA SUPER', NULL, 974.00, 0, 0.00, 974.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-05 09:17:45'),
+(156, '2026-10-05', '05019998173837', 'FERRETERIA CALPULES S. DE R.L', 'factura', '000-001-01-00111539', 'materiales', 'BROCA 1/4 | BROCA 9/32 | BROCA 3/8', NULL, 320.00, 0, 0.00, 320.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-05 09:20:38'),
+(157, '2026-10-03', '05011940011860', 'ESTACION DE SERVICIO TARA NORTE', 'factura', '001-001-01-00294569', 'combustible', 'GASOLINA SUPER', NULL, 50.00, 0, 0.00, 50.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-05 09:26:28'),
+(158, '2026-10-05', '18049995000264', 'PURIFICADORA DE AGUA EL PROGRESO S. DE R.L DE C.V', 'factura', '005-001-01-00016819', 'materiales', 'BOTELLONES CON AGUA', NULL, 377.00, 0, 0.00, 377.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-06 08:31:59'),
+(159, '2026-10-05', '08011975206706', 'INSA TEXACO ARENALES', 'factura', '007-002-01-00175565', 'combustible', 'GASOLINA SUPER', NULL, 100.00, 0, 0.00, 100.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-06 08:36:14'),
+(160, '2026-10-06', '05019003076139', 'AGENCIA LA MUNDIAL S.A DE C.V', 'factura', '021-001-01-01693461', 'materiales', 'MASILLA | SELLADOR ADHESIVO SALCHICHA', NULL, 514.78, 15, 77.22, 592.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-06 10:17:23'),
+(161, '2026-10-06', '05019995125457', 'UNO SATELITE', 'factura', '003-001-01-00493904', 'combustible', 'GASOLINA SUPER', NULL, 100.00, 0, 0.00, 100.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-06 10:29:03'),
+(162, '2026-10-06', '05019998173837', 'FERRETERIA CALPULES S. DE R.L', 'factura', '000-001-01-00111656', 'materiales', 'REMACHE 1/4 X1', NULL, 260.87, 15, 39.13, 300.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-06 10:37:06'),
+(163, '2026-10-06', '05019998173837', 'FERRETERIA CALPULES S. DE R.L', 'factura', '000-001-01-00111614', 'materiales', 'THINER', NULL, 130.00, 0, 0.00, 130.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-06 11:54:36'),
+(164, '2026-10-06', '05019998173837', 'FERRETERIA CALPULES S. DE R.L', 'factura', '000-001-01-00111659', 'materiales', 'TORNILLOS 3/8 X1', NULL, 81.00, 0, 0.00, 81.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-06 11:55:29'),
+(165, '2026-10-10', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00260877', 'combustible', 'GASOLINA SUPER', NULL, 950.00, 0, 0.00, 950.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-12 13:57:28'),
+(166, '2026-10-03', '05019017923435', 'LUBRICANTES Y COMBUSTIBLES S.A DE C.V.', 'factura', '000-001-01-02278193', 'combustible', 'GASOLINA REGULAR', NULL, 200.01, 0, 0.00, 200.01, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-12 13:59:43'),
+(167, '2026-10-08', '06011965008257', 'ASADOS Y LACTEOS DON MARIO', 'factura', '000-004-01-00010474', 'materiales', 'ARROZ Y SHOP SUEY | PLATOS | KIT TENEDOR', NULL, 843.51, 15, 126.53, 970.04, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-12 14:05:28'),
+(168, '2026-10-07', '08011975206706', 'INSA TEXACO ARENALES', 'factura', '007-002-01-00176121', 'combustible', 'DIESEL', NULL, 2000.01, 0, 0.00, 2000.01, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-13 15:25:55'),
+(169, '2026-10-13', '05019013595890', 'INVERSIONES ROHI SIVEL S DE R.L', 'factura', '000-002-01-01794168', 'combustible', 'GASOLINA SUPER', NULL, 1500.02, 0, 0.00, 1500.02, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-13 15:27:59'),
+(170, '2026-10-13', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '007-656-41', 'servicios', 'PEAJE', NULL, 15.00, 0, 0.00, 15.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-13 15:30:58'),
+(171, '2026-10-13', '05019020214097', 'RECASER S. DE R.L DE C.V', 'factura', '000-001-01-00000615', 'servicios', 'DIAGNOSTICO ELECTRONICO, REVISION DE TRANSMISION', NULL, 1500.00, 15, 225.00, 1725.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-13 15:34:04'),
+(172, '2026-10-14', '05019000046793', 'CEMCOL COMERCIAL, S.A DE C.V.', 'factura', '000-006-01-00221473', 'materiales', 'MACHO DE CABEZA HEXAGONAL', NULL, 12.22, 15, 1.83, 14.05, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-14 10:15:35'),
+(173, '2026-10-13', '08019003250060', 'SERCOM DE HONDURAS S.A DE C.V', 'factura', '000-009-01-25896752', 'servicios', 'PAQUETE DE INTERNET CELULAR', NULL, 108.69, 15, 16.30, 124.99, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-14 10:28:08'),
+(174, '2026-10-13', '05019011369436', 'RECOINFE', 'factura', '000-001-01-00018948', 'materiales', 'CODO TUERCA Y ANILLO DE 5/8X1/2 SOLDAD EN ROCA DE MEDIA', NULL, 610.00, 15, 91.50, 701.50, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-14 10:31:06'),
+(175, '2026-10-14', '05019995125457', 'UNO SATELITE', 'factura', '003-001-01-00497437', 'combustible', 'GASOLINA SUPER', NULL, 50.00, 0, 0.00, 50.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-14 13:29:27'),
+(176, '2026-10-14', '05019995108892', 'ACCESORIOS PARA COMPUTADORAS Y OFICINAS S.A DE C.V', 'factura', '032-001-01-00017833', 'materiales', 'RESMA DE PAPEL BOND', NULL, 83.48, 15, 12.52, 96.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-14 13:31:34'),
+(177, '2026-10-14', '05019995119481', 'REPUESTOS PARA CAMIONES , S.A DE C.V.', 'factura', '000-002-01-00813862', 'materiales', 'KIT MANGUERA  ROJO AZUL | MANITO UNIVERSAL', NULL, 1249.28, 15, 187.39, 1436.67, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-14 16:53:56'),
+(178, '2026-10-15', '05019007065665', 'OXIMAYA S.A DE C.V', 'factura', '000-001-01-00100576', 'materiales', 'RECARGA DE ARGON 220', NULL, 2869.57, 15, 430.44, 3300.01, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-15 11:54:56'),
+(179, '2026-10-14', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00261075', 'combustible', 'GASOLINA SUPER', NULL, 888.00, 0, 0.00, 888.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-15 12:54:36'),
+(180, '2026-10-16', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '008-807-60', 'servicios', 'PEAJE', NULL, 6.00, 0, 0.00, 6.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-16 16:20:09'),
+(181, '2026-10-19', '08019003243825', 'EMPRESA NACIONAL DE ENERGIA ELECTRICA', 'factura', NULL, 'servicios', 'ENERGIA ELECTRICA OCTUBRE 2026', NULL, 4566.98, 0, 0.00, 4566.98, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-19 13:28:34'),
+(182, '2026-10-17', '05019026315890', 'AGENCIA LA MUNDIAL, S.A DE C.V', 'factura', '007-001-01-07101744', 'materiales', 'LIMPIAPARABRISAS 16 | LIMPIAPARABRISAS 24', NULL, 137.40, 15, 20.61, 158.01, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-19 13:30:43'),
+(183, '2026-10-17', '05019011413357', 'SUPER PUNTAS DE SULA', 'factura', '001-001-01-00002007', 'materiales', 'PEINE / BARRAS EST / MEDIA LUNA / ALINEAMIENTO', NULL, 6869.56, 15, 1030.43, 7899.99, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-19 13:34:16'),
+(184, '2026-10-19', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00261451', 'combustible', 'GASOLINA SUPER', NULL, 1215.00, 0, 0.00, 1215.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-19 13:36:02'),
+(185, '2026-10-17', '08011975206706', 'INSA TEXACO ARENALES', 'factura', '007-002-01-00178980', 'combustible', 'DIESEL', NULL, 3000.00, 0, 0.00, 3000.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-19 13:39:21'),
+(186, '2026-10-15', '18049018017451', 'SOLUCIONES INTEGRALES S. DE R.L DE C.V', 'factura', '000-004-01-00027177', 'combustible', 'GASOLINA SUPER', NULL, 2554.00, 0, 0.00, 2554.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-19 13:42:59'),
+(187, '2026-10-19', '05019995119481', 'REPUESTOS PARA CAMIONES , S.A DE C.V.', 'factura', '000-002-01-00815345', 'materiales', 'AIR SPRING | MEMBRANA 3030', NULL, 2287.21, 15, 343.08, 2630.29, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-20 09:05:31'),
+(188, '2026-10-21', '08011975206706', 'INSA TEXACO ARENALES', 'factura', '007-002-01-00180469', 'combustible', 'DIESEL', NULL, 2000.01, 0, 0.00, 2000.01, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-22 08:38:07'),
+(189, '2026-10-23', '05019017923435', 'LUBRICANTES Y COMBUSTIBLES S.A DE C.V.', 'factura', '000-001-01-02298391', 'combustible', 'DIESEL', 'JDK8613', 3000.02, 0, 0.00, 3000.02, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 14:35:42'),
+(190, '2026-10-22', '18049018017451', 'TEXACO ABASTOS', 'factura', '000-004-01-00027691', 'combustible', 'DIESEL', NULL, 2000.00, 0, 0.00, 2000.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 14:38:25'),
+(191, '2026-10-22', '04011990001918', 'POLLOS EL PECHUGON', 'factura', NULL, 'materiales', 'ALMUERZO TALLER', NULL, 207.83, 15, 31.17, 239.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 14:44:27'),
+(192, '2026-10-23', '08011975206706', 'INSA TEXACO ARENALES', 'factura', '007-002-01-00181042', 'combustible', 'DIESEL', NULL, 2000.01, 0, 0.00, 2000.01, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 14:47:32'),
+(193, '2026-10-23', '05019017923435', 'LUBRICANTES Y COMBUSTIBLES S.A DE C.V.', 'factura', '000-001-01-02298399', 'combustible', 'DIESEL', NULL, 200.02, 0, 0.00, 200.02, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 14:49:29'),
+(194, '2026-10-23', '05019998173837', 'FERRETERIA CALPULES S. DE R.L', 'factura', '000-001-01-00111863', 'materiales', 'VARILLA BRONCE', 'TALLER', 130.00, 0, 0.00, 130.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 15:00:46'),
+(195, '2026-10-23', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00261775', 'combustible', 'GASOLINA SUPER', NULL, 1061.00, 0, 0.00, 1061.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 15:03:16'),
+(196, '2026-10-23', '05061987018314', 'LLANTERA LA BENDICION', 'factura', '000-001-01-00007034', 'materiales', 'RESOCADAS DE TUERCAS', 'JAH9044', 120.00, 0, 0.00, 120.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 15:08:16'),
+(197, '2026-10-24', '05019013587390', 'INVERSIONES GOYBI S.A DE C.V', 'factura', '000-005-01-00180865', 'combustible', 'DIESEL', 'JAH6040', 2000.01, 0, 0.00, 2000.01, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 15:11:36'),
+(198, '2026-10-26', '05019995119481', 'REPUESTOS PARA CAMIONES , S.A DE C.V.', 'factura', '000-002-01-00817163', 'materiales', 'PRENSA | PARACLUTCH | BALINERAS DE VOLANTE', 'TCB1850 / TCB5555', 21846.52, 15, 3276.98, 25123.50, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 15:20:00'),
+(199, '2026-10-26', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '009-851-76', 'servicios', 'PEAJE', 'DONNY HERNANDEZ', 15.00, 0, 0.00, 15.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 15:25:17'),
+(200, '2026-10-23', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '009-599-87', 'servicios', 'PEAJE', 'DONNY HERNANDEZ', 15.00, 0, 0.00, 15.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 15:28:48'),
+(201, '2026-10-22', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '009-441-94', 'servicios', 'PEAJE', 'WILLIAM ARDON', 15.00, 0, 0.00, 15.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 15:31:42'),
+(202, '2026-10-23', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '009-599-81', 'servicios', 'PEAJE', 'WILLIAM ARDON', 15.00, 0, 0.00, 15.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 15:33:27'),
+(203, '2026-10-22', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '009-484-81', 'servicios', 'PEAJE', 'JUAN CASTILLO', 6.00, 0, 0.00, 6.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 15:35:09'),
+(204, '2026-10-26', '05019020202415', 'FERREAUTO S DE R. L', 'factura', '000-001-01-00038281', 'materiales', 'LAMPARA DE SEÑAL', 'TCB1850 / TCB5555', 518.28, 15, 77.74, 596.02, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 15:38:36'),
+(205, '2026-10-26', '05019000046793', 'CEMCOL COMERCIAL, S.A DE C.V.', 'factura', '000-006-01-00222327', 'materiales', 'ALARMA DE RETROCESO', 'TCB1850', 593.55, 15, 89.03, 682.58, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-26 15:45:02'),
+(206, '2026-10-27', '08011975206706', 'INSA TEXACO ARENALES', 'factura', '007-002-01-00182239', 'combustible', 'DIESEL', 'JAH9040', 3000.02, 0, 0.00, 3000.02, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-27 09:13:11'),
+(207, '2026-10-27', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00262046', 'combustible', 'GASOLINA SUPER', NULL, 1040.00, 0, 0.00, 1040.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-27 09:14:34'),
+(208, '2026-10-26', '05019000046793', 'CEMCOL COMERCIAL, S.A DE C.V.', 'factura', '000-006-01-00222361', 'materiales', 'GT 1 MALLA TEXTIL R6 3/8 | ACOPLE HIDRAULICO DE 3/8 | ACOPLE HIDRAULICO DE 3/8 | ADAPTADOR MACHO RECTO | ADAPTADOR MACHO 1/2 NTP | NPT MACHO-HEMBRA', 'JAH9040', 1680.44, 15, 252.07, 1932.51, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-27 09:19:37'),
+(209, '2026-10-27', '08011956038279', 'TODO FACIL FERRETERIA', 'factura', '000-001-01-00483300', 'materiales', 'TUBO ESTRUCTURAL CUADRADO', 'TCB1850 / TCB5555', 939.90, 15, 140.99, 1080.89, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-27 11:26:09'),
+(210, '2026-10-27', '05019000044923', 'REENFRIO SULA S. DE R.L', 'factura', '000-001-01-00817774', 'materiales', 'LLANTAS GRENLANDER 295/75R22', 'TCB1850', 9217.39, 15, 1382.61, 10600.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-27 11:32:17'),
+(211, '2026-10-27', '05019000046793', 'CEMCOL COMERCIAL, S.A DE C.V.', 'factura', '017-001-01-00356810', 'materiales', 'MACHO DE COMPRESION | ESPIGA  3/8 | UNION RETA DE 3/8 | MANGUERA BAQUELA PARA LINEA DE AIRE DE CAMION', NULL, 150.28, 15, 22.54, 172.82, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-28 09:25:32'),
+(212, '2026-10-27', '18049995000264', 'PURIFICADORA DE AGUA EL PROGRESO S . DE R.L DE C.V', 'factura', '005-001-01-00016866', 'materiales', 'BOTELLONES CON AGUA', 'OFICINA', 290.00, 0, 0.00, 290.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-28 09:30:39'),
+(213, '2026-10-27', '05019999180979', 'FARMACIA SIMAN', 'factura', '292-004-01-00150946', 'materiales', 'BOTIQUINES', 'TECB1850 / TCB5555', 1113.98, 0, 0.00, 1113.98, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-28 09:33:47'),
+(214, '2026-10-27', '08011975206706', 'INSA TEXACO ARENALES', 'factura', '007-002-01-00182376', 'combustible', 'DIESEL', 'JAH9040', 2000.01, 0, 0.00, 2000.01, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-28 09:38:43'),
+(215, '2026-10-28', NULL, 'BANCO DE OCCIDENTE S.A', 'factura', '749-484', 'servicios', 'TIMBRES COLEGIO PERITOS', NULL, 150.00, 0, 0.00, 150.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-28 15:07:02'),
+(216, '2026-10-27', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '009-935-87', 'servicios', 'PEAJE', 'WILLIAM TCB1850', 15.00, 0, 0.00, 15.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-28 15:09:40'),
+(217, '2026-10-27', '08019003250060', 'SERCOM DE HONDURAS S.A DE C.V', 'factura', '000-009-01-26136906', 'servicios', 'PAQUETE DE MIN.', 'TELEFONO EDUARDO POLANCO', 108.70, 15, 16.31, 125.01, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-28 15:13:18'),
+(218, '2026-10-27', '08019003250060', 'SERCOM DE HONDURAS S.A DE C.V', 'factura', '000-009-01-26136984', 'servicios', 'PAQUETE DE MIN', 'TELEFONO ING. OSMAR', 108.70, 15, 16.31, 125.01, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-28 15:15:36'),
+(219, '2026-10-28', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '010-033-45', 'servicios', 'PEAJE', 'DONNY JAH 9040', 15.00, 0, 0.00, 15.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-28 15:35:52'),
+(220, '2026-10-28', '05019998171687', 'UNO LIMONAR', 'factura', '000-003-01-00261042', 'combustible', 'DIESEL', 'JDK8613', 2000.01, 0, 0.00, 2000.01, 1, 10, 2026, 'declarado', NULL, 8, '2026-10-29 09:28:23'),
+(221, '2026-10-29', '08241978000687', 'G.D PUMA GUAIMACA', 'factura', '000-005-01-00490051', 'combustible', 'DIESEL', NULL, 500.00, 0, 0.00, 500.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 14:49:11'),
+(222, '2026-10-29', '05019009217340', 'CORPORACION PETROLERA MONTECRISTO S.A DE C.V', 'factura', '004-002-01-01827642', 'combustible', 'URSA PREMIUM | URSA PREMIUM', NULL, 278.26, 15, 41.74, 320.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 14:55:27'),
+(223, '2026-10-29', '05019009217340', 'CORPORACION PETROLERA MONTECRISTO S.A DE C.V', 'factura', '004-002-01-01827642', 'combustible', 'DIESEL', NULL, 500.32, 0, 0.00, 500.32, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 14:57:31'),
+(224, '2026-10-31', '03019021319583', 'INVERSIONES ARIAS S. DE R.L', 'factura', '001-001-01-00042711', 'combustible', 'DIESEL', NULL, 500.00, 0, 0.00, 500.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 14:59:47'),
+(225, '2026-10-31', '03019021319583', 'INVERSIONES ARIAS S. DE R.L', 'factura', '001-001-01-00042711', 'materiales', 'ACEITE PUMA', NULL, 204.35, 15, 30.65, 235.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 15:03:41'),
+(226, '2026-10-31', '15011960008100', 'GASOLINERA PUMA WINGLE', 'factura', '004-001-01-00276347', 'combustible', 'DIESEL', NULL, 1000.27, 0, 0.00, 1000.27, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 15:08:55'),
+(227, '2026-10-31', '03019021319583', 'INVERSIONES ARIAS S. DE R.L', 'factura', '001-001-01-00042718', 'materiales', 'ACEITE PUMA', NULL, 204.35, 15, 30.65, 235.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 15:14:27'),
+(228, '2026-10-29', '18049018017451', 'TEXACO ABASTO', 'factura', '000-004-01-00028286', 'combustible', 'DIESEL', NULL, 500.00, 0, 0.00, 500.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 15:16:45'),
+(229, '2026-10-30', '06011965008257', 'ASADOS Y LACTEOS DON MARIO', 'factura', '000-004-01-00010849', 'materiales', 'ARROZ Y SHOP SUEY 10 PERSONAS', 'ALMUERZO PARA PERSONAL TALLER', 782.61, 15, 117.39, 900.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 15:19:37'),
+(230, '2026-10-30', '05019011413357', 'SUPER PUNTAS DE SULA', 'factura', '001-001-01-00002034', 'materiales', 'BALINERAS', NULL, 1287.00, 15, 193.05, 1480.05, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 15:21:48'),
+(231, '2026-10-31', '16211977003081', 'ESTACION DE SERVICIO UNO NUEVA VIDA', 'factura', '004-001-01-00013980', 'combustible', 'GASOLINA SUPER', NULL, 1038.00, 0, 0.00, 1038.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 15:23:04'),
+(232, '2026-10-31', '05019000046793', 'CEMCOL COMERCIAL, S.A DE C.V.', 'factura', '017-001-01-00357064', 'materiales', 'MACHO RECTO 3/8 X 1/4', 'TRABAJO BAHIA SHIPPING', 63.00, 15, 9.45, 72.45, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 15:25:30'),
+(233, '2026-10-29', '08019012476578', 'CONCESIONARIA VIAL DE HONDURAS', 'factura', '002-86', 'servicios', 'PEAJE', NULL, 19.13, 15, 2.87, 22.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 15:27:05'),
+(234, '2026-10-31', '08019012476578', 'CONCESIONARIA VIAL DE HONDURAS', 'factura', '000-30', 'servicios', 'PEAJE', NULL, 19.13, 15, 2.87, 22.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 15:27:58'),
+(235, '2026-10-31', '08019012476578', 'CONCESIONARIA VIAL DE HONDURAS', 'factura', '003-11', 'servicios', 'PEAJE', NULL, 19.13, 15, 2.87, 22.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 15:29:04'),
+(236, '2026-10-29', '08019012476578', 'CONCESIONARIA VIAL DE HONDURAS', 'factura', '003-20', 'servicios', 'PEAJE', NULL, 19.13, 15, 2.87, 22.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 15:30:06'),
+(237, '2026-10-29', '05019026315890', 'CONCESIONARIA VIAL DE HONDURAS', 'factura', '003-91', 'servicios', 'PEAJE', NULL, 19.13, 15, 2.87, 22.00, 1, 10, 2026, 'declarado', NULL, 8, '2026-11-02 15:31:23'),
 (238, '2026-11-02', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00262494', 'combustible', 'GASOLINA SUPER', NULL, 1133.00, 0, 0.00, 1133.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-03 13:39:31'),
 (239, '2026-11-03', '05019995119481', 'REPUESTOS PARA CAMIONES , S.A DE C.V.', 'factura', '000-002-01-00819781', 'servicios', 'HOOD SPRING (RESORTE)', 'PIPA 617', 822.68, 15, 123.40, 946.08, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-03 13:41:27'),
-(240, '2026-11-03', '05019000046793', 'CEMCOL COMERCIAL, S.A DE C.V.', 'factura', '000-002-01-04053740', 'combustible', 'DIESEL', 'TCB 1850', 6000.00, 0, 0.00, 6000.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-03 14:40:05'),
 (241, '2026-11-03', '05019020198522', 'INVERSIONES DE LA COSTA D S. DE R.L', 'factura', '000-002-01-00032983', 'materiales', 'ALIMENTACION', NULL, 585.00, 0, 0.00, 585.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-03 16:07:15'),
-(242, '2026-11-03', '05019000046793', 'CEMCOL COMERCIAL, S.A DE C.V.', 'factura', '000-002-01-04053850', 'combustible', 'DIESEL', 'TCB5555', 4000.03, 0, 0.00, 4000.03, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-04 11:04:38');
-INSERT INTO `gastos_dmc` (`id_gasto`, `fecha`, `rtn_proveedor`, `nombre_proveedor`, `tipo_documento`, `numero_factura`, `categoria`, `descripcion`, `uso_en`, `subtotal`, `tasa_isv`, `isv`, `total`, `deducible`, `mes_declaracion`, `anio_declaracion`, `estado`, `observaciones`, `usuario_id`, `created_at`) VALUES
-(243, '2026-11-03', '05019000046793', 'CEMCOL COMERCIAL, S.A DE C.V.', 'factura', '000-002-01-040383', 'combustible', 'DIESEL', 'JAH9040', 5000.00, 0, 0.00, 5000.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-04 11:07:34'),
 (244, '2026-11-03', '05019995108892', 'ACCESORIOS PARA COMPUTADORAS Y OFICINAS S.A DE C.V', 'factura', '032-001-01-00019067', 'materiales', 'PAPEL BOND', 'OFICINA', 83.48, 15, 12.52, 96.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-04 15:30:19'),
-(245, '2026-09-16', '05019995119481', 'REPUESTO PARA CAMIONES S.A DE C.V', 'factura', '000-002-01-00806261', 'materiales', 'FILTRO DE ACEITE | FILTER', NULL, 645.88, 15, 96.88, 742.76, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-04 15:47:24'),
+(245, '2026-09-16', '05019995119481', 'REPUESTO PARA CAMIONES S.A DE C.V', 'factura', '000-002-01-00806261', 'materiales', 'FILTRO DE ACEITE | FILTER', 'TCB8427', 645.88, 15, 96.88, 742.76, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-04 15:47:24');
+INSERT INTO `gastos_dmc` (`id_gasto`, `fecha`, `rtn_proveedor`, `nombre_proveedor`, `tipo_documento`, `numero_factura`, `categoria`, `descripcion`, `uso_en`, `subtotal`, `tasa_isv`, `isv`, `total`, `deducible`, `mes_declaracion`, `anio_declaracion`, `estado`, `observaciones`, `usuario_id`, `created_at`) VALUES
 (246, '2026-11-04', '08019003250060', 'SERCOM DE HONDURAS S.A DE C.V', 'factura', '000-009-01-26271708', 'servicios', 'INTERNET CELULAR', 'TELEFONO ING. OSMAR', 108.70, 15, 16.31, 125.01, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-05 09:34:19'),
-(247, '2026-11-04', '0801900325006', 'SERCOM DE HONDURAS S.A DE C.V', 'factura', '000-009-01-26271630', 'servicios', 'INTERNET CELULAR', 'TELEFONO EDUARDO', 108.70, 15, 16.31, 125.01, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-05 09:36:12');
+(247, '2026-11-04', '0801900325006', 'SERCOM DE HONDURAS S.A DE C.V', 'factura', '000-009-01-26271630', 'servicios', 'INTERNET CELULAR', 'TELEFONO EDUARDO', 108.70, 15, 16.31, 125.01, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-05 09:36:12'),
+(248, '2026-11-06', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00262860', 'combustible', 'GASOLINA REGULAR', NULL, 1192.00, 0, 0.00, 1192.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-06 08:13:02'),
+(249, '2026-11-04', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'ticket', '010-776-52', 'servicios', 'PEAJE', 'TCB8323 DONNY', 35.00, 0, 0.00, 35.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-06 09:42:12'),
+(250, '2026-11-04', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'ticket', '010-839-11', 'servicios', 'PAJE', 'TCB8323 DONNY', 15.00, 0, 0.00, 15.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-06 09:44:22'),
+(251, '2026-11-05', '18049007115055', 'INVERSIONES GASOLINAS Y DISSTRIBUCIONES S. DE R.L DE C.V', 'factura', '000-003-01-00484135', 'combustible', 'GASOLINA REGULAR', 'BCQ6268', 100.09, 0, 0.00, 100.09, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-06 11:49:02'),
+(252, '2026-11-06', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '011-029-15', 'servicios', 'PEAJE', 'TCB1850 WILLIAM', 15.00, 0, 0.00, 15.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-07 09:47:57'),
+(253, '2026-11-06', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'factura', '011-029-09', 'servicios', 'PEAJE', 'TCB1850 WILLIAM', 15.00, 0, 0.00, 15.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-07 09:49:26'),
+(254, '2026-11-07', '01019020235721', 'PETRHON PLUS S. DE R,L DE C.V', 'factura', '002-002-01-00246017', 'materiales', 'EACH PUMA HD COOLAN', 'TCB1850', 504.35, 15, 75.65, 580.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-09 10:42:13'),
+(255, '2026-11-07', '05019013595890', 'INVCERSIONES ROHI SIVEL S. DE R.L', 'factura', '001-007-01-01179031', 'combustible', 'DIESEL', 'TCB8323', 500.01, 0, 0.00, 500.01, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-09 10:45:22'),
+(256, '2026-11-07', '05019001188508', 'COMERCIALIZADORA ELVIR COELLO S. DE R.L', 'factura', '000-001-01-00212500', 'servicios', 'DIESEL', 'ISUZU', 500.00, 0, 0.00, 500.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-09 10:50:18'),
+(257, '2026-11-07', NULL, 'INVERSIONES SANTAMARIA', 'factura', NULL, 'servicios', 'REPARACION DE LLANTA TRASERA Y CALIBRACION DE EQUIPO', 'TCB5555', 450.00, 0, 0.00, 450.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-09 10:56:18'),
+(258, '2026-11-09', '18049995000264', 'PURIFICADORA DE AGUA EL PROGRESO S. DE R.L DE C.V', 'factura', '005-001-01-00016898', 'materiales', 'BOTELLONES CON AGUA', NULL, 348.00, 0, 0.00, 348.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-09 16:19:04'),
+(259, '2026-11-10', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'ticket', '011-461-11', 'servicios', 'PEAJE', 'TCB8323 DONNY', 15.00, 0, 0.00, 15.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-11 08:22:38'),
+(260, '2026-11-01', '08019012476578', 'CONSECIONARIA VIAL HONDURAS S.A DE C.V', 'ticket', '003-23', 'servicios', 'PEAJE', NULL, 19.13, 15, 2.87, 22.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-11 09:28:09'),
+(261, '2026-11-10', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00263118', 'combustible', 'GASOLINA SUPER', NULL, 861.00, 0, 0.00, 861.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-11 09:32:05'),
+(262, '2026-11-01', '05019003076139', 'AGENCIA LA MUNDIAL S,A DE C.V', 'factura', '022-001-01-00907407', 'materiales', 'SELLADOR RADIADOR POLVO | SILICON BLIST | SILICON BLIST', 'TCB8323', 201.70, 15, 30.26, 231.96, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-11 09:50:06'),
+(263, '2026-11-09', '08029995457769', 'UNO EL EDEN', 'factura', '034-001-01-04015673', 'combustible', 'DIESEL', 'ISUZU', 300.00, 0, 0.00, 300.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-11 09:57:28'),
+(264, '2026-11-11', '05019001188508', 'COMERCIALIZADORA ELVIR COELLO', 'factura', '000-001-01-00212799', 'combustible', 'DIESEL', 'ISUZU', 500.00, 0, 0.00, 500.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-11 10:04:34'),
+(265, '2026-11-10', '05019995119481', 'REPUESTOS PARA CAMIONES , S.A DE C.V.', 'factura', '000-002-01-00821940', 'materiales', 'HOOD SPRING', 'PIPA 364 Y 602 GRANEL', 1645.36, 15, 246.80, 1892.16, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-11 10:08:44'),
+(266, '2026-11-11', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'ticket', '011-533-39', 'servicios', 'PEAJE', 'TCB1850 WILLIAM', 15.00, 0, 0.00, 15.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-11 14:37:22'),
+(267, '2026-11-13', '08019009243825', 'EMPRESA NACIONAL DE ENERGIA ELECTRICA', 'factura', '147-145-0', 'servicios', 'ENERGIA ELECTRICA NOVIEMBRE 2026', NULL, 2478.43, 0, 0.00, 2478.43, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-13 11:11:13'),
+(268, '2026-11-06', '05019995125457', 'UNO SATELITE', 'factura', '003-001-01-00508487', 'combustible', 'GASOLINA REGULAR', 'EDUARDO MOVIMIENTOS BOLETAS', 100.00, 0, 0.00, 100.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-13 11:14:52'),
+(269, '2026-11-12', '05011940011860', 'ESTACION DE SERVICIO TARA NORTE', 'factura', '001-001-01-00297364', 'combustible', 'GASOLINA SUPER', 'MOTO DANIEL', 100.00, 0, 0.00, 100.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-14 08:39:58'),
+(270, '2026-11-13', NULL, 'INDUSTRIAL SANZIO', 'factura', '006-371', 'servicios', 'OPERACIONES EN LAMINA', 'LOWBOY CEMCOL', 380.00, 0, 0.00, 380.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-14 08:41:51'),
+(271, '2026-11-13', '05019000046793', 'CEMCOL COMERCIAL, S.A DE C.V.', 'factura', '000-006-01-00223895', 'materiales', 'SELLO PLANO DE GOMA', 'UNIDADES', 169.44, 15, 25.42, 194.86, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-14 08:49:42'),
+(272, '2026-11-13', '05031984002715', 'TALLER INDUSTRIAL RAUDALES', 'factura', '001-004-01-0068313', 'materiales', 'ACERO 1045 CALIBRADO RED / ACERO A36 LAM', 'LOWBOY CEMCOL', 2538.00, 15, 380.70, 2918.70, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-14 08:59:18'),
+(273, '2026-11-14', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00263435', 'combustible', 'GASOLINA SUPER', NULL, 1060.00, 0, 0.00, 1060.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-17 11:00:23'),
+(274, '2026-11-14', '05019998173837', 'FERRETERIA CALPULES S. DE R.L', 'factura', '000-001-01-00112202', 'combustible', 'TORNILLO 1/2 X 2', 'TALLER', 60.00, 15, 9.00, 69.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-17 11:03:29'),
+(275, '2026-11-20', '07071971002110', 'LLANTERA EL SUREÑO', 'factura', '000-001-01-00026627', 'materiales', 'LLANTAS USADAS (BOLSAS)', 'RESCATE', 5200.00, 0, 0.00, 5200.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-17 11:07:32'),
+(276, '2026-11-14', '03019000044953', 'MUNICIPLIDAD DE PUERTO CORTES', 'ticket', '011-853-61', 'servicios', 'PEAJE', 'TCB1850 WILLIAN', 35.00, 0, 0.00, 35.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-17 11:13:50'),
+(277, '2026-11-16', '03019000044953', 'MUNICIPLIDAD DE PUERTO CORTES', 'ticket', '011-068-5', 'servicios', 'PEAJE', 'TCB1850 WILLIAN', 15.00, 0, 0.00, 15.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-17 11:14:55'),
+(278, '2026-11-14', '05019995119481', 'REPUESTOS PARA CAMIONES , S.A DE C.V.', 'factura', '000-002-01-00823496', 'materiales', 'AMORTIGUADOR | HOOD SPRING', 'PIPA GRANEL 364', 1376.52, 15, 206.48, 1583.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-17 14:30:08'),
+(279, '2026-11-18', '5019017902060', 'UNO EL POLVORIN', 'factura', '000-001-01-01099474', 'combustible', 'GASOLINA SUPER', NULL, 937.46, 0, 0.00, 937.46, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-18 15:21:22'),
+(280, '2026-11-17', '18049018017451', 'SOLUCIONES NTEGRALES S. DE R.L DE C.V', 'factura', '000-004-01-00029915', 'combustible', 'GASOLINA REGULAR', NULL, 700.00, 0, 0.00, 700.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-19 11:25:58'),
+(281, '2026-11-20', NULL, 'BANCO DE OCCIDENTE', 'factura', '499-872', 'servicios', 'TIMBRE COLEGIO DE PERITOS', NULL, 150.00, 0, 0.00, 150.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-21 11:16:07'),
+(282, '2026-11-01', '05019001049734', 'AGUAS DE SAN PEDRO S.A DE C.V', 'factura', '000-002-01-17628083', 'servicios', 'AGUA POTABLE OCTUBRE', NULL, 2112.99, 0, 0.00, 2112.99, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-21 11:25:57'),
+(283, '2026-11-18', '03019000044953', 'MUNICIPLIDAD DE PUERTO CORTES', 'ticket', '012-323-72', 'servicios', 'PEAJE', 'TCB8323 DONNY', 15.00, 0, 0.00, 15.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-23 13:31:25'),
+(284, '2026-11-21', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00263860', 'combustible', 'GASOLINA SUPER', NULL, 820.00, 0, 0.00, 820.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-23 13:33:47'),
+(285, '2026-11-21', '08019021289810', 'HELIOS', 'factura', '000-001-01-00006676', 'servicios', 'MANO DE OBRA DESINSTALACION DE MODEM', 'TCB8323', 540.94, 15, 81.14, 622.08, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-23 13:49:21'),
+(286, '2026-11-21', '08019021289810', 'HELIOS', 'factura', '000-001-01-00006678', 'servicios', 'MANO DE OBRA INSTALACION DE EQUIPO | MANO DE OBRA - ACTIVACION | ACCESORIO KIT DE PROTECCION | ACCESORIO KIT BLOQUEO DE ENCENDIDO', 'TCB5555', 1920.33, 15, 288.05, 2208.38, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-23 13:52:13'),
+(287, '2026-11-21', '0809021289810', 'HELIOS', 'factura', '000-001-01-00006675', 'servicios', 'SUSCRIPCION MENSUAL SEGUIMIENTO PREMIUM PERIODO OCTUBRE', 'JDK8613 - TCB8427 - TCB8323 - TCB1850', 1298.24, 15, 194.74, 1492.98, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-23 13:54:50'),
+(288, '2026-11-24', '18049995000264', 'PURIFICADORA DE AGUA EL PROGRESO S. DE R.L DE C.V', 'factura', '005-001-01-00016940', 'materiales', 'BOTELLONES CON AGUA', 'OFICINA', 377.00, 0, 0.00, 377.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-24 13:41:49'),
+(289, '2026-11-25', '03019000044953', 'MUNICIPLIDAD DE PUERTO CORTES', 'ticket', '013-077-67', 'servicios', 'PEAJE', 'TCB1850 WILLIAN', 15.00, 0, 0.00, 15.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-25 13:40:51'),
+(290, '2026-11-26', '03019000044953', 'MUNICIPLIDAD DE PUERTO CORTES', 'ticket', '013-198-33', 'servicios', 'PEAJE', 'TCB8323', 15.00, 0, 0.00, 15.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-26 14:20:18'),
+(291, '2026-11-25', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00264108', 'combustible', 'GASOLINA SUPER', NULL, 830.00, 0, 0.00, 830.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-26 14:27:43'),
+(292, '2026-11-26', '08019999176681', 'OPERADORA DEL ORIENTE S.A DE C.V', 'factura', '136-001-01-01121107', 'materiales', 'XEDEX DETERGENTE | ESCOBA', 'OFICINA', 119.13, 15, 17.87, 137.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-26 14:34:51'),
+(293, '2026-11-26', '03019000044953', 'MUNICIPLIDAD DE PUERTO CORTES', 'ticket', '013-216-75', 'servicios', 'PEAJE', 'TCB1850', 15.00, 0, 0.00, 15.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-26 16:50:02'),
+(294, '2026-11-25', '08019003250060', 'SERCOM DE HONDURAS S.A DE C.V', 'factura', '000-009-01-26627597', 'servicios', 'INTERNET CELULAR', 'ING OSMAR', 143.48, 15, 21.52, 165.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-11-27 14:37:49'),
+(295, '2026-11-30', '05019019094968', 'GASOLINERA UNO BELLA VISTA', 'factura', '000-001-01-00264371', 'servicios', 'GASOLINA SUPER', 'VEHICULO ELBIN', 1005.00, 0, 0.00, 1005.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-12-01 14:22:07'),
+(296, '2026-11-27', NULL, 'SHELL EL PORTAL', 'factura', '005-001-01-01756955', 'servicios', 'GASOLINA SUPER', NULL, 399.99, 0, 0.00, 399.99, 1, 11, 2026, 'pendiente', NULL, 8, '2026-12-01 14:31:47'),
+(297, '2026-11-28', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'ticket', '013-408-51', 'servicios', 'PEAJE', 'TCB1850 WILLIAN', 15.00, 0, 0.00, 15.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-12-01 14:32:48'),
+(298, '2026-11-30', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'ticket', '013-617-04', 'servicios', 'PEAJE', 'TCB1850 WILLIAN', 15.00, 0, 0.00, 15.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-12-01 14:37:21'),
+(299, '2026-11-26', '08019995140489', 'BANPAIS', 'factura', '033-211-01-9', 'servicios', 'PAGO DE MATRICULA', 'JDK8613', 9855.55, 0, 0.00, 9855.55, 1, 11, 2026, 'pendiente', NULL, 8, '2026-12-01 14:57:48'),
+(300, '2026-11-26', '08019995140489', 'BANPAIS', 'factura', '033-211-01-8', 'servicios', 'CAMBIO DE PROPIETARIO', 'JDK8613', 300.00, 0, 0.00, 300.00, 1, 11, 2026, 'pendiente', NULL, 8, '2026-12-01 14:59:08'),
+(301, '2026-12-01', '18039023469259', 'MULTISERVICIOS E INVERSIONES RIVERA LAGOS S. DE R.L DE C.V', 'factura', '000-001-01-00000566', 'materiales', 'COMPUTADORA USADA', 'TCB8323', 19000.00, 0, 0.00, 19000.00, 1, 12, 2026, 'pendiente', NULL, 8, '2026-12-01 15:25:33'),
+(302, '2026-12-01', '05019995128071', 'FERRETERIA ZUMMAR S.A. DE C.V.', 'factura', '000-008-01-00296196', 'materiales', 'LAMINA DE HIERRO | SIKAFLEXX SELLADOR POLIURETANO | SUR CORROSTOP ANTICORROSIVO PARA HIERRO NEGRO | TIGRE THINER LACA', 'CAMION CEMCOL', 6006.52, 15, 900.98, 6907.50, 1, 12, 2026, 'pendiente', NULL, 8, '2026-12-01 15:34:04'),
+(303, '2026-12-01', '05019998173837', 'FERRETERIA CALPULES S. DE R.L', 'factura', '000-001-01-00112457', 'materiales', 'TORNILLOS DE PISO', 'CONTENEDOR DE CEMCOL', 762.00, 0, 0.00, 762.00, 1, 12, 2026, 'pendiente', NULL, 8, '2026-12-02 08:07:45'),
+(304, '2026-12-01', '05019020202415', 'AGENCIA FERRREAUTO S. DE R.L', 'factura', '000-001-01-00038622', 'materiales', 'LAMPARA DE SEÑAL CON GORRO | LAMPARA DE SEÑAL 16 LED', 'CAMION CEMCOL', 667.83, 15, 100.17, 768.00, 1, 12, 2026, 'pendiente', NULL, 8, '2026-12-02 13:45:19'),
+(305, '2026-12-02', '05019995108892', 'ACCESORIOS PARA COMPUTADORAS Y OFICINAS S.A DE C.V', 'factura', '032-001-01-00020425', 'materiales', 'RESMA DE PAPEL BOND', 'OFICINA', 170.44, 15, 25.57, 196.01, 1, 12, 2026, 'pendiente', NULL, 8, '2026-12-02 13:46:37'),
+(306, '2026-12-02', '03019000044953', 'MUNICIPALIDAD DE PUERTO CORTES', 'ticket', '013-852-7', 'servicios', 'PEAJE', 'TCB1850 WILLIAM', 15.00, 0, 0.00, 15.00, 1, 12, 2026, 'pendiente', NULL, 8, '2026-12-02 13:59:38');
 
 -- --------------------------------------------------------
 
@@ -2112,16 +2477,83 @@ INSERT INTO `gastos_dmc_items` (`id_item`, `gasto_id`, `descripcion`, `cantidad`
 (479, 237, 'PEAJE', 1.00, 19.13, 19.13, 2.87, 22.00),
 (480, 226, 'DIESEL', 23.97, 41.73, 1000.27, 0.00, 1000.27),
 (481, 238, 'GASOLINA SUPER', 1.00, 1133.00, 1133.00, 0.00, 1133.00),
-(483, 240, 'DIESEL', 152.21, 39.42, 6000.00, 0.00, 6000.00),
 (484, 241, 'ALIMENTACION', 1.00, 585.00, 585.00, 0.00, 585.00),
 (485, 239, 'HOOD SPRING (RESORTE)', 1.00, 822.68, 822.68, 123.40, 946.08),
-(487, 243, 'DIESEL', 126.84, 39.42, 5000.00, 0.00, 5000.00),
-(489, 242, 'DIESEL', 101.47, 39.42, 4000.03, 0.00, 4000.03),
 (490, 244, 'PAPEL BOND', 1.00, 83.48, 83.48, 12.52, 96.00),
-(491, 245, 'FILTRO DE ACEITE', 1.00, 249.66, 249.66, 37.45, 287.11),
-(492, 245, 'FILTER', 1.00, 396.22, 396.22, 59.43, 455.65),
 (493, 246, 'INTERNET CELULAR', 1.00, 108.70, 108.70, 16.31, 125.01),
-(494, 247, 'INTERNET CELULAR', 1.00, 108.70, 108.70, 16.31, 125.01);
+(494, 247, 'INTERNET CELULAR', 1.00, 108.70, 108.70, 16.31, 125.01),
+(495, 248, 'GASOLINA REGULAR', 1.00, 1192.00, 1192.00, 0.00, 1192.00),
+(497, 250, 'PAJE', 1.00, 15.00, 15.00, 0.00, 15.00),
+(498, 249, 'PEAJE', 1.00, 35.00, 35.00, 0.00, 35.00),
+(500, 251, 'GASOLINA REGULAR', 2.87, 34.90, 100.09, 0.00, 100.09),
+(501, 252, 'PEAJE', 1.00, 15.00, 15.00, 0.00, 15.00),
+(502, 253, 'PEAJE', 1.00, 15.00, 15.00, 0.00, 15.00),
+(503, 254, 'EACH PUMA HD COOLAN', 1.00, 504.35, 504.35, 75.65, 580.00),
+(504, 255, 'DIESEL', 12.71, 39.34, 500.01, 0.00, 500.01),
+(505, 256, 'DIESEL', 1.00, 500.00, 500.00, 0.00, 500.00),
+(506, 257, 'REPARACION DE LLANTA TRASERA Y CALIBRACION DE EQUIPO', 1.00, 450.00, 450.00, 0.00, 450.00),
+(507, 258, 'BOTELLONES CON AGUA', 12.00, 29.00, 348.00, 0.00, 348.00),
+(510, 260, 'PEAJE', 1.00, 19.13, 19.13, 2.87, 22.00),
+(511, 259, 'PEAJE', 1.00, 15.00, 15.00, 0.00, 15.00),
+(512, 261, 'GASOLINA SUPER', 1.00, 861.00, 861.00, 0.00, 861.00),
+(513, 262, 'SELLADOR RADIADOR POLVO', 3.00, 12.00, 36.00, 5.40, 41.40),
+(514, 262, 'SILICON BLIST', 1.00, 70.90, 70.90, 10.64, 81.54),
+(515, 262, 'SILICON BLIST', 1.00, 94.80, 94.80, 14.22, 109.02),
+(516, 263, 'DIESEL', 7.71, 38.89, 300.00, 0.00, 300.00),
+(517, 264, 'DIESEL', 1.00, 500.00, 500.00, 0.00, 500.00),
+(519, 266, 'PEAJE', 1.00, 15.00, 15.00, 0.00, 15.00),
+(520, 265, 'HOOD SPRING', 2.00, 822.68, 1645.36, 246.80, 1892.16),
+(522, 268, 'GASOLINA REGULAR', 2.87, 34.89, 100.00, 0.00, 100.00),
+(523, 269, 'GASOLINA SUPER', 1.00, 100.00, 100.00, 0.00, 100.00),
+(524, 270, 'OPERACIONES EN LAMINA', 4.00, 95.00, 380.00, 0.00, 380.00),
+(525, 271, 'SELLO PLANO DE GOMA', 12.00, 14.12, 169.44, 25.42, 194.86),
+(526, 272, 'ACERO 1045 CALIBRADO RED / ACERO A36 LAM', 1.00, 2538.00, 2538.00, 380.70, 2918.70),
+(527, 273, 'GASOLINA SUPER', 1.00, 1060.00, 1060.00, 0.00, 1060.00),
+(528, 274, 'TORNILLO 1/2 X 2', 3.00, 20.00, 60.00, 9.00, 69.00),
+(530, 276, 'PEAJE', 1.00, 35.00, 35.00, 0.00, 35.00),
+(531, 277, 'PEAJE', 1.00, 15.00, 15.00, 0.00, 15.00),
+(532, 275, 'LLANTAS USADAS (BOLSAS)', 2.00, 2600.00, 5200.00, 0.00, 5200.00),
+(533, 278, 'AMORTIGUADOR', 1.00, 553.84, 553.84, 83.08, 636.92),
+(534, 278, 'HOOD SPRING', 1.00, 822.68, 822.68, 123.40, 946.08),
+(535, 279, 'GASOLINA SUPER', 25.80, 36.34, 937.46, 0.00, 937.46),
+(536, 280, 'GASOLINA REGULAR', 21.59, 32.42, 700.00, 0.00, 700.00),
+(537, 281, 'TIMBRE COLEGIO DE PERITOS', 1.00, 150.00, 150.00, 0.00, 150.00),
+(538, 282, 'AGUA POTABLE OCTUBRE', 1.00, 2112.99, 2112.99, 0.00, 2112.99),
+(539, 283, 'PEAJE', 1.00, 15.00, 15.00, 0.00, 15.00),
+(540, 284, 'GASOLINA SUPER', 1.00, 820.00, 820.00, 0.00, 820.00),
+(541, 285, 'MANO DE OBRA DESINSTALACION DE MODEM', 1.00, 540.94, 540.94, 81.14, 622.08),
+(542, 286, 'MANO DE OBRA INSTALACION DE EQUIPO', 1.00, 973.69, 973.69, 146.05, 1119.74),
+(543, 286, 'MANO DE OBRA - ACTIVACION', 1.00, 135.23, 135.23, 20.28, 155.51),
+(544, 286, 'ACCESORIO KIT DE PROTECCION', 1.00, 270.47, 270.47, 40.57, 311.04),
+(545, 286, 'ACCESORIO KIT BLOQUEO DE ENCENDIDO', 1.00, 540.94, 540.94, 81.14, 622.08),
+(546, 287, 'SUSCRIPCION MENSUAL SEGUIMIENTO PREMIUM PERIODO OCTUBRE', 4.00, 324.56, 1298.24, 194.74, 1492.98),
+(547, 245, 'FILTRO DE ACEITE', 1.00, 249.66, 249.66, 37.45, 287.11),
+(548, 245, 'FILTER', 1.00, 396.22, 396.22, 59.43, 455.65),
+(549, 267, 'ENERGIA ELECTRICA NOVIEMBRE 2026', 1.00, 2478.43, 2478.43, 0.00, 2478.43),
+(550, 288, 'BOTELLONES CON AGUA', 13.00, 29.00, 377.00, 0.00, 377.00),
+(551, 289, 'PEAJE', 1.00, 15.00, 15.00, 0.00, 15.00),
+(552, 290, 'PEAJE', 1.00, 15.00, 15.00, 0.00, 15.00),
+(553, 291, 'GASOLINA SUPER', 1.00, 830.00, 830.00, 0.00, 830.00),
+(554, 292, 'XEDEX DETERGENTE', 1.00, 62.00, 62.00, 9.30, 71.30),
+(555, 292, 'ESCOBA', 1.00, 57.13, 57.13, 8.57, 65.70),
+(556, 293, 'PEAJE', 1.00, 15.00, 15.00, 0.00, 15.00),
+(557, 294, 'INTERNET CELULAR', 1.00, 143.48, 143.48, 21.52, 165.00),
+(558, 295, 'GASOLINA SUPER', 1.00, 1005.00, 1005.00, 0.00, 1005.00),
+(559, 296, 'GASOLINA SUPER', 11.45, 34.94, 399.99, 0.00, 399.99),
+(560, 297, 'PEAJE', 1.00, 15.00, 15.00, 0.00, 15.00),
+(561, 298, 'PEAJE', 1.00, 15.00, 15.00, 0.00, 15.00),
+(562, 299, 'PAGO DE MATRICULA', 1.00, 9855.55, 9855.55, 0.00, 9855.55),
+(564, 301, 'COMPUTADORA USADA', 1.00, 19000.00, 19000.00, 0.00, 19000.00),
+(565, 302, 'LAMINA DE HIERRO', 3.00, 1624.00, 4872.00, 730.80, 5602.80),
+(566, 302, 'SIKAFLEXX SELLADOR POLIURETANO', 2.00, 208.45, 416.90, 62.54, 479.44),
+(567, 302, 'SUR CORROSTOP ANTICORROSIVO PARA HIERRO NEGRO', 1.00, 466.30, 466.30, 69.95, 536.25),
+(568, 302, 'TIGRE THINER LACA', 1.00, 251.32, 251.32, 37.70, 289.02),
+(569, 303, 'TORNILLOS DE PISO', 1.00, 762.00, 762.00, 0.00, 762.00),
+(572, 305, 'RESMA DE PAPEL BOND', 2.00, 85.22, 170.44, 25.57, 196.01),
+(573, 306, 'PEAJE', 1.00, 15.00, 15.00, 0.00, 15.00),
+(574, 300, 'CAMBIO DE PROPIETARIO', 1.00, 300.00, 300.00, 0.00, 300.00),
+(575, 304, 'LAMPARA DE SEÑAL CON GORRO', 1.00, 408.70, 408.70, 61.31, 470.01),
+(576, 304, 'LAMPARA DE SEÑAL 16 LED', 1.00, 259.13, 259.13, 38.87, 298.00);
 
 -- --------------------------------------------------------
 
@@ -2251,7 +2683,580 @@ INSERT INTO `marcaciones` (`id_marcacion`, `empleado_id`, `fecha`, `hora_entrada
 (106, 18, '2026-11-05', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-05 09:04:44'),
 (107, 20, '2026-11-05', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-05 09:04:44'),
 (108, 21, '2026-11-05', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-05 09:04:44'),
-(109, 8, '2026-11-05', NULL, NULL, 'manual', NULL, 1, 'INCAPACIDAD', 8, NULL, NULL, '2026-11-05 09:45:58');
+(109, 8, '2026-11-05', NULL, NULL, 'manual', NULL, 1, 'INCAPACIDAD', 8, NULL, NULL, '2026-11-05 09:45:58'),
+(111, 4, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(112, 5, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(113, 36, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(114, 34, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(115, 6, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(116, 7, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(118, 9, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(120, 38, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(121, 22, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(122, 33, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(123, 12, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(124, 13, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(125, 14, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(126, 15, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(127, 16, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(128, 31, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(129, 25, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(130, 37, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(131, 17, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(132, 19, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(133, 18, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(134, 20, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(135, 21, '2026-11-06', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-06 09:24:53'),
+(136, 8, '2026-11-06', NULL, NULL, 'manual', NULL, 1, 'INCAPACIDAD', 8, NULL, NULL, '2026-11-06 09:26:11'),
+(138, 4, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(139, 5, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(140, 36, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(141, 34, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(142, 6, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(143, 7, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(145, 9, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(146, 32, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(147, 38, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(148, 22, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(149, 33, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(150, 12, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(151, 13, '2026-11-07', '08:00:00', '20:00:00', 'manual', 'HORAS EXTRAS EN PREDIO', 0, NULL, 8, 8, '2026-11-11 11:25:07', '2026-11-07 08:59:25'),
+(152, 14, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(153, 15, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(154, 16, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(155, 31, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(156, 25, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(157, 37, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(159, 19, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(160, 18, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(161, 20, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(162, 21, '2026-11-07', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-07 08:59:25'),
+(163, 1, '2026-11-06', NULL, NULL, 'manual', NULL, 1, 'PERMISO POR ENFERMEDAD', 8, NULL, NULL, '2026-11-07 09:01:14'),
+(164, 1, '2026-11-07', NULL, NULL, 'manual', NULL, 1, 'PERMISO POR ENFERMEDAD', 8, NULL, NULL, '2026-11-07 09:01:46'),
+(165, 17, '2026-11-07', NULL, NULL, 'manual', NULL, 1, 'PERMISO (ESPOSA EN PROCESO DE PARTO)', 8, NULL, NULL, '2026-11-07 09:02:59'),
+(166, 8, '2026-11-07', NULL, NULL, 'manual', NULL, 1, 'INCAPACIDAD', 8, NULL, NULL, '2026-11-07 10:06:43'),
+(167, 1, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:17'),
+(168, 4, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:17'),
+(169, 5, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:17'),
+(170, 36, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:17'),
+(171, 34, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:17'),
+(172, 6, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(173, 7, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(175, 9, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(176, 32, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(177, 38, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(178, 22, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(179, 33, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(180, 12, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(181, 13, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(182, 14, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(183, 15, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(184, 16, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(185, 31, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(186, 25, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(187, 37, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(189, 19, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(190, 18, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(191, 20, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(192, 21, '2026-11-09', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-09 08:52:18'),
+(193, 17, '2026-11-09', NULL, NULL, 'manual', NULL, 1, 'PERMISO (PROCESO DE PARTO ESPOSA)', 8, NULL, NULL, '2026-11-09 08:53:40'),
+(194, 8, '2026-11-09', NULL, NULL, 'manual', NULL, 1, 'INCAPACIDAD', 8, NULL, NULL, '2026-11-09 08:54:05'),
+(195, 1, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(196, 4, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(197, 5, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(198, 36, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(199, 34, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(200, 6, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(201, 7, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(202, 8, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(203, 9, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(204, 32, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(205, 38, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(206, 22, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(207, 33, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(208, 12, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(209, 13, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(210, 14, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(211, 15, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(212, 16, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(213, 31, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(214, 25, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(215, 37, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(217, 19, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(218, 18, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(219, 20, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(220, 21, '2026-11-10', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-10 08:25:09'),
+(221, 17, '2026-11-10', NULL, NULL, 'manual', NULL, 1, 'LABOR DE PARTO ESPOSA', 8, NULL, NULL, '2026-11-10 11:47:56'),
+(222, 1, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(223, 4, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(224, 5, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(225, 36, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(226, 34, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(227, 6, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(228, 7, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(230, 9, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(231, 32, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(232, 38, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(233, 22, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(234, 33, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(235, 12, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(236, 13, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(237, 14, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(238, 15, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(239, 16, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(240, 31, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(241, 25, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(242, 37, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(243, 17, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(244, 19, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(245, 18, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(246, 20, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(247, 21, '2026-11-11', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-11 08:12:28'),
+(248, 1, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:16'),
+(249, 4, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:16'),
+(250, 5, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:16'),
+(251, 36, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:16'),
+(252, 34, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:16'),
+(253, 6, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:16'),
+(254, 7, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:16'),
+(256, 9, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:16'),
+(257, 32, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:16'),
+(258, 38, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:16'),
+(259, 22, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:16'),
+(260, 33, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:16'),
+(261, 12, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:16'),
+(262, 13, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:16'),
+(263, 14, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:17'),
+(264, 15, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:17'),
+(265, 16, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:17'),
+(266, 31, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:17'),
+(267, 25, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:17'),
+(268, 37, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:17'),
+(269, 17, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:17'),
+(270, 19, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:17'),
+(271, 18, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:17'),
+(272, 20, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:17'),
+(273, 21, '2026-11-12', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-12 10:32:17'),
+(274, 1, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(275, 4, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(276, 5, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(277, 36, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(278, 34, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(279, 6, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(280, 7, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(281, 9, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(282, 32, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(283, 38, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(284, 22, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(285, 33, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(286, 12, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(287, 13, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(288, 14, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(289, 15, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(290, 16, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(291, 31, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(292, 25, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(293, 37, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(294, 17, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(295, 19, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(296, 18, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(297, 20, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:29'),
+(298, 21, '2026-11-13', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-13 08:05:30'),
+(299, 1, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(300, 4, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(301, 5, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(302, 36, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(303, 34, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(304, 6, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(305, 7, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(306, 9, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(307, 32, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(308, 38, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(309, 22, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(310, 33, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(311, 12, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(312, 13, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(313, 14, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(314, 15, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(315, 16, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(316, 31, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(317, 25, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(318, 37, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(319, 17, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(320, 19, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(321, 18, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(322, 20, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(323, 21, '2026-11-14', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-14 08:07:56'),
+(324, 1, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(325, 4, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(326, 5, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(327, 36, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(328, 34, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(329, 6, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(330, 7, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(332, 32, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(333, 38, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(334, 22, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(335, 33, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(336, 12, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(337, 13, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(338, 14, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(339, 15, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(340, 16, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(341, 31, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:20'),
+(342, 25, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:21'),
+(343, 37, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:21'),
+(344, 17, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:21'),
+(345, 19, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:21'),
+(347, 20, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:21'),
+(348, 21, '2026-11-16', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-16 09:27:21'),
+(349, 1, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(350, 4, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(351, 5, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(352, 36, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(353, 34, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(354, 6, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(355, 7, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(356, 9, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(357, 32, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(358, 38, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(359, 22, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(360, 33, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(361, 12, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(362, 13, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(363, 14, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(364, 15, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(365, 16, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(366, 31, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(367, 25, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(368, 37, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(369, 17, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(370, 19, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(371, 18, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(372, 20, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(373, 21, '2026-11-17', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-17 08:14:54'),
+(374, 1, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(375, 4, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(376, 5, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(377, 36, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(378, 34, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(379, 6, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(380, 7, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(381, 9, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(382, 32, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(383, 38, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(384, 22, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(385, 33, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(386, 12, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(387, 13, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(388, 14, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(389, 15, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(390, 16, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(391, 31, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(392, 25, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(393, 37, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(394, 17, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(395, 19, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(396, 18, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(397, 20, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(398, 21, '2026-11-18', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-18 08:29:45'),
+(399, 1, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(400, 4, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(401, 5, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(402, 36, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(403, 34, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(404, 6, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(405, 7, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(406, 9, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(407, 32, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(408, 38, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(409, 22, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(410, 33, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(411, 12, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(412, 13, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(413, 14, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(414, 15, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(415, 16, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(416, 31, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(417, 25, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(418, 37, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(419, 17, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(420, 19, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(421, 18, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(422, 20, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(423, 21, '2026-11-19', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-19 08:19:34'),
+(424, 1, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:07:55'),
+(425, 4, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:08:13'),
+(426, 5, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:08:26'),
+(427, 36, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:08:40'),
+(428, 34, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:08:51'),
+(429, 6, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:09:02'),
+(430, 7, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:09:16'),
+(431, 9, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:09:29'),
+(432, 32, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:09:43'),
+(433, 38, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:10:23'),
+(434, 22, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:10:33'),
+(435, 33, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:11:43'),
+(436, 12, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:12:25'),
+(438, 14, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:12:55'),
+(439, 15, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:13:06'),
+(440, 16, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:14:09'),
+(441, 31, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:14:19'),
+(442, 25, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:14:31'),
+(443, 37, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:20:11'),
+(444, 17, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:20:25'),
+(445, 19, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:20:45'),
+(446, 18, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:20:55'),
+(447, 20, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:21:06'),
+(448, 21, '2026-11-20', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-20 08:21:52'),
+(449, 1, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:24:31'),
+(450, 4, '2026-11-21', '00:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:24:48'),
+(451, 5, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:25:00'),
+(452, 36, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:25:12'),
+(453, 34, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:25:22'),
+(454, 6, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:25:32'),
+(455, 7, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:25:49'),
+(456, 9, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:26:04'),
+(457, 32, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:26:30'),
+(458, 38, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:26:41'),
+(459, 22, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:26:53'),
+(460, 33, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:27:08'),
+(461, 12, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:27:17'),
+(462, 13, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:27:27'),
+(463, 14, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:27:37'),
+(464, 15, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:27:50'),
+(465, 16, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:27:59'),
+(466, 31, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:28:13'),
+(467, 25, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:28:25'),
+(468, 37, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:28:36'),
+(469, 17, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:28:48'),
+(470, 19, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:29:01'),
+(471, 18, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:29:10'),
+(472, 20, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:29:20'),
+(473, 21, '2026-11-21', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-21 08:29:31');
+INSERT INTO `marcaciones` (`id_marcacion`, `empleado_id`, `fecha`, `hora_entrada`, `hora_salida`, `origen`, `observacion`, `justificado`, `justificacion`, `usuario_id`, `editado_por`, `fecha_edicion`, `fecha_creacion`) VALUES
+(474, 1, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(475, 4, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(476, 5, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(477, 36, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(478, 34, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(479, 6, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(480, 7, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(481, 9, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(482, 32, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(483, 38, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(484, 22, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(485, 33, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(486, 12, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(487, 13, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(488, 14, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(489, 15, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(490, 16, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(491, 31, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(492, 25, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(493, 37, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(494, 17, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(495, 19, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(496, 18, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(497, 20, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(498, 21, '2026-11-23', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-23 08:56:35'),
+(499, 1, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(500, 4, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(501, 5, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(502, 36, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(503, 34, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(504, 6, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(505, 7, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(506, 9, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(507, 32, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(508, 38, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(509, 22, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(510, 33, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(511, 12, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(513, 14, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(514, 15, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(515, 16, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(516, 31, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(517, 25, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(518, 37, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(519, 17, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(520, 19, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(521, 18, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(522, 20, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(523, 21, '2026-11-24', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-24 08:23:24'),
+(524, 1, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(525, 4, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(526, 5, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(527, 36, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(528, 34, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(529, 6, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(530, 7, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(531, 9, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(533, 38, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(534, 22, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(535, 33, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(536, 12, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(538, 14, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(539, 15, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(540, 16, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(541, 31, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(542, 25, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(543, 37, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(544, 17, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(545, 19, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(546, 18, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(547, 20, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(548, 21, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-25 09:07:28'),
+(549, 1, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(550, 4, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(551, 5, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(552, 36, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(553, 34, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(554, 6, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(555, 7, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(556, 9, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(557, 32, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(558, 38, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(559, 22, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(560, 33, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(561, 12, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(562, 13, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(563, 14, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(564, 15, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(565, 16, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(566, 31, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(567, 25, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(568, 37, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(569, 17, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(570, 19, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(571, 18, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(572, 20, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(573, 21, '2026-11-26', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-26 08:33:52'),
+(575, 1, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(576, 4, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(577, 5, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(579, 34, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(580, 6, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(581, 7, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(582, 9, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(583, 32, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(584, 38, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(585, 22, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(586, 33, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(587, 12, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(588, 13, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(589, 14, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(590, 15, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(591, 16, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:48'),
+(592, 31, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:49'),
+(593, 25, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:49'),
+(594, 37, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:49'),
+(595, 17, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:49'),
+(596, 19, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:49'),
+(598, 20, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:49'),
+(599, 21, '2026-11-27', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-27 08:17:49'),
+(600, 36, '2026-11-27', NULL, NULL, 'manual', NULL, 1, 'ACCIDENTE EN MOTO', 8, NULL, NULL, '2026-11-27 11:55:33'),
+(601, 32, '2026-11-25', NULL, NULL, 'manual', NULL, 1, 'EMERGENCIA ESPOSA', 8, NULL, NULL, '2026-11-27 11:56:11'),
+(602, 1, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(603, 4, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(604, 5, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(606, 34, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(607, 6, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(608, 7, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(609, 9, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(610, 32, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(611, 38, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(612, 22, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(614, 12, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(615, 13, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(616, 14, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(617, 15, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(618, 16, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(619, 31, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(620, 25, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(621, 37, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(622, 17, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(623, 19, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(624, 18, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(625, 20, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(626, 21, '2026-11-28', '08:00:00', '12:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:13:13'),
+(627, 36, '2026-11-28', NULL, NULL, 'manual', NULL, 1, 'INCAPACIDAD 3 DIAS DEL 27/11 AL 29/11', 8, NULL, NULL, '2026-11-30 10:13:50'),
+(628, 33, '2026-11-28', NULL, NULL, 'manual', NULL, 1, 'PCG CONSULTA PEDIATRICA HIJA', 8, NULL, NULL, '2026-11-30 10:15:27'),
+(629, 1, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(630, 4, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(631, 5, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(632, 36, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(633, 34, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(634, 6, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(635, 7, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(636, 9, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(637, 32, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(638, 38, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(639, 22, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(640, 33, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(641, 12, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(642, 13, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(643, 14, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(644, 15, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(645, 16, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(646, 31, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(647, 25, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(648, 37, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(649, 17, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(650, 19, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(651, 18, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(652, 20, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(653, 21, '2026-11-30', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 10:15:53'),
+(654, 13, '2026-11-25', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-11-30 15:16:05'),
+(655, 1, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(656, 4, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(657, 5, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(658, 36, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(659, 34, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(660, 6, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(661, 7, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(662, 9, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(663, 32, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(664, 38, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(665, 22, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(666, 33, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(667, 12, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(668, 13, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(669, 14, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(670, 15, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(671, 16, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(672, 31, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:06'),
+(673, 25, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:07'),
+(674, 37, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:07'),
+(675, 17, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:07'),
+(676, 19, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:07'),
+(677, 18, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:07'),
+(678, 20, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:07'),
+(679, 21, '2026-12-01', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 8, NULL, NULL, '2026-12-01 08:27:07'),
+(680, 1, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:05'),
+(681, 4, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(683, 36, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(684, 39, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(685, 34, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(686, 6, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(687, 7, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(688, 9, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(689, 32, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(690, 38, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(691, 22, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(693, 12, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(694, 13, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(695, 14, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(696, 15, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(697, 16, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(698, 31, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(699, 25, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(700, 37, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(701, 17, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(702, 19, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(703, 18, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(704, 20, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06'),
+(705, 21, '2026-12-03', '08:00:00', '17:00:00', 'manual', NULL, 0, NULL, 6, NULL, NULL, '2026-12-03 14:37:06');
 
 -- --------------------------------------------------------
 
@@ -2372,6 +3377,8 @@ CREATE TABLE `movimientos` (
   `estado` enum('pendiente','facturado','anulado') NOT NULL DEFAULT 'pendiente',
   `factura_id` int(10) UNSIGNED DEFAULT NULL,
   `observacion` text DEFAULT NULL,
+  `grupo_id` int(10) UNSIGNED DEFAULT NULL COMMENT 'Id del movimiento principal cuando se registraron varios fletes juntos',
+  `flete_num` tinyint(3) UNSIGNED DEFAULT NULL COMMENT 'Número de flete dentro del grupo',
   `usuario_id` int(10) UNSIGNED NOT NULL,
   `fecha_creacion` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -2380,198 +3387,263 @@ CREATE TABLE `movimientos` (
 -- Volcado de datos para la tabla `movimientos`
 --
 
-INSERT INTO `movimientos` (`id_movimiento`, `tipo`, `fecha`, `hora`, `periodo`, `flete`, `destino`, `cliente_id`, `ot`, `contenedor`, `chasis`, `motorista_id`, `motorista`, `placa`, `tarifa`, `estado`, `factura_id`, `observacion`, `usuario_id`, `fecha_creacion`) VALUES
-(1, 'MAERSK', '2026-06-16', '12:00:00', 'JUN-16-JUN-21', 'TRASLADO DE SICARGA DIRECTO  A CLIENTE A DESCARGAR', 'INVERSIONES MULTIPLES S.A. SAN PEDRO SULA', 10, 'ASTER', 'MRSU4668993', '2 EJES-40', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 1810.00, 'facturado', 9, '', 6, '2026-08-18 13:51:13'),
-(2, 'MAERSK', '2026-06-16', '12:00:00', 'JUN-16-JUN-21', 'SUBIR VACION EN REINTER SAN PEDRO SULA Y POSICIONAR EN GILDAN RIO NANCE', 'GILDAN HONDURAS DITRIBUTION CENTER (HDC) RIO NANCE', 10, '-', 'MRSU8841725', '2 EJES-40', NULL, 'VELENTIN MEJIA GOMEZ', 'TCB1850', 3000.00, 'facturado', 9, '', 6, '2026-08-18 13:51:13'),
-(3, 'MAERSK', '2026-06-17', '04:00:00', 'JUN-16-JUN-21', 'SUBIR VACIO EN REINTER POSICIONAR VACIO EN RIO NANCE', 'GILDAN HONDURAS PROPERIES, RIO NANCE', 10, '90114356', 'TRHU5234886', '2 EJES-40', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 3000.00, 'facturado', 9, '', 6, '2026-08-18 13:51:13'),
-(4, 'MAERSK', '2026-06-18', '01:00:00', 'JUN-16-JUN-21', 'BOLETEAR CHASIS DE 40 EN PREDIO REINTER', 'GILDAN/CARIBEX, ZIP SAN JOSE ', 10, '-', 'MRSU6972330', '2 EJES-40-TRA8596', NULL, 'RUBEN DARIO RODRIGUEZ AMAYA', 'JAS1458', 1810.00, 'facturado', 9, '', 6, '2026-08-18 13:51:13'),
-(5, 'MAERSK', '2026-06-19', '12:00:00', 'JUN-16-JUN-21', 'TRASLADO DE SICARGA DIRECTO  A CLIENTE A DESCARGAR', 'INMOVILIARIA LA MUNDIAL, SAN PEDRO SULA', 10, 'ASTER', 'MRSU9255734', '2 EJES-40-TRC6294', NULL, 'RUBEN DARIO RODRIGUEZ AMAYA', 'JAS1458', 1810.00, 'facturado', 9, '', 6, '2026-08-18 13:51:13'),
-(6, 'MAERSK', '2026-06-20', '12:00:00', 'JUN-16-JUN-21', 'TRASLADO DE SICARGA DIRECTO  A CLIENTE A DESCARGAR', 'INMOVILIARIA LA MUNDIAL, SAN PEDRO SULA', 10, 'ASTER', 'MRKU4724456', '2 EJES-40-TRA9439', NULL, 'RUBEN DARIO RODRIGUEZ AMAYA', 'JAS1458', 905.00, 'facturado', 9, 'MOVIMIENTO EN FALSO', 6, '2026-08-18 13:51:13'),
-(7, 'MAERSK', '2026-06-20', '12:45:00', 'JUN-16-JUN-21', 'TRASLADO DE SICARGA DIRECTO  A CLIENTE A DESCARGAR', 'INMOVILIARIA LA MUNDIAL, SAN PEDRO SULA', 10, 'ASTER', 'MRKU4724456', '2 EJES-40', NULL, 'RUBEN DARIO RODRIGUEZ AMAYA', 'JAS1458', 1810.00, 'facturado', 9, '', 6, '2026-08-18 13:51:13'),
-(8, 'MAERSK', '2026-06-22', '08:00:00', 'JUN-22-JUN-25', 'SUBIR VACIO EN REINTER SAN PEDRO SULA  POSICIONAR EN PLANTA DEL CLIENTE', 'NET LEVEL MANUFACTURING SERVICES S.A. -CHOLOMA', 10, '-', 'UETU784618-4', '2 EJES-40', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 3000.00, 'facturado', 12, '', 6, '2026-08-18 13:51:13'),
-(9, 'MAERSK', '2026-06-22', '02:00:00', 'JUN-22-JUN-25', 'POSICIONAMIENTO DE VACIO EN RIO NANCE', 'GILDAN DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67010303545', 'MRSU7757754', '2 EJES-40', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 3000.00, 'facturado', 12, '', 6, '2026-08-18 13:51:13'),
-(10, 'MAERSK', '2026-06-22', '01:00:00', 'JUN-22-JUN-25', 'SUBIR VACIO EN PREDIO REINTER S.P.S. COLOCAR VACIO CLIENTE', 'GILDAN/CARIBEX, ZIP SAN JOSE SAN PEDRO SULA', 10, '-', 'MRSU9011281', '2 EJES-40', NULL, 'RUBEN DARIO RODRIGUEZ AMAYA', 'JAS1458', 1810.00, 'facturado', 12, '', 6, '2026-08-18 13:51:13'),
-(11, 'MAERSK', '2026-06-24', '08:00:00', 'JUN-22-JUN-25', 'BOLETAER CHASIS DE 40 EN REINTER S.P.S. Y POSICIONARSE VACIO-RIO NANCE', 'GILDAN HODURAS PROPERTIES -RIO NANCE ', 10, '-', 'MRSU8040367', '2 EJES 40', NULL, 'VELENTIN MEJIA GOMEZ', 'JDK8613', 3000.00, 'facturado', 12, '', 6, '2026-08-18 13:51:13'),
-(12, 'MAERSK', '2026-06-24', '08:00:00', 'JUN-22-JUN-25', 'BOLETEAR CHASIS DE 40 EN REINTER S.P.S. Y POSICIONAR VACIO', 'GILDAN HONDUERAS DISTRIBUTION CENTER (HDC)', 10, '-', 'MRSU4408255', '2 EJES 40', NULL, 'RUBEN DARIO RODRIGUEZ AMAYA', 'JAS1458', 3000.00, 'facturado', 12, '', 6, '2026-08-18 13:51:13'),
-(13, 'MAERSK', '2026-06-25', '00:00:01', 'JUN-22-JUN-25', 'TRASLADO DE GRUPO LOGISTICO DIRECTO AL CLIENTE ESPERA DESCARGA', 'ATLANTIDA EXPRES-SAN PEDRO SULA', 10, 'ASTER', 'MAEU9270920', '2 EJES 45', NULL, 'VELENTIN MEJIA GOMEZ', 'JDK8613', 1810.00, 'facturado', 12, '', 6, '2026-08-18 13:51:13'),
-(14, 'MAERSK', '2026-06-25', '00:00:01', 'JUN-22-JUN-25', 'POSICIONAMIENTO DE VACIO EN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER(HDC)', 10, '67010357551', 'CAAU8386809', '2 EJES 470', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 3000.00, 'facturado', 12, '', 6, '2026-08-18 13:51:13'),
-(15, 'MAERSK', '2026-06-25', '00:00:01', 'JUN-22-JUN-25', 'SUBIR VACIO EN REINTER SAN PEDRO SULA  POSICIONARSE  ENPLANTA DEL CLIENTE', 'GILDAN/CARIBEX WORLDWIDE HONDURAS -SAN PEDRO SULA ', 10, '67010357567', 'CAAH902104-5', '2 EJES', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 1810.00, 'facturado', 12, '', 6, '2026-08-18 13:51:13'),
-(16, 'MAERSK', '2026-06-25', '00:00:01', 'JUN-22-JUN-25', 'POSICIONAMIENTO DE VACIO EN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER(HDC)', 10, '67010357557', 'GAOU7770787', '2 EJES', NULL, 'RUBEN DARIO RODRIGUEZ AMAYA', 'JAS1458', 3000.00, 'facturado', 12, '', 6, '2026-08-18 13:51:13'),
-(17, 'MAERSK', '2026-06-30', '08:56:00', 'JUN-26-JUL-02', 'PREDIO PUERTO CORTES APMPUCAB', 'MAERSK HN PUCAB', 10, '', 'SEAC410254', 'SEAC410254 40EX', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 3000.00, 'facturado', 22, '', 6, '2026-08-18 13:51:13'),
-(18, 'MAERSK', '2026-06-30', '00:00:08', 'JUN-26-JUL-02', 'POSICIONAMIENTO VACIO EN ZIP SAN JOSE', 'GILDAN/CARIBEX-SAN PEDRO SULA', 10, '', 'MRSU8217112', '2 EJES 40', NULL, 'EMILIO YOVANY RODRIGUEZ AMAYA', 'JDK8613', 1810.00, 'facturado', 22, '', 6, '2026-08-18 13:51:13'),
-(19, 'MAERSK', '2026-06-30', '00:00:08', 'JUN-26-JUL-02', 'TRASLADA DE SICARGA DIRECTO AL CLIENTE AGENCIA LA MUNDIAL', 'AGENCIA LA MUNDIAL SAN PEDRO SULA', 10, 'ASTER', 'MRSU621614', '2 EJES 40', NULL, 'VELENTIN MEJIA GOMEZ', 'TCB1850', 1810.00, 'facturado', 22, '', 6, '2026-08-18 13:51:13'),
-(20, 'MAERSK', '2026-06-30', '00:00:00', 'JUN-26-JUL-02', 'APMT PUCAP', 'MAERSK HNPUCAP PREDIO PUERTO CORTES', 10, '', 'SEAC850401', 'CC  CHASISS: SEAC850401', NULL, 'VELENTIN MEJIA GOMEZ', 'TCB1850', 3000.00, 'facturado', 22, '', 6, '2026-08-18 13:51:13'),
-(21, 'MAERSK', '2026-06-30', '00:00:10', 'JUN-26-JUL-02', 'MOV.LOCAL SUBIR VACIO A REINTER', 'PREDIO VLS', 10, '', 'GCXU5791458', '2 EJES 40', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 1810.00, 'facturado', 22, '', 6, '2026-08-18 13:51:13'),
-(22, 'MAERSK', '2026-07-01', '11:00:00', 'JUN-26-JUL-02', 'SUBIR VACIO EN REINTER SPS. POSICIONAR ', 'RIO NANCE-GIKDAN PROPERTIES', 10, '', 'TCKU7087180', '2 EJES 40', NULL, 'VELENTIN MEJIA GOMEZ', 'JDK8613', 3000.00, 'facturado', 22, '', 6, '2026-08-18 13:51:13'),
-(23, 'MAERSK', '2026-07-01', '03:45:00', 'JUN-26-JUL-02', 'MOV.LOCAL PREDIO REINTER', 'PREDIO VLS', 10, '', 'MRKU4277506', '2 EJES 40 TRA9756', NULL, 'VELENTIN MEJIA GOMEZ', 'JDK8613', 1810.00, 'facturado', 22, '', 6, '2026-08-18 13:51:13'),
-(24, 'MAERSK', '2026-07-01', '08:30:00', 'JUN-26-JUL-02', 'MOV. LOCAL PREDIO REINTER', 'PREDIO VLS SUBIR VACIO', 10, '6701032416', 'TCKU6626970', '2 EJES 40 TRA9791', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 1810.00, 'facturado', 22, '', 6, '2026-08-18 13:51:13'),
-(25, 'MAERSK', '2026-07-01', '01:00:00', 'JUN-26-JUL-02', 'SUBIR VACIO EN REINTER SAN PEDRO SULA Y POSICIONAR EN PLANTA DEL CLIENTE', 'GILDAN/ CARIBEX-SAN PEDRO SULA', 10, '67010412835', 'UETU8132411', '2 EJES 40', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 1810.00, 'facturado', 22, '', 6, '2026-08-18 13:51:13'),
-(26, 'MAERSK', '2026-07-02', '01:00:00', 'JUN-26-JUL-02', 'POSICIONAR VACIO EN GILDAN/CARIBEX SAN PEDRO SULA', 'GILDAN // CARBEX WORLDWIDE HONDURAS-SAN PEDRO SULA', 10, '67010412842', 'MRSU8126563', '2 EJES 40', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 1810.00, 'facturado', 22, '', 6, '2026-08-18 13:51:13'),
-(27, 'MAERSK', '2026-07-02', '01:00:00', 'JUN-26-JUL-02', 'POSICIONAR VACIO EN GILDAN PROPERTIES RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER(HDC) RIO NANCE', 10, '', 'CAAU6560655', '2 EJES 40', NULL, 'VELENTIN MEJIA GOMEZ', 'JDK8613', 3000.00, 'facturado', 22, '', 6, '2026-08-18 13:51:13'),
-(28, 'MAERSK', '2026-07-03', '15:05:00', 'JUL-03-JUL-09', 'SUBIR IMPORT EN OPC A ZOLI HANIL', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67010483203', 'MRSU5503920', '2 EJES 40', NULL, 'VELENTIN MEJIA GOMEZ', 'JDK8613', 3000.00, 'facturado', 22, '', 6, '2026-08-18 13:51:14'),
-(29, 'MAERSK', '2026-07-08', '00:00:12', 'JUL-03-JUL-09', 'RECOGER VACIO EN PLANTA DEL CLIENTE PARA REINTER S.P.S.', 'MOVESA-SAN PERO SULA', 10, 'ASTER', 'MRKU5507291', '2 EJES 40 TRAB794', NULL, 'VALENTIN MEJIA', 'JDK8613', 1810.00, 'facturado', 22, '', 6, '2026-08-18 13:51:14'),
-(30, 'MAERSK', '2026-07-09', '00:00:08', 'JUL-03-JUL-09', 'POSICIONAR VACIO EN GILDAN HDC HDC RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67010565233', 'FFAU7167250', '2 EJES 40 ', NULL, 'VALENTIN MEJIA', 'JDK8613', 3000.00, 'facturado', 22, '', 6, '2026-08-18 13:51:14'),
-(31, 'MAERSK', '2026-07-13', '10:43:00', 'JUL-10-JUL-16', 'RETIRO DE VACIO DEL CLIENTE A BAJAR VACIO A REINTER SPS', 'MOLINEROS COMERCIAL S.A', 10, 'ASTER', 'MRKU4490949', '2 EJES 40 TRA9732', NULL, 'VALENTIN MEJIA', 'JDK8613', 1810.00, 'facturado', 22, '', 6, '2026-08-18 13:51:14'),
-(32, 'MAERSK', '2026-07-11', '12:00:00', 'JUL-10-JUL-16', 'TRASLADO DE SICARGA DIRECTO  A CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL SAN PEDRO SULA', 10, 'ASTER', 'MRSU3008378', '2 EJES 40 TRA9441', NULL, 'VALENTIN MEJIA', 'JDK8613', 1810.00, 'facturado', 22, '', 6, '2026-08-18 13:51:14'),
-(33, 'MAERSK', '2026-07-22', '04:45:00', 'JUL-10-JUL-16', 'TRASLADO DE SICARGA DIRECTO  A CLIENTE A DESCARGAR', 'INVERSIONES ALHCLA SAN PEDRO SULA', 10, 'ASTER', 'MRSU5510153', '2 EJES 40 TRC7342', NULL, 'GALINDO FUNEZ', 'JDK8613', 1810.00, 'facturado', 22, '', 6, '2026-08-18 13:51:14'),
-(35, 'ALPLA', '2026-06-19', '00:00:00', '', 'OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, '', '', '', NULL, 'VELENTIN MEJIA GOMEZ', 'TCB1850', 2128.00, 'facturado', 11, '', 6, '2026-08-18 14:14:27'),
-(36, 'ALPLA', '2026-06-20', '00:00:00', '', 'OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, '', '', '', NULL, 'VELENTIN MEJIA GOMEZ', 'TCB1850', 2128.00, 'facturado', 11, '', 6, '2026-08-18 14:14:27'),
-(37, 'ALPLA', '2026-06-22', '00:00:00', '', 'OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, '', '', '', NULL, 'VELENTIN MEJIA GOMEZ', 'TCB1850', 2128.00, 'facturado', 11, '', 6, '2026-08-18 14:14:27'),
-(38, 'ALPLA', '2026-06-23', '00:00:00', '', 'OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, '', '', '', NULL, 'EFRAIN SARMIENTO', 'JAH9044', 2128.00, 'facturado', 11, '', 6, '2026-08-18 14:14:27'),
-(39, 'ALPLA', '2026-06-24', '00:00:00', '', 'ALPLA HN', 'OFIBODEGA CALPULES', 10, '', '', '', NULL, 'EFRAIN SARMIENTO', 'JAH9044', 2128.00, 'facturado', 11, '', 6, '2026-08-18 14:14:27'),
-(40, 'ALPLA', '2026-06-24', '00:00:00', '', 'OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, '', '', '', NULL, 'EFRAIN SARMIENTO', 'JAH9044', 2128.00, 'facturado', 11, '', 6, '2026-08-18 14:14:27'),
-(41, 'ALPLA', '2026-06-26', '00:00:00', '', 'BODEGA CALPULES', 'ALPLAHN', 10, '', '', '', NULL, 'VALENTIN MEJIA', 'TCB1850', 2128.00, 'facturado', 23, '', 6, '2026-08-18 14:14:27'),
-(42, 'ALPLA', '2026-06-27', '00:00:00', '', 'OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, '', '', '', NULL, 'VALENTIN MEJIA', 'TCB1850', 2128.00, 'facturado', 23, '', 6, '2026-08-18 14:14:27'),
-(43, 'ALPLA', '2026-06-29', '00:00:00', '', 'OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, '', '', '', NULL, 'VALENTIN MEJIA', 'TCB1850', 2128.00, 'facturado', 23, '', 6, '2026-08-18 14:14:27'),
-(44, 'ALPLA', '2026-08-06', NULL, 'JUL-31-AGO-06', 'ALMACEN ALPLA HN', 'PREDIO VASTAGO', 10, NULL, NULL, NULL, NULL, NULL, 'TCB1850', 2128.00, 'facturado', 32, 'SOLICITADO POR RENE/ DOCUMENTOS QUEDARON EN VASTAGO', 6, '2026-08-18 14:22:01'),
-(45, 'ALPLA', '2026-08-07', NULL, 'AGO-07-AGO-13', 'OFIBODEGA CALPULES', 'BODEGA ENLACE', 10, NULL, NULL, NULL, NULL, NULL, 'TCB1850', 2128.00, 'facturado', 32, NULL, 6, '2026-08-18 14:24:42'),
-(46, 'ALPLA', '2026-08-07', NULL, 'AGO-07-AGO-13', 'OFIBODEGA CALPULES', 'BODEGA ENLACE', 10, NULL, NULL, NULL, NULL, NULL, 'TCB1850', 2128.00, 'facturado', 32, NULL, 6, '2026-08-18 14:25:23'),
-(47, 'ALPLA', '2026-08-14', NULL, 'AGO-14-AGO-20', 'ALMACEN ALPLA HN', 'PREDIO VASTAGO', 10, NULL, NULL, NULL, 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 2128.00, 'facturado', 32, NULL, 6, '2026-08-18 14:26:10'),
-(48, 'MAERSK', '2026-08-04', '00:00:00', 'JUL-31-AGO-06', 'POSICIONAR VACIO EN PLANTA DEL CLIENTE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67011021534', 'TLLU4561808', '2 EJES 40 ', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, '', 6, '2026-08-18 17:25:53'),
-(49, 'MAERSK', '2026-08-05', '00:00:00', 'JUL-31-AGO-06', 'MOVIMIENTO LOCAL PREDIO VLS-REINTER', 'ENTREGAR VACIO', 10, '67010962834', 'MRSU6656991', '2 EJES 40 ', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 31, '', 6, '2026-08-18 17:25:53'),
-(50, 'MAERSK', '2026-08-05', '04:00:00', 'JUL-31-AGO-06', 'RECOLECTA VACIO EN SICARGA PARA REINTER', 'DIUNSA-SAN PEDRO SULA', 10, 'ASTER', 'MRSU7775763', '2 EJES 40 TRA9060', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, '', 6, '2026-08-18 17:25:53'),
-(51, 'MAERSK', '2026-08-05', '10:00:00', 'JUL-31-AGO-06', 'POSICIONAR VACIO EN PLANTA DEL CLIENTE', 'GILDAN PROPIERTEIAS-RIO NANCE', 10, '67011021534', 'MRSU4287169', '2 EJES 40 ', NULL, 'GERMAN POSADAS', 'TCB1850', 3000.00, 'facturado', 31, '', 6, '2026-08-18 17:25:53'),
-(52, 'MAERSK', '2026-08-05', '00:00:00', 'JUL-31-AGO-06', 'MOVIMIENTO LOCAL PREDIO SICARGA-REINTER', 'INVERSIONES MALDONADO PEÑA S.A-SAN PEDRO SULA', 10, '67010873318', 'MRSU4733379', '2 EJES 40 ', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, '', 6, '2026-08-18 17:25:53'),
-(53, 'MAERSK', '2026-08-05', '06:30:00', 'JUL-31-AGO-06', 'TRASLADO DE GRUPO LOGISTICO DIRECTO AL CLIENTE PROGRESO-ESPERA DESCARGA', 'ASOCIACION LA PERLA PROGRESO', 10, 'ASTER', 'MRKU900880', '2 EJES 40 ', NULL, 'GERMAN POSADAS', 'TCB1850', 3000.00, 'facturado', 31, '', 6, '2026-08-18 17:25:53'),
-(54, 'MAERSK', '2026-08-05', '11:30:00', 'JUL-31-AGO-06', 'RECOLACTA DE VACIO EN HONDUMARES LUEGO BAJAR VACIO REINTER SAN PEDRO SULA', 'DISTRIBUCIONES UNIVERSALES SA DE CV- SAN PEDRO SULA', 10, 'ASTER', 'MRSU4551522', '2 EJES 40 TRA9137', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, '', 6, '2026-08-18 17:25:53'),
-(55, 'MAERSK', '2026-08-06', '10:00:00', 'JUL-31-AGO-06', 'POSICIONAR VACIO EN PLANTA DEL CLIENTE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '', 'CAAU7086290', '2 EJES 40 ', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, '', 6, '2026-08-18 17:25:53'),
-(56, 'MAERSK', '2026-08-06', '00:00:00', 'JUL-31-AGO-06', 'RECOLECTA DE VACIO DEL CLEINTE A PTO. CORTES', 'AGENCIA LA MUNDIAL SA DE CV.-SAN PEDRO SULA', 10, 'ASTER', 'MRSU9956879', '2 EJES 40 TRA8393', NULL, 'GERMAN POSADAS', 'TCB1850', 3000.00, 'facturado', 31, '', 6, '2026-08-18 17:25:53'),
-(57, 'MAERSK', '2026-08-07', '08:00:00', 'AGO-07-AGO-13', 'TRASLADO DE SICARGA DIRECTO  A CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL SA DE CV.-SAN PEDRO SULA', 10, 'ASTER', 'CAAU5942360', '2 EJES 40 TRA8841', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 31, '', 6, '2026-08-18 17:25:53'),
-(58, 'MAERSK', '2026-08-08', '00:00:00', 'AGO-07-AGO-13', 'POSICIONAR VACIO EN PLANTA DEL CLIENTE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '', 'MRSU2380101', '2 EJES 40 ', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, '', 6, '2026-08-18 17:25:53'),
-(59, 'MAERSK', '2026-08-10', '00:00:00', 'AGO-07-AGO-13', 'POSICIONAR VACIO EN PLANTA DEL CLIENTE', 'GILDAN MAYAN TEXTILES-RIO NANCE', 10, '67011107301', 'CAJU5031205', '2 EJES 40 ', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, '', 6, '2026-08-18 17:25:53'),
-(60, 'MAERSK', '2026-08-11', '08:00:00', 'AGO-07-AGO-13', 'TRASLADO DE GRUPO FISCAL LOGISTICO DIRECTO AL CLIENTE', 'AGENCIA LA MUNDIAL- SAN PEDRO SULA', 10, 'ASTER', 'MRKU5295016', '2 EJES 40 ', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 31, '', 6, '2026-08-18 17:25:53'),
-(61, 'MAERSK', '2026-08-11', '08:00:00', 'AGO-07-AGO-13', 'ENTREGA DE VACIO Y CHASIS EN PUCAB', 'MAERKS HNPUCAB', 10, '', 'MRKU5295016', '2 EJES 40 ', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, '', 6, '2026-08-18 17:25:53'),
-(62, 'MAERSK', '2026-08-11', '08:00:00', 'AGO-07-AGO-13', 'TRASLADO DE GRUPO FISCAL LOGISTICO DIRECTO AL CLIENTE', 'ATLANTIDA EXPRES-SAN PEDRO SULA', 10, 'ASTER', 'MSKU4663481', '2 EJES 40 TRA9097', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, '', 6, '2026-08-18 17:25:54'),
-(63, 'MAERSK', '2026-08-11', '06:00:00', 'AGO-07-AGO-13', 'ENTREGA DE VACIO Y CHASIS EN PUCAB', 'MAERKS HNPUCAB', 10, '', 'MAEC763578', '', NULL, 'ORLANDO GUEVARA', 'TCA8426', 3000.00, 'facturado', 31, '', 6, '2026-08-18 17:25:54'),
-(64, 'MAERSK', '2026-08-13', '12:00:00', 'AGO-07-AGO-13', 'RETIRO DE VACIO DE REINTER SAP-A PUERTO CORTES', 'OPERADORA DEL ORIENTE SA CV', 10, '', 'MRKU0483453', '2 EJES 40 TRA7989', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, '', 6, '2026-08-18 17:25:54'),
-(65, 'MAERSK', '2026-08-13', '00:00:00', 'AGO-07-AGO-13', 'POSICIONAR EN CHOLOMA', 'UTEXA-CHOLOMA', 10, '67011102746', 'HASU4865204', '', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 3000.00, 'facturado', 31, '', 6, '2026-08-18 17:25:54'),
-(69, 'MAERSK', '2026-07-02', NULL, 'JUN-26-JUL-02', 'AJUSTE FALTANTE SEMANA DEL 22-25 DE JUNIO', 'VASTAGO', 10, NULL, 'FALTANTE', NULL, NULL, NULL, NULL, 30.00, 'facturado', NULL, 'FALTANTE DE EN PERIODO DEL JUN-22-JUN-25-SE COMPENSO CON COMBUSTIBLE', 6, '2026-08-19 08:43:23'),
-(70, 'MAERSK', '2026-07-13', NULL, 'JUL-10-JUL-16', 'POSICIONAMIENTO DE VACIO EN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67010626028', 'MRSU8005432', '2 EJES 40 TRA8359', NULL, 'VALENTIN MEJIA', 'JDK8613', 3000.00, 'facturado', NULL, 'NO LO CONCILIO VASTAGO PARA ICLUIR EN FACTURA-SE COMPENSO CON COMBUSTIBE', 6, '2026-08-19 08:45:03'),
-(73, 'MAERSK', '2026-08-14', '15:00:00', 'AGO-14-AGO-20', 'MOV. LOCAL PREDIO DE VLS-REINTER VACIO', 'INVERSONES CROMECA-SAN PEDRO SULA', 10, 'ASTER', 'CAAU6237679', '2 EJES 40 TRB3102', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(74, 'MAERSK', '2026-08-15', NULL, 'AGO-14-AGO-20', 'SUBIR VACION EN LA CARBONERA PTO CORTES', 'EXTRUM-SAN PEDRO SULA', 10, NULL, 'MRSU5960206', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(75, 'MAERSK', '2026-08-15', NULL, 'AGO-14-AGO-20', 'SUBIR VACION EN LA CARBONERA PTO CORTES', 'EXTRUM-SAN PEDRO SULA', 10, NULL, 'GAOU7267685', '2 EJES 40', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 3000.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(76, 'MAERSK', '2026-08-18', '08:00:00', 'AGO-14-AGO-20', 'TRASLADO DE SICARGA DIRECTO A CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL- SAN PEDRO SULA', 10, 'ASTER', 'MRKU5625083', '2 EJES 40 TRA9214', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 1810.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(77, 'MAERSK', '2026-08-18', '08:00:00', 'AGO-14-AGO-20', 'ENTREGA DE VACIO Y CHASIS EN PUCAB', 'MAERKS HNPUCAB', 10, NULL, 'SEAC410207', '2 EJES 40 TRA9214', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 3000.00, 'facturado', 31, 'SE ENTREGO VACIO Y CHASIS EN PTO. CORTES', 6, '2026-08-22 08:00:14'),
-(78, 'MAERSK', '2026-08-14', '13:00:00', 'AGO-14-AGO-20', 'POSICIONAR VACIO EN GILDAN/CARIBEX SAN PEDRO SULA', 'GILDAN/CARIBEX-SAN PEDRO SULA', 10, '67011138282', 'SEKU6895648', '2 EJES 40', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(79, 'MAERSK', '2026-08-18', NULL, 'AGO-14-AGO-20', 'TRASLADO DE SICARGA AL CLIENTE DIRECTO A DESCARGAR', 'COMPANIA DE INVERSIONES MULTIPLES EBENEZE-SAN PEDRO SULA', 10, 'ASTER', 'FFAU7175195', '2 EJES 40', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, 'PILOTO PERDIO LA ORIGINAL', 6, '2026-08-22 08:00:14'),
-(80, 'MAERSK', '2026-08-19', NULL, 'AGO-14-AGO-20', 'TRASLADO DE SICARGA AL CLIENTE DIRECTO A DESCARGAR', 'INMOVILIARIA LA MUNDIAL, SAN PEDRO SULA', 10, 'ASTER', 'MRKU3060310', '2 EJES 40', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(81, 'MAERSK', '2026-08-19', NULL, 'AGO-14-AGO-20', 'ENTREGA DE VACIO Y CHASIS EN REINTER SPS', 'VLS', 10, NULL, 'MRSU9260880', 'SEAC454171', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(82, 'MAERSK', '2026-08-19', NULL, 'AGO-14-AGO-20', 'TRASLADO DE SICARGA AL CLIENTE DIRECTO A DESCARGAR', 'INMOVILIARIA LA MUNDIAL, SAN PEDRO SULA', 10, 'ASTER', 'TCKU7026292', '2 EJES 40', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 1810.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(83, 'MAERSK', '2026-08-18', '11:00:00', 'AGO-14-AGO-20', 'POSICIONAMIENTO DE VACIO EN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67011239288', 'MRSU7345952', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(84, 'MAERSK', '2026-08-18', NULL, 'AGO-14-AGO-20', 'RECOLECTA DE VACIO EN HONDUMARES PARA REINTER SAN PEDRO SULA', 'DISTRIBUCIONES UNIVERSALES SA DE CV- SAN PEDRO SULA', 10, 'ASTER', 'CAAU6914105', '2 EJES 40 TRA8992', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(85, 'MAERSK', '2026-08-18', NULL, 'AGO-14-AGO-20', 'TRASLADO DE SICARGA AL CLIENTE DIRECTO A DESCARGAR', 'INVERSIONES ALEJANDRA-SANPEDRO SULA', 10, 'ASTER', 'MRSU7683707', '2 EJES 40 TRC7434', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(86, 'MAERSK', '2026-08-19', NULL, 'AGO-14-AGO-20', 'POSICIONAMIENTO DE VACIO EN RIO NANCE', 'GILDAN HONDURAS PROPERTIES-RIO NACE', 10, NULL, 'CAAU9157725', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, 'RECOGIO VACIO EN PUCAB PRO. CORTES', 6, '2026-08-22 08:00:14'),
-(87, 'MAERSK', '2026-08-20', NULL, 'AGO-14-AGO-20', 'POSICIONAR VACIO EN PLANTA DEL CLIENTE RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67011345704', 'MRSU9710925', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(88, 'MAERSK', '2026-08-20', NULL, 'AGO-14-AGO-20', 'POSICIONAR VACIO EN PLANTA DEL CLIENTE ZIP SAN JOSE', 'GILDAN / CARBEX WORLDWIDE HONDURAS-SAN PEDRO SULA', 10, NULL, 'CAAU6914105', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(89, 'MAERSK', '2026-08-20', NULL, 'AGO-14-AGO-20', 'TRASLADO DE SICARGA AL CLIENTE DIRECTO A DESCARGAR', 'AGENCIA LA MUNDIAL SA DE CV.-SAN PEDRO SULA', 10, 'ASTER', 'TRHU7233169', '2 EJES 40 TRA8595', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 1810.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(90, 'MAERSK', '2026-08-20', NULL, 'AGO-14-AGO-20', 'TRASLADO DE SICARGA DIRECTO A CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL SA DE CV.-SAN PEDRO SULA', 10, 'ASTER', 'SUDU6574772', '2 EJES 40 TRA8826 SAC467180', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(91, 'MAERSK', '2026-08-20', NULL, 'AGO-14-AGO-20', 'ENTREGA DE VACIO Y CHASIS EN PUCAB', 'MAERKS HNPUCAB', 10, NULL, 'SEAC467180', NULL, 27, 'ORLANDO GUEVARA CHAVEZ', 'TCA8426', 3000.00, 'facturado', 31, NULL, 6, '2026-08-22 08:00:14'),
-(92, 'MAERSK', '2026-08-21', NULL, 'AGO-21-AGO-27', 'RECOLECTA DE VACIO PLANTA DE CLIENTE VACIO A REINTER', 'AGENCIA LA MUNDIAL S.A DE C.V.-SAN PEDRO SULA', 10, 'ASTER', 'TRHU7233169', '2 EJES 40 SEAC405709', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 1810.00, 'facturado', 31, NULL, 6, '2026-08-22 08:04:09'),
-(93, 'MAERSK', '2026-08-22', NULL, 'AGO-21-AGO-27', 'RECOGER VACIO EN SICARGA PARA REINTER', 'DIUNSA-SAN PEDRO SULA', 10, 'ASTER', 'MRSU4733466', '2 EJES 40 SEAC405709', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 1810.00, 'facturado', 31, NULL, 6, '2026-08-22 12:44:42'),
-(94, 'MAERSK', '2026-08-21', NULL, 'AGO-21-AGO-27', 'RECOLECTA VACIO PLANTA DEL CLIENTE VACIO A TRAMADE PTO.CORTES', 'AGENCIA LA MUNDIAL S.A DE C.V.-SAN PEDRO SULA', 10, 'ASTER', 'TCKU7026292', '2 EJES 40 TRC5197 SEAC407561', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, NULL, 6, '2026-08-24 14:41:45'),
-(95, 'MAERSK', '2026-08-21', NULL, 'AGO-21-AGO-27', 'RECOLECTA DE VACIO PLANTA DE CLIENTE VACIO A PUCAB CONCORDIA', 'AGENCIA LA MUCIAL S.A DE C.V. -SAN PEDRO SULA', 10, 'ASTER', 'MRKU3060310', '2 EJES 40 TRA8357 SEAC041151', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, NULL, 6, '2026-08-24 14:45:38'),
-(96, 'MAERSK', '2026-08-22', NULL, 'AGO-21-AGO-27', 'RECOLECTAR VACIO EN PTO.CORTES Y POSICIONAR VACIO EN PLANTA DEL CLIENTE RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, NULL, 'MRSU2423501', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, NULL, 6, '2026-08-24 14:46:27'),
-(97, 'MAERSK', '2026-08-24', NULL, 'AGO-21-AGO-27', 'POSICIONAR VACIO EN RIO NANCE', 'GILDAN CHOLTEX-RIO NANCE', 10, '67011417692', 'GAOU7138604', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, 'SOLO FIRMO EL MULERO', 6, '2026-08-25 07:55:49'),
-(98, 'MAERSK', '2026-08-25', NULL, 'AGO-21-AGO-27', 'TRASLADO DE HONDUMARES CARGADO DIRECTO AL CLIENTE A DESCARGAR VACIO A', 'INDUSTRIAS IMET S DE RL DE CV-SAN PEDRO SULA', 10, 'ASTER', 'GCXU5668382', '2 EJES 40 TRB3159 APM', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, NULL, 6, '2026-08-28 14:49:22'),
-(99, 'MAERSK', '2026-08-25', '00:00:00', 'AGO-21-AGO-27', 'RECOLECTA DE VACIO ENTREGAR EN REINTER SAN PEDRO SULA', 'AGENCIA LA MUNDIAL S.A DE C.V.-SAN PEDRO SULA', 10, 'ASTER', 'MRSU9161450', '2 EJES 40 SEAC035028', NULL, 'MANUEL AGUILAR', 'JDK8613', 1810.00, 'facturado', 31, NULL, 6, '2026-08-28 14:49:22'),
-(100, 'MAERSK', '2026-08-26', NULL, 'AGO-21-AGO-27', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO PARA POSICIONAMIENTO', 'GILDAN / CARBEX WORLDWIDE HONDURAS-SAN PEDRO SULA', 10, '67011447337', 'TRHU4584982', '2 EJES 40', NULL, 'MANUEL AGUILAR', 'JDK8613', 1810.00, 'facturado', 31, NULL, 6, '2026-08-28 14:49:22'),
-(101, 'MAERSK', '2026-08-25', '08:00:00', 'AGO-21-AGO-27', 'RECOLECTA DE VACIO EN SICARGA HACIA REINTER', 'DIUNSA-SAN PEDRO SULA', 10, 'ASTER', 'TCNU1825640', '2 EJES 40 SEAC454726', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 1810.00, 'facturado', 31, NULL, 6, '2026-08-28 14:49:22'),
-(102, 'MAERSK', '2026-08-25', '15:30:00', 'AGO-21-AGO-27', 'TRASLADO DE GRUPO LOGISTICO DIRECTO AL CLIENTE A DESCARGAR VACIO A ATLANTIDA EXPRES-SAN PEDRO SULA A PREDIO VLS-PTO. CORTES', 'ATLANTIDA EXPRES-SAN PEDRO SULA', 10, 'ASTER', 'MAEU9279383', '2 EJES 40 SEAC467521', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 1810.00, 'facturado', 31, NULL, 6, '2026-08-28 14:49:22'),
-(103, 'MAERSK', '2026-08-25', '15:30:00', 'AGO-21-AGO-27', 'ATLANTIDA EXPRES-SAN PEDRO SULA', 'ATLANTIDA EXPRES-SAN PEDRO SULA', 10, 'ASTER', 'SEAC467521', '2 EJES 40 SEAC467521', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 3000.00, 'facturado', 31, 'SE ENTREGAVACIO Y C', 6, '2026-08-28 14:49:22'),
-(104, 'MAERSK', '2026-08-25', NULL, 'AGO-21-AGO-27', 'RECOLECTA DE VACIO EN CENTRAL DE ABASTOS IMPORTADORA DE FRUTAS', 'IMPORTADORA DE FRUTAS DE HONDURAS-SAN PEDRO SULA', 10, 'ASTER', 'SUDU8164843', '2 EJES 40 APLZ446001', NULL, 'ORLANDO GUEVARA', 'TCA8426', 3000.00, 'facturado', 31, NULL, 6, '2026-08-28 14:49:22'),
-(105, 'MAERSK', '2026-08-26', '11:00:00', 'AGO-21-AGO-27', 'BOLETEAR CHASIS DE 40 DE 3 EJES EN PUCAB Y SUBIR IMPORTACION EN OPC A LAS', 'DIPORM-SAN PEDRO SULA', 10, '67011351720', 'MNBU3576462', '2 EJES 40 TRKH171280', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 3000.00, 'facturado', 31, NULL, 6, '2026-08-28 14:49:22'),
-(106, 'MAERSK', '2026-08-26', '13:00:00', 'AGO-21-AGO-27', 'VACIO DE VLS-REINTER SPS', 'KUEHNE+NAGEL / PLYCEM CONSTRUSISTEMAS HONDURAS SA DE CV', 10, '67011441448', 'MRSU2104119', '2 EJES 40', NULL, 'MANUEL AGUILAR', 'JDK8613', 1810.00, 'facturado', 31, NULL, 6, '2026-08-28 14:49:22'),
-(107, 'MAERSK', '2026-08-27', '13:00:00', 'AGO-21-AGO-27', 'BOLETEAR CHASIS DE 40 EN REINTER S.P.S. Y SUBIR VACIO PARA POSICIONAMIENTO', 'GILDAN CARIBEX WORLDWIDE HONDURAS', 10, '67011447341', 'MRSU6624675', '2 EJES 40', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, NULL, 6, '2026-08-28 14:49:22'),
-(108, 'MAERSK', '2026-08-28', '08:00:00', 'AGO-28-SEP-03', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y POSICIONAR VACIO EN PLANTA DEL CLIENTE', 'GILDAN MAYAN TEXTILES-RIO NANCE', 10, NULL, 'MRSU9161450', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, NULL, 6, '2026-09-01 11:28:22'),
-(109, 'MAERSK', '2026-08-28', '12:00:00', 'AGO-28-SEP-03', 'RECOLECTA DE VACIO DE ZIP VILLANUEVA A REINTER SAN PEDRO SULA', 'GILDAN ACTIVEWEAR VILLANUEVA S.A-VILLANUEVA', 10, 'ASTER', 'MRSU5415773', '2 EJES 40 SEAC850402', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 3000.00, 'facturado', 63, NULL, 6, '2026-09-01 11:29:27'),
-(110, 'MAERSK', '2026-08-29', '09:00:00', 'AGO-28-SEP-03', 'BOLETEAR CHASIS  DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER SPS', 'GILDAN/CARIBEX WORLDWIDE HONDURAS -SAN PEDRO SULA', 10, NULL, 'MRSU9433991', '2 EJES 40', 27, 'ORLANDO GUEVARA CHAVEZ', 'TCA8426', 1810.00, 'facturado', 63, NULL, 6, '2026-09-01 11:30:33'),
-(111, 'MAERSK', '2026-09-01', '08:00:00', 'AGO-28-SEP-03', 'BOLETEAR CHASIS DE 40 2 EJES EN REINTER SPS', 'MVP GROUP- SAN PEDRO SULA', 10, '67011525231', 'TCKU7138456', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 63, NULL, 6, '2026-09-01 13:02:20'),
-(112, 'MAERSK', '2026-09-01', '16:30:00', 'AGO-28-SEP-03', 'RECOLECTA DE VACIO EN PLANTA DEL CLIENTE HACIA PUCAB CONCORDIA', 'IMPORTACIONES EL MUNDO NUEVO-CHOLOMA', 10, 'ASTER', 'MRSU4316204', '2 EJES 40 SEAC047611', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, NULL, 6, '2026-09-02 13:01:08'),
-(113, 'MAERSK', '2026-09-02', NULL, 'AGO-28-SEP-03', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER SPS Y POSICIONAR VACIO', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67011579008', 'MRSU5415773', '2 EJES 40', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 3000.00, 'facturado', 63, NULL, 6, '2026-09-02 15:05:25'),
-(114, 'MAERSK', '2026-09-02', NULL, 'AGO-28-SEP-03', 'BOLETEAR CHASIS DE 40 E 2 EJES EN REINTER SPS Y POSICIONAR VACIO', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67011579009', 'MRSU2007736', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'TCA8426', 3000.00, 'facturado', 63, NULL, 6, '2026-09-04 10:06:07'),
-(115, 'MAERSK', '2026-09-02', '17:00:00', 'AGO-28-SEP-03', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR VACIO REINTER', 'INVERSIONES ALEJANDRA-SANPEDRO SULA', 10, 'ASTER', 'SEKU6965998', '2 EJES 40 TCFH142431', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 905.00, 'facturado', 63, 'MOVIMIENTO EN FALSO, CUANDO LLEGO LUIS OTRO PILOTO LO HABIA RETIRADO', 6, '2026-09-04 10:11:16'),
-(116, 'MAERSK', '2026-09-03', '10:00:00', 'AGO-28-SEP-03', 'BOLETEAR CHSIS DE 40 DE 2 EJES EN REINTER Y POSICIONAR VACIO EN RIO NANCE', 'GILDAN MAYAN TEXTILES-RIO NANCE', 10, NULL, 'MRSU9554273', '2 EJES 40', 27, 'ORLANDO GUEVARA CHAVEZ', 'TCA8426', 3000.00, 'facturado', 63, NULL, 6, '2026-09-04 10:15:23'),
-(117, 'MAERSK', '2026-09-03', '16:00:00', 'AGO-28-SEP-03', 'RECOGER EQUIPO DE PLANTA DE CLIENTE HACIA REINTER SPS', 'AGENCIA LA MUNDIAL S.A DE C.V.-SAN PEDRO SULA', 10, 'ASTER', 'MSKU1024002', '2 EJES 40 TCFH450018', 27, 'ORLANDO GUEVARA CHAVEZ', 'TCA8426', 1810.00, 'facturado', 63, NULL, 6, '2026-09-04 10:16:16'),
-(118, 'MAERSK', '2026-09-03', '08:00:00', 'AGO-28-SEP-03', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR', 'INVERSIONES MULTIPLES-SAN PEDRO SULA', 10, 'ASTER', 'MTSU9621586', '2 EJES 40 APMZ450815', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'TJDK8613', 1810.00, 'facturado', 63, NULL, 6, '2026-09-08 11:51:25'),
-(119, 'MAERSK', '2026-09-03', '08:00:00', 'AGO-28-SEP-03', 'TRASLADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR VACIO A PUCAB CONCORDIA', 'INVERSIONES MULTIPLES-SAN PEDRO SULA', 10, NULL, 'APMZ450815', '2 EJES 40 APMZ450815', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'TJDK8613', 3000.00, 'facturado', 63, 'SE ENTREGO VACIO Y CHASIS EN PUCAB PTO.COTES', 6, '2026-09-08 11:53:51'),
-(120, 'MAERSK', '2026-09-07', '08:00:00', 'SEP-04-SEP-10', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACO EN REINTER SAN PEDRO SULA', 'NEXT LEVEL EVERMORE MANUFACTURING SERVICES SA - CHOLOMA', 10, NULL, 'MRSU6313673', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'TJDK8613', 3000.00, 'facturado', 63, NULL, 6, '2026-09-08 11:56:14'),
-(121, 'MAERSK', '2026-09-07', '08:00:00', 'SEP-04-SEP-10', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACO EN REINTER SAN PEDRO SULA', 'NEXT LEVEL EVERMORE MANUFACTURING SERVICES SA - CHOLOMA', 10, NULL, 'MRSU4442429', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'JDM6604', 3000.00, 'facturado', 63, NULL, 6, '2026-09-08 12:00:58'),
-(122, 'MAERSK', '2026-09-07', '08:00:00', 'SEP-04-SEP-10', 'RETIRAR VACIO DE PLANTA DEL CLIENTE HACIA REINTER', 'AGENCIA LA MUNDIAL', 10, 'ASTER', 'MRSU3645720', '2 EJES 40  SEAC047288', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 1810.00, 'facturado', 63, NULL, 6, '2026-09-08 12:01:47'),
-(123, 'ALPLA', '2026-08-27', NULL, 'AGO-21-AGO-27', 'RESINA DOW, RESINA PROFAX, CAJA PARA TAPA, TARIMAS NUEVAS RESINA CB612-OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, NULL, NULL, NULL, 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 2128.00, 'facturado', 32, NULL, 6, '2026-09-08 12:50:52'),
-(124, 'MAERSK', '2026-09-08', '08:00:00', 'SEP-04-SEP-10', 'RECOLESCTA DE EQUIPO VACIO EN PLANTA DEL CLIENTE HACIA PREDIO REINTER BAJAR VACIO', 'AGENCIA LA MUNDIAL', 10, 'ASTER', 'MRSU5060086', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'TCB1850', 1810.00, 'facturado', 63, NULL, 6, '2026-09-09 10:47:03'),
-(125, 'MAERSK', '2026-09-09', '13:00:00', 'SEP-04-SEP-10', 'BOLETEAR CHASIS DE 40 2 EJES EN REINTER SPS Y PSOSICIONAR VACIO', 'GILDAN HONSURAS DISTRIBUTION CENTER (HDC)- RIO NANCE', 10, '67011680789', 'CAAU5942360', '2 EJES 40', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCA8426', 3000.00, 'facturado', 63, 'SE HIZO EL 8/9/2026- EN BOLETA ESTA EL TCB1850', 6, '2026-09-09 10:48:29'),
-(126, 'MAERSK', '2026-09-09', '13:00:00', 'SEP-04-SEP-10', 'BOLETEAR CHAIS DE 40 DE 2 EJES EN REINTER SPS Y POSICIONAR VACIO', 'GILDAN HONSURAS DISTRIBUTION CENTER (HDC)- RIO NANCE', 10, '67011680788', 'MRSU6789839', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, 'SE HIZO EL 8/9/2026- EN BOLETA ESTA EL TCB1850', 6, '2026-09-09 10:49:41'),
-(127, 'MAERSK', '2026-09-09', '08:00:00', 'SEP-04-SEP-10', 'BOLETEAR CHSIS DE 40 DE 2 EJES EN REINTER Y POSICIONAR VACIO ZIP SAN JOSE', 'GILDAN/CARIBEX WORLWIDE HONDURAS-SAN PEDRO SULA', 10, '67011681717', 'MRKU5922749', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 63, NULL, 6, '2026-09-09 17:10:53'),
-(129, 'MAERSK', '2026-09-09', '08:00:00', 'SEP-04-SEP-10', 'BOLETEAR CHASIS DE 40 DE EJES Y SUBIR VACIO EN REINTER Y POSICIONAR VACIO EN ZIP SAN JOSE', 'GILDAN/CARIBEX WORLDWIDE HONDURAS-SAN PEDRO SULA', 10, '67011681718', 'MRSU6108473', '2 EJES 40', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'JDK8613', 1810.00, 'facturado', 63, NULL, 6, '2026-09-09 17:14:25'),
-(130, 'MAERSK', '2026-09-09', '15:32:00', 'SEP-04-SEP-10', 'ENTREGAR VACIO Y CHSIS EN REINTER', 'MOLINEROS COMERCIAL S.A', 10, NULL, 'MRKU5537465', 'CHAS40 SEAC424623', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCA1850', 800.00, 'facturado', 63, 'PILOTO DE VASTAGO SE QUEDO CON LA ORIGINAL', 6, '2026-09-09 17:15:44'),
-(131, 'MAERSK', '2026-09-08', '16:00:00', 'SEP-04-SEP-10', 'RECOGER EQUIPO VACIO EN SICARGA HACIA REINTER SPS', 'VLS', 10, 'ASTER', 'CAAU7069250', 'CHAS40 SEAC402959', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 63, NULL, 6, '2026-09-09 17:17:09'),
-(132, 'MAERSK', '2026-09-11', '20:00:00', 'SEP-11-SEP-17', 'BOLETEAR CHISIS DE 40 DE 2 EJES EN REINTER SUBIR VACIO EN REINTER POSICIONAMIENTO', 'GILDAN MAYAN TEXTILES-RIO NANCE', 10, NULL, 'MRSU9195234', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, NULL, 6, '2026-09-11 13:06:45'),
-(133, 'ALPLA', '2026-09-10', NULL, NULL, 'RESINA DOW, RESINA PROFAX, CAJA PARA TAPA, TARIMAS NUEVAS RESINA CB612', 'OFIBODEGA CALPULES', 10, NULL, NULL, NULL, 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'TCA1850', 2128.00, 'facturado', 51, NULL, 6, '2026-09-11 13:31:23'),
-(134, 'MAERSK', '2026-09-11', '13:00:00', 'SEP-11-SEP-17', 'RECOLECTA DE VACIO DEL CLIENTE A REINTER SAN PEDRO SULA', 'AGENCIA LA MUNDIAL- SAN PEDRO SULA', 10, 'ASTER', 'TCKU6859782', '2 EJES 40 SEAC423527', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCA8426', 1810.00, 'facturado', 63, NULL, 6, '2026-09-17 07:44:20'),
-(135, 'MAERSK', '2026-09-12', '11:00:00', 'SEP-11-SEP-17', 'RECOGER VACIO DEL CLIENTE Y ENTREGARLO EN REINTER SAN PEDRO SULA', 'MOVESA-SAN PERO SULA', 10, 'ASTER', 'MRSU5045447', '2 EJES 40 MAEC531049', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, NULL, 6, '2026-09-17 07:45:26'),
-(136, 'MAERSK', '2026-09-12', '12:00:00', 'SEP-11-SEP-17', 'RECOGER VACIO DEL CLIENTE Y ENTREGARLO EN REINTER SAN PEDRO SULA', 'DIUNSA-SAN PEDRO SULA', 10, 'ASTER', 'SELU4067873', '2 EJES 40 MAEC7630055', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCA8426', 1810.00, 'facturado', 63, NULL, 6, '2026-09-17 07:46:28'),
-(137, 'MAERSK', '2026-09-16', NULL, 'SEP-11-SEP-17', 'RECOLECTA DE VACIO DE SICARGA DEL CLIENTE A REINTER SPS', 'DIUNSA-SAN PEDRO SULA', 10, 'ASTER', 'MRSU7480269', '2 EJES 40 SEAC465729', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, 'SE ENTERGO ENVASTAGO', 6, '2026-09-17 07:48:10'),
-(138, 'MAERSK', '2026-09-16', '10:00:00', 'SEP-11-SEP-17', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER SAN PEDRO SULA', 'GILDAN // CARBEX WORLDWIDE HONDURAS-SAN PEDRO SULA', 10, NULL, 'MRSU2810347', '2 EJES 40', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 1810.00, 'facturado', 63, NULL, 6, '2026-09-21 10:17:34'),
-(139, 'MAERSK', '2026-09-16', NULL, 'SEP-11-SEP-17', 'RECOGER VACIO EN CENTRAL DE ABASTOS DIRECTO A S&T#1', 'IMPORTADORA DE FRUTAS DE HONDURAS-SAN PEDRO SULA', 10, 'ASTER', 'MNBU4281548', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, NULL, 6, '2026-09-21 10:18:39'),
-(140, 'MAERSK', '2026-09-17', NULL, 'SEP-11-SEP-17', 'RECOGER EQUIPO VACIO EN PLANTA DEL CLIENTE HACIA REINTER SAP', 'HANES CHOLOMA ZIP VILLANUEVA', 10, NULL, 'CAAU8140733', '2 EJES 40 SEAC425299', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, 'DE ZIP VILLANUEVA A REINTER', 6, '2026-09-21 10:20:19'),
-(141, 'MAERSK', '2026-09-17', NULL, 'SEP-11-SEP-17', 'TRASLADO DE EQUIPO CARGADO DE SICARGA AL CLIENTE VACIO REINTER', 'INMOBILIARIA LA MUNDIAL-SAN PEDRO SULA', 10, 'ASTER', 'MRSU6191050', '2 EJES 40 SEAC463761', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, NULL, 6, '2026-09-21 10:21:23'),
-(142, 'MAERSK', '2026-09-18', NULL, 'SEP-18-SEP-24', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE DESCARGAR', 'ALMACEN PAJARO AZUL-SAN PEDRO SULA', 10, 'ASTER', 'GCXU6239422', '2 EJES 40 SEAC461973', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 63, 'NO SE MOVIO EL CONTENEDOR POR PROBLEMAS DE DOCUMENTACION ADUANA', 6, '2026-09-21 10:22:24'),
-(143, 'MAERSK', '2026-09-19', '08:00:00', 'SEP-18-SEP-24', 'RECOLECTA DE VACIO DE SICARGA A REINTER', 'DIUNSA-SAN PEDRO SULA', 10, 'ASTER', 'MRSU5457824', '2 EJES 40 NOLZ410341', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, 'SE FINALIZO EL DIA 21/9/26', 6, '2026-09-21 10:25:59'),
-(144, 'MAERSK', '2026-09-21', '08:00:00', 'SEP-18-SEP-24', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER DIRECTO A CARGAR', 'GILDAN MAYAN TEXTILES-RIO NANCE', 10, NULL, 'MRSU7382278', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, NULL, 6, '2026-09-21 17:44:47'),
-(145, 'MAERSK', '2026-09-23', NULL, 'SEP-18-SEP-24', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE DESCARGAR', 'INVERSIONES MULTIPLES-SAN PEDRO SULA', 10, 'ASTER', 'MRSU3644702', '2 EJES 40 SEAC410047', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 63, NULL, 6, '2026-09-23 15:13:34'),
-(146, 'MAERSK', '2026-09-22', '08:00:00', 'SEP-18-SEP-24', 'TRASLADO DE EQUIPO CARGADO DIRECTO AL CLIENTE A DESCARGAR', 'ALMACEN PAJARO AZUL-SAN PEDRO SULA', 10, 'ASTER', 'GCXU6239422', '2 EJES 40 SEAC461973', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, NULL, 6, '2026-09-23 15:15:38'),
-(147, 'MAERSK', '2026-09-23', NULL, 'SEP-18-SEP-24', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN RINTER Y SUBIR VACIO A CARGAR', 'GILDAN MAYA TEXTILES- RIO NANCE', 10, NULL, 'MIEU3908227', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'JDM6604', 3000.00, 'facturado', 63, NULL, 8, '2026-09-24 15:37:52'),
-(148, 'MAERSK', '2026-09-24', '08:00:00', 'SEP-18-SEP-24', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN PUCAB Y SUBIR VACIO A POSICIONAR', 'GILDAN MAYAN TEXTILES-RIO NANCE', 10, NULL, 'MIEU3201595', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, NULL, 8, '2026-09-25 09:17:36'),
-(149, 'MAERSK', '2026-09-24', NULL, 'SEP-18-SEP-24', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO A POSICIONAR', 'GILDAN / CARIBEX WORLDWIDE HONDURAS', 10, NULL, 'MRSU8987160', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, NULL, 8, '2026-09-25 09:25:12'),
-(150, 'MAERSK', '2026-09-23', '08:00:00', 'SEP-18-SEP-24', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR', 'INVERSIONES MULTIPLES SAN PEDRO SULA', 10, 'ASTER', 'MRKU4734768', '2 EJES 40 TCFHRC4643', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, NULL, 8, '2026-09-25 09:33:59'),
-(151, 'MAERSK', '2026-09-23', '08:00:00', 'SEP-18-SEP-24', 'VACIO A PUCAB#2 PUERTO CORTES', 'INVERSIONES MULTIPLES SAN PEDRO SULA', 10, 'ASTER', 'TCFHRC4643', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'JDM6604', 3000.00, 'facturado', 63, NULL, 8, '2026-09-25 09:36:44'),
-(152, 'MAERSK', '2026-10-05', '12:00:00', 'OCT-02-OCT-08', 'RECOGER EQUIPO VACIO DE PLANTA DE CLIENTE Y ENTREGAR VACIO EN PUCAB CONCORDIA CHASIS A PUCAB', 'MOVESA- SAN PEDRO SULA', 10, 'ASTER', 'MRKU4979288', '2 EJES 40 SEAC454413', 30, 'BIENVENIDO MONCADA', 'TCB5555', 3000.00, 'anulado', NULL, NULL, 8, '2026-09-25 09:41:06'),
-(153, 'MAERSK', '2026-09-22', '08:00:00', 'SEP-18-SEP-24', 'TRASLADO DE EQUIPO CARGADO DIRECTO AL CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL SAN PEDRO SULA', 10, 'ASTER', 'SEAC467450', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, NULL, 8, '2026-09-25 09:46:43'),
-(154, 'MAERSK', '2026-09-22', NULL, 'SEP-18-SEP-24', 'TRASLADO DE EQUIPO CARGADO DIRECTO AL CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL SAN PEDRO SULA', 10, 'ASTER', 'MRKU3818550', '2 EJES 40 SEAC467450', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 63, NULL, 8, '2026-09-25 09:54:37'),
-(155, 'MAERSK', '2026-09-25', '13:00:00', 'SEP-25-OCT-01', 'BOLETEAR CHASIS DE 40 E 2 EJES EN PUCAB Y SUBIR VACIO A POSICIONAR', 'GILDAN//CARIBEX WORLDWIDE HONDURAS', 10, '67012057031', 'CAAU769050', '2 EJES 40 SEAC049493', 30, 'BIENVENIDO MONCADA', 'JDK8613', 1810.00, 'facturado', 63, NULL, 8, '2026-09-25 16:09:37'),
-(156, 'MAERSK', '2026-09-25', '08:00:00', 'SEP-25-OCT-01', 'TRASLADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL SA DE CV', 10, 'ASTER', 'MRKU3566947', '2 EJES 40 SEAC049493', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, NULL, 8, '2026-09-28 09:15:16'),
-(157, 'MAERSK', '2026-09-25', '08:00:00', 'SEP-25-OCT-01', 'TRASLADO DE SICARGA DIRECTO AL CLIENTE DECARRGAR', 'AGENCIA LA MUNDIAL SA DE CV', 10, 'ASTER', 'SEAC049493', '2 EJES 40 SEAC049493', 30, 'BIENVENIDO MONCADA', 'JDM6604', 3000.00, 'facturado', 63, 'VACIO A  S&T#2 TRAMADE', 8, '2026-09-28 09:28:20'),
-(158, 'MAERSK', '2026-09-26', '08:00:00', 'SEP-25-OCT-01', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN PUCAB Y SUBIR VACIO PARA POSICIONAR', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC)', 10, NULL, 'MRSU8866908', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, 'VACIO S&T#2 TRAMADE', 8, '2026-09-28 09:40:42'),
-(159, 'MAERSK', '2026-09-29', '10:00:00', 'SEP-25-OCT-01', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO PARA POSICIONAR', 'GILDAN//CARIBEX WORLDWIDE HONDURAS', 10, '67012130987', 'MRSU7274015', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, NULL, 8, '2026-09-30 08:19:40'),
-(160, 'MAERSK', '2026-09-30', '08:00:00', 'SEP-25-OCT-01', 'TRASLADO DE EQUIPO CARGADO DE SICARGA AL CLIENTE', 'AGENCIA LA MUNDIAL S.A DE C.V', 10, 'ASTER', 'MRSU6548683', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'TCA5555', 1810.00, 'facturado', 63, NULL, 8, '2026-10-02 09:25:28'),
-(161, 'MAERSK', '2026-10-01', '08:00:00', 'SEP-25-OCT-01', 'RECOGER VACIO EN AGENCIA LA MUNDAL', 'AGENCIA LA MUNDIAL S.A DE C.V', 10, 'ASTER', 'MRSU6011987', '2 EJES 40 MAEC 505897', 30, 'BIENVENIDO MONCADA', 'TCA5555', 1810.00, 'pendiente', NULL, NULL, 8, '2026-10-02 09:27:44'),
-(162, 'MAERSK', '2026-10-01', '09:30:00', 'SEP-25-OCT-01', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE VACIO SE ENTREGA EN REINTER SAN PEDRO SULA', 'INDUSTRIAS IMET S DE R.L DE C.V', 10, 'ASTER', 'GAOU7194038', '2 EJES 40 SEAC047480', 30, 'BIENVENIDO MONCADA', 'TCB5555', 1810.00, 'pendiente', NULL, NULL, 8, '2026-10-03 08:23:02'),
-(163, 'MAERSK', '2026-10-02', '08:00:00', 'OCT-02-OCT-08', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER Y SUBIR VACIO POSICIONAR EN RIO NANCE', 'GILDAN CHOLTEX - RIO NANCE', 10, '67012207540', 'CAAU8200154', '2 EJES 20', 30, 'BIENVENIDO MONCADA', 'TCB5555', 3000.00, 'pendiente', NULL, NULL, 8, '2026-10-03 08:28:34'),
-(164, 'MAERSK', '2026-10-02', '03:00:00', 'OCT-02-OCT-08', 'RECOGER EQUIPO VACIO HACIA REINTER', 'INDUSTRIAS TIARA', 10, 'ASTER', 'MRSU8819681', '2 EJES 40 TCFH450021', 30, 'BIENVENIDO MONCADA', 'TCB5555', 1810.00, 'pendiente', NULL, NULL, 8, '2026-10-05 09:58:03'),
-(165, 'MAERSK', '2026-10-05', '08:00:00', 'OCT-02-OCT-08', 'BOLETAER CHASIS DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER', 'ZIP VILLANUEVA', 10, '67012184990', 'MRSU7394514', '2 EJES 20', 30, 'BIENVENIDO MONCADA', 'TCB5555', 3000.00, 'pendiente', NULL, NULL, 8, '2026-10-05 11:59:23'),
-(166, 'MAERSK', '2026-10-05', '12:00:00', 'OCT-02-OCT-08', 'RECOGER EQUIPO VACIO EN PLANTA DEL CLIENTE Y ENTREGAR VACIO EN PUCAB CONCORDIA CHASIS A PUCAB', 'MOVESA', 10, 'ASTER', 'MRKU4979288', '2 EJES 40 SEAC454413', 30, 'BIENVENIDO MONCADA', 'TCB5555', 3000.00, 'pendiente', NULL, NULL, 8, '2026-10-07 08:56:53'),
-(167, 'MAERSK', '2026-09-04', NULL, 'AGO-28-SEP-03', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER Y POSICIONAR EN GILDAN RIO NANCE', 'GILDAN MAYAN TEXTILES RIO NANCE', 10, NULL, 'MRSU6975469', NULL, 27, 'ORLANDO GUEVARA CHAVEZ', 'TCA8426', 3000.00, 'facturado', 63, NULL, 8, '2026-10-07 10:44:10'),
-(168, 'MAERSK', '2026-10-06', '08:00:00', 'OCT-02-OCT-08', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO A DESCARGAR AL CLIENTE LUEGO VACIO  REINTER', 'AGENCIA LA MUNDIAL S.A DE C.V', 10, 'ASTER', 'TCKU6520865', 'APLZ133061', 30, 'BIENVENIDO MONCADA', 'TCB5555', 1810.00, 'pendiente', NULL, NULL, 8, '2026-10-13 10:25:03'),
-(169, 'MAERSK', '2026-10-13', NULL, 'OCT-09-OCT-15', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO LUEGO POSICIONAR EN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67012438630', 'CAJU5233968', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'pendiente', NULL, NULL, 8, '2026-10-14 08:39:52'),
-(170, 'MAERSK', '2026-10-14', '12:00:00', 'OCT-09-OCT-15', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER Y POSICIONR EN GILDAN VILLANUEVA', 'ZIP VILLANUEVA', 10, NULL, 'GAOU7779207', '2 EJES 40', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'pendiente', NULL, NULL, 8, '2026-10-14 16:59:02'),
-(171, 'MAERSK', '2026-10-17', '12:00:00', 'OCT-16-OCT-22', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO PARA POSICIONAR EN RIO NANCE', 'GILDAN MAYAN TEXTILES - RIO NANCE', 10, NULL, 'MRSU7938557', '2 EJES 40', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'pendiente', NULL, NULL, 8, '2026-10-17 11:58:10'),
-(172, 'MAERSK', '2026-10-16', '08:00:00', 'OCT-16-OCT-22', 'TRASLADO DE EQUIPO CARGADO DE PREDIO FISCAL DE GRUPO LOGISTICO DIRECTO A DESCARGAR  AL CLIENTE  VACIO S&T PUERTO CORTES', 'DAYIN MARTINEZ', 10, 'ASTER', 'MSKU4654767', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'TCB5555', 4810.00, 'pendiente', NULL, NULL, 8, '2026-10-19 14:16:39'),
-(173, 'MAERSK', '2026-10-20', '08:00:00', '19-OCT / 24-OCT', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGA VACIO A REINTER', 'AGENCIA LA MUNDIAL SA DE CV-SAN PEDRO SULA', 10, 'ASTER', 'MRKU3430863', '2 EJES 40 / TRB1878', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 4810.00, 'pendiente', NULL, 'SE REALIZO MOVIMIENTO 1 EN SPS Y MOVIMIENTO 2 IR A PUCAB PUERTO CORTES DE DEJAR CONTENEDOR Y CHASIS', 9, '2026-10-23 16:37:17'),
-(174, 'MAERSK', '2026-10-23', '18:00:00', '19-OCT / 24-OCT', 'TRASLADO DE EQUIPO CARGADO DEL PREDIO FISCAL GRUPO LOGISITICO ANTIGUO PREDIO DE BTD. DIRECTO AL CLIENTE A DESCARGAR VACIO REINTER', 'ASOCIACION LA PERLA-EL PROGRESO', 10, 'ASTER', 'TCKU7625520', '2 EJES / TRA9735', 35, 'JUAN RENEE CASTILLO FERNANDEZ', 'JDK8613', 3000.00, 'pendiente', NULL, NULL, 9, '2026-10-23 16:44:08');
-INSERT INTO `movimientos` (`id_movimiento`, `tipo`, `fecha`, `hora`, `periodo`, `flete`, `destino`, `cliente_id`, `ot`, `contenedor`, `chasis`, `motorista_id`, `motorista`, `placa`, `tarifa`, `estado`, `factura_id`, `observacion`, `usuario_id`, `fecha_creacion`) VALUES
-(175, 'MAERSK', '2026-10-23', '08:00:00', '19-OCT / 24-OCT', 'TRASLADO DE EQUIPO CARGADO DE PREDIO FISCAL ZOFRACO, DIRECTO AL CLIENTE A DESCARGAR VACIO A PUCAB CONCORDIA CHASIS A PUCAB 1', 'IMPORTACIONES EL MUNDO NUEVO-CHOLOMA', 10, 'ASTER', 'MRSU8140617', '2 EJES / TRC7407', 35, 'JUAN RENEE CASTILLO FERNANDEZ', 'JDK8613', 4810.00, 'pendiente', NULL, 'MOVIMIENTO 1 DE ZOFRACO SPS A IMPORTACIONES EL MUNDO NUEVO CHOLOMA , MOVIMIENTO 2 DE CHOLOMA A PUCAB PUERTO CORTES ENTREGAR CONTENEDOR Y CHASIS', 9, '2026-10-23 17:06:01'),
-(176, 'MAERSK', '2026-10-23', '07:00:00', '19-OCT / 24-OCT', 'TRASLADO DE EQUIPO CARGADO DE SICARGO DIRECTO AL CLIENTE A DESCARGAR, LUEGO VACIO A REINTER', 'AGENCIA LA MUNDIAL SA DE CV-SAN PEDRO SULA', 10, 'ASTER', 'MIEU3540006', '2 EJES / TRA8212', 35, 'JUAN RENEE CASTILLO FERNANDEZ', 'TCB1850', 1810.00, 'pendiente', NULL, 'SE TRASLADO EQUIPO CARGADO DE SICARGO DIRECTO AL CLIENTE PERO SE DEJO COLOCADO EN ANDEN YA QUE NO LO DESCARGARON SE NOTIFICO AL VASTAGO Y DIJERON SE DEJARA EN EL CLIENTE FINALIZANDO EL VIAJE.', 9, '2026-10-24 08:22:06'),
-(177, 'MAERSK', '2026-10-22', '16:00:00', '19-OCT / 24-OCT', 'RECOGER EQUIPO VACIO DE LA PLANTA DEL CLIENTE Y ENTREGAR EN REINTER SAN PEDRO SULA', 'AGENCIA LA MUNDIAL - SAN PEDRO SULA', 10, 'ASTER', 'MRSU3150839', '2 EJES / TRC4014', 30, 'BIENVENIDO MONCADA', 'TCA8426', 3000.00, 'pendiente', NULL, 'MOVIMIENTO 1 SE RECOGIO UNIDAD VACIA EN CLIENTE PARA REINTER QUE NO LO ACEPTO POR MAL ESTADO FISICO, MOVIMIENTO 2 DE REINTER A PUCAB CONCORDIA Y PUCAB 1.', 9, '2026-10-24 10:12:09'),
-(178, 'MAERSK', '2026-10-23', '11:00:00', '19-OCT / 24-OCT', 'TRASLADO DE EQUIPO CARGADO DE ZOFRACO DIRECTO AL CLIENTE A DESCARGAR, LUEGO VACIO A PUCAB CONCORDIA CHASIS PUCAB 1', 'AMERICAN INTERNACIONAL TRADING S.A', 10, 'ASTER', 'MRSU5859628', '2 EJES / TRA7985', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCA8426', 4810.00, 'pendiente', NULL, 'MOVIMIENTO 1 TRASLADO DE EQUIPO CARGADO DE ZOFRACO DIRECTO AL CLIENTE, MOVIMIENTO 2 LUEGO VACIO A PUERTO CORTES ENTREGAR CONTENER Y CHASIS A PUCAB CONCORDIA Y PUCAB 1.', 9, '2026-10-24 10:24:59'),
-(179, 'MAERSK', '2026-10-22', '08:00:00', '19-OCT/ 24-OCT', 'TRASLADO DE EQUIPO CARGADO DE SICARGO DIRECTO AL CLIENTE A DESCARGAR LUEGO VACIO REINTE', 'AGENCIA LA MUNDIAL-SAN PEDRO SULA', 10, 'ASTER', 'MRSU3150839', '2 EJES / TRC4014', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 1810.00, 'pendiente', NULL, NULL, 9, '2026-10-24 11:58:07'),
-(180, 'MAERSK', '2026-10-20', '08:00:00', 'OCT-16-OCT-22', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR VACIO A REINTER', 'AGENCIAL LA MUNDIAL S.A DE C.V', 10, 'ASTER', 'GAOU7481064', '2 EJES 40 TCFHRC4657', 30, 'BIENVENIDO MONCADA', 'TCA8426', 1810.00, 'pendiente', NULL, NULL, 8, '2026-10-24 12:05:23'),
-(181, 'MAERSK', '2026-10-21', '08:00:00', 'OCT-16-OCT-22', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO Y POSICIONAR EN ZIP SAN JOSE GILDAN CARIBEX', 'GILDAN CARIBEX WORLDWIDE HONDURAS', 10, '67012590482', 'CAAU7592493', '2 EJES 40 TCFH400376', 30, 'BIENVENIDO MONCADA', 'TCA8426', 1810.00, 'pendiente', NULL, NULL, 8, '2026-10-24 12:09:31'),
-(182, 'MAERSK', '2026-10-26', '10:00:00', '26 OCT- 31-OCT', 'BOLETEAR CHASIS DE 40 DE 3 EJES EN REINTER SAN PEDRO SULA Y SUBIR VACIO PARA POCISIONAR EN PLANTA DEL CLIENTE.', 'NEXT LEVEL/ EVERMORE MANUFACTURING SERVICES SA', 10, '67012642142', 'MRSU6299997', '3 EJES 40 / TRC7322', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'pendiente', NULL, 'EL DIA SABADO SE REALIZA EL RETIRO DEL CHASIS EN REINTER Y RETORNA AL PREDIO VAMER, LUNES 26-OCT SUBE EL CHASIS A MAQUILA EN ZOLI HONDURAS, CHOLOMA.', 9, '2026-10-26 09:59:45'),
-(183, 'MAERSK', '2026-10-24', '10:00:00', '19-OCT 24-OCT', 'BOLETAER CHASIS DE 40 DE 3 EJES EN PUCAB PARA SUBIR EQUIPO CARGADO EN OPC A LAS 2:00PM DURECTO AL CLIENTE A DESCARGAR.', 'PRODUCTO IMPORTADOS AMERICANOS SA', 10, '67012595441', 'MRKU0946183', '3 EJES 40 TRC7868', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 3000.00, 'pendiente', NULL, 'BOLETEAR CHASIS DE 40 DE 3 EJES EN VASTAGO PARA PUCAB 1 Y CONTENEDOR EN PUCAB CONCORDIA.', 9, '2026-10-26 11:50:34'),
-(184, 'MAERSK', '2026-10-27', '12:00:00', '26-OCT 31-OCT', 'RECOGER EQUIPO VACIO DE PLANTA DEL CLIENTE Y BAJAR VACIO EN PUCAB CONCORDIA PUERTO CORTES, CHASIS A PUCAB 1', 'ASTRO CARTON HONDURAS SAN PEDRO SULA', 10, 'ASTER', 'MRKU5634249', '2 EJES 40 TRA8831', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 3000.00, 'pendiente', NULL, NULL, 9, '2026-10-28 16:10:33'),
-(185, 'MAERSK', '2026-10-27', '10:00:00', '26-OCT 31-OCT', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER SAN PEDRO SULA Y SUBIR VACIO PARA POSICIONAR EN PLANTA DEL CLIENTE, GILDAN VILLANUEVA.', 'GILDAN VILLANUEVA-VILLANUEVA CORTES', 10, NULL, 'MRSU2373530', '2 EJES 40', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 3000.00, 'pendiente', NULL, NULL, 9, '2026-10-28 16:15:21'),
-(186, 'MAERSK', '2026-10-27', '10:00:00', '26-OCT 31-OCT', 'BOLETAER CHASIS DE 40 DE 2 EJES EN REINTER SAN PEDRO SULA Y SUBIR VACIO', 'GILDAN HONDURAS PROPERTIES-RIO NANCE', 10, NULL, 'MIEU3539284', '2 EJES 40', 37, 'VICTOR MANUEL VIERA VAN GELDREN', 'JDK8613', 3000.00, 'pendiente', NULL, 'ENTREGA DE LA UNIDAD VACIA EN GILDAN VILLANUEVA.', 9, '2026-10-28 16:21:15'),
-(187, 'MAERSK', '2026-10-27', '08:00:00', '26-OCT 31-OCT', 'RECOGER EQUIPO VACIO DE PLANTA DEL CLIENTE Y BAJAR VACIO EN PUCAB CONCORDIA PUERTO CORTES, CHASIS A PUCAB 1', 'EMPIRE OF HONDURAS-SAN PEDRO SULA', 10, 'ASTER', 'HASU4355469', '2 EJES 40 TRC7273', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'pendiente', NULL, NULL, 9, '2026-10-28 16:30:34'),
-(188, 'MAERSK', '2026-10-28', '08:00:00', '26-OCT 31-OCT', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER SAN PEDRO SULA Y SUBIR VACIO POSICIONAR EN ZIP SAN JOSE', 'GILDAN//CARIBEX WORLDWIDE HONDURAS-ZIP SAN JOSE', 10, '67012707162', 'TCKU7429702', '2 EJES 40 TRA8812', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 1810.00, 'pendiente', NULL, NULL, 9, '2026-10-28 16:34:50'),
-(189, 'MAERSK', '2026-10-28', '07:00:00', '26-OCT 31-OCT', 'RECOGER VACIO EN ZIP VILLANUEVA HANES DIRECTO A REINTER SAN PEDRO SULA', 'HANES CHOLOMA ZIP VILLANUEVA EDIFICIO 14.2', 10, 'ASTER', 'MRSU9290993', '2 EJES 40 TRB1619', 37, 'VICTOR MANUEL VIERA VAN GELDREN', 'JDK8613', 3000.00, 'pendiente', NULL, '**RECOGER EQUIPO VACIO DEL CLIENTE A PREDIO DE REINTER SAP.', 9, '2026-10-28 16:40:33'),
-(190, 'MAERSK', '2026-10-28', '13:00:00', '26-OCT 31-OCT', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER LUEGO POSICIONAR VACIO EN RIO NANCE.', 'GILDAN MAYAN TEXTILES-RIO NANCE', 10, '67012753693', 'MRSU2035701', '2EJES 40 TRA8947', 37, 'VICTOR MANUEL VIERA VAN GELDREN', 'JDK8613', 3000.00, 'pendiente', NULL, NULL, 9, '2026-10-29 10:06:04'),
-(191, 'MAERSK', '2026-11-02', '12:00:00', '01-NOV 07-NOV', 'RECOGER EQUIPO VACIO EN SICARGA Y ENTREGAR VACIO EN REINTER', 'DIUNSA-SAN PEDRO SULA', 10, 'ASTER', 'GAOU7483576', '2 EJES 40 TRC3537', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 1810.00, 'pendiente', NULL, NULL, 9, '2026-11-02 16:11:14'),
-(192, 'MAERSK', '2026-11-03', NULL, '01-NOV 07-NOV', 'BOLEATEAR CHASISDE 20 DE 2 EJES Y SUBIR VACIO EM REINTER DIRECTO A CARGAR AL CLIENTE, LUEGO OPC PUERTO CORTES.', 'MVP GROUP-SAN PEDRO SULA', 10, '67012805966', 'MRSU3636902', '2 EJES 20', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 1810.00, 'pendiente', NULL, 'LEVANTAR CONTENEDOR EN REINTER PARA PREDIO VASTAGO.', 9, '2026-11-03 15:20:36'),
-(193, 'MAERSK', '2026-11-03', '08:00:00', '01-NOV 07-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR LUEGO VACIO A REINTER', 'INVERSIONES MULTIPLES-SAN PEDRO SULA', 10, 'ASTER', 'MRSU6143978', '2 EJES 40 TRB2693', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 1810.00, 'pendiente', NULL, NULL, 9, '2026-11-04 08:17:15'),
-(194, 'MAERSK', '2026-11-04', '08:00:00', '01 NOV 07 NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER SAP POSICIONAR VACIO EN ZIP SAN JOSE', 'GILDAN//CARIBEX WORLDWIDE HONDURAS', 10, NULL, 'MIEU3549533', '2 EJES 20 TRA8829', 25, 'RUBEN DARIO RODRIGUEZ AMAYA', 'TCB5555', 1810.00, 'pendiente', NULL, NULL, 9, '2026-11-04 08:28:14'),
-(195, 'MAERSK', '2026-11-04', '08:00:00', '01 NOV 7-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGADO DIRECTO AL CLIENTE A DESCARGAR LUEGO VACIO A PUCAB CONCORDIA CHASIS PUCAB 1', 'INVERSIONES MULTIPLES-SAN PEDRO SULA', 10, 'ASTER', 'HASU4905101', '2 EJES 40 TRC3780', 25, 'RUBEN DARIO RODRIGUEZ AMAYA', 'TCB5555', 4810.00, 'pendiente', NULL, NULL, 9, '2026-11-05 11:15:03'),
-(196, 'MAERSK', '2026-11-04', '08:00:00', '01 NOV 7 NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGO DIRECTO AL CLIENTE A DESCARGAR VACIO A REINTER', 'INMOBILIARIA LA MUNDIAL-SAN PEDRO SULA', 10, 'ASTER', 'CAAU5392644', '2 EJES 40 TRA8359', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TVB1850', 1810.00, 'pendiente', NULL, NULL, 9, '2026-11-05 11:18:45'),
-(197, 'MAERSK', '2026-11-04', '08:00:00', '01-NOV 07-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGO DIRECTO AL CLIENTE A DESCARGAR VACIO A REINTER', 'AGENCIA LA MUNDIAL SA DE CV-SAN PEDRO SULA', 10, 'ASTER', 'CAAU7595804', '2EJES 40 TRA9375', 34, 'EDUARDO FALCONERY POLANCO PERELLO', 'JDK8613', 1810.00, 'pendiente', NULL, 'CONDUCTOR ALEX URBINA', 9, '2026-11-05 11:24:02');
+INSERT INTO `movimientos` (`id_movimiento`, `tipo`, `fecha`, `hora`, `periodo`, `flete`, `destino`, `cliente_id`, `ot`, `contenedor`, `chasis`, `motorista_id`, `motorista`, `placa`, `tarifa`, `estado`, `factura_id`, `observacion`, `grupo_id`, `flete_num`, `usuario_id`, `fecha_creacion`) VALUES
+(1, 'MAERSK', '2026-06-16', '12:00:00', 'JUN-16-JUN-21', 'TRASLADO DE SICARGA DIRECTO  A CLIENTE A DESCARGAR', 'INVERSIONES MULTIPLES S.A. SAN PEDRO SULA', 10, 'ASTER', 'MRSU4668993', '2 EJES-40', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 1810.00, 'facturado', 9, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(2, 'MAERSK', '2026-06-16', '12:00:00', 'JUN-16-JUN-21', 'SUBIR VACION EN REINTER SAN PEDRO SULA Y POSICIONAR EN GILDAN RIO NANCE', 'GILDAN HONDURAS DITRIBUTION CENTER (HDC) RIO NANCE', 10, '-', 'MRSU8841725', '2 EJES-40', NULL, 'VELENTIN MEJIA GOMEZ', 'TCB1850', 3000.00, 'facturado', 9, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(3, 'MAERSK', '2026-06-17', '04:00:00', 'JUN-16-JUN-21', 'SUBIR VACIO EN REINTER POSICIONAR VACIO EN RIO NANCE', 'GILDAN HONDURAS PROPERIES, RIO NANCE', 10, '90114356', 'TRHU5234886', '2 EJES-40', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 3000.00, 'facturado', 9, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(4, 'MAERSK', '2026-06-18', '01:00:00', 'JUN-16-JUN-21', 'BOLETEAR CHASIS DE 40 EN PREDIO REINTER', 'GILDAN/CARIBEX, ZIP SAN JOSE ', 10, '-', 'MRSU6972330', '2 EJES-40-TRA8596', NULL, 'RUBEN DARIO RODRIGUEZ AMAYA', 'JAS1458', 1810.00, 'facturado', 9, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(5, 'MAERSK', '2026-06-19', '12:00:00', 'JUN-16-JUN-21', 'TRASLADO DE SICARGA DIRECTO  A CLIENTE A DESCARGAR', 'INMOVILIARIA LA MUNDIAL, SAN PEDRO SULA', 10, 'ASTER', 'MRSU9255734', '2 EJES-40-TRC6294', NULL, 'RUBEN DARIO RODRIGUEZ AMAYA', 'JAS1458', 1810.00, 'facturado', 9, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(6, 'MAERSK', '2026-06-20', '12:00:00', 'JUN-16-JUN-21', 'TRASLADO DE SICARGA DIRECTO  A CLIENTE A DESCARGAR', 'INMOVILIARIA LA MUNDIAL, SAN PEDRO SULA', 10, 'ASTER', 'MRKU4724456', '2 EJES-40-TRA9439', NULL, 'RUBEN DARIO RODRIGUEZ AMAYA', 'JAS1458', 905.00, 'facturado', 9, 'MOVIMIENTO EN FALSO', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(7, 'MAERSK', '2026-06-20', '12:45:00', 'JUN-16-JUN-21', 'TRASLADO DE SICARGA DIRECTO  A CLIENTE A DESCARGAR', 'INMOVILIARIA LA MUNDIAL, SAN PEDRO SULA', 10, 'ASTER', 'MRKU4724456', '2 EJES-40', NULL, 'RUBEN DARIO RODRIGUEZ AMAYA', 'JAS1458', 1810.00, 'facturado', 9, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(8, 'MAERSK', '2026-06-22', '08:00:00', 'JUN-22-JUN-25', 'SUBIR VACIO EN REINTER SAN PEDRO SULA  POSICIONAR EN PLANTA DEL CLIENTE', 'NET LEVEL MANUFACTURING SERVICES S.A. -CHOLOMA', 10, '-', 'UETU784618-4', '2 EJES-40', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 3000.00, 'facturado', 12, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(9, 'MAERSK', '2026-06-22', '02:00:00', 'JUN-22-JUN-25', 'POSICIONAMIENTO DE VACIO EN RIO NANCE', 'GILDAN DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67010303545', 'MRSU7757754', '2 EJES-40', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 3000.00, 'facturado', 12, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(10, 'MAERSK', '2026-06-22', '01:00:00', 'JUN-22-JUN-25', 'SUBIR VACIO EN PREDIO REINTER S.P.S. COLOCAR VACIO CLIENTE', 'GILDAN/CARIBEX, ZIP SAN JOSE SAN PEDRO SULA', 10, '-', 'MRSU9011281', '2 EJES-40', NULL, 'RUBEN DARIO RODRIGUEZ AMAYA', 'JAS1458', 1810.00, 'facturado', 12, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(11, 'MAERSK', '2026-06-24', '08:00:00', 'JUN-22-JUN-25', 'BOLETAER CHASIS DE 40 EN REINTER S.P.S. Y POSICIONARSE VACIO-RIO NANCE', 'GILDAN HODURAS PROPERTIES -RIO NANCE ', 10, '-', 'MRSU8040367', '2 EJES 40', NULL, 'VELENTIN MEJIA GOMEZ', 'JDK8613', 3000.00, 'facturado', 12, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(12, 'MAERSK', '2026-06-24', '08:00:00', 'JUN-22-JUN-25', 'BOLETEAR CHASIS DE 40 EN REINTER S.P.S. Y POSICIONAR VACIO', 'GILDAN HONDUERAS DISTRIBUTION CENTER (HDC)', 10, '-', 'MRSU4408255', '2 EJES 40', NULL, 'RUBEN DARIO RODRIGUEZ AMAYA', 'JAS1458', 3000.00, 'facturado', 12, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(13, 'MAERSK', '2026-06-25', '00:00:01', 'JUN-22-JUN-25', 'TRASLADO DE GRUPO LOGISTICO DIRECTO AL CLIENTE ESPERA DESCARGA', 'ATLANTIDA EXPRES-SAN PEDRO SULA', 10, 'ASTER', 'MAEU9270920', '2 EJES 45', NULL, 'VELENTIN MEJIA GOMEZ', 'JDK8613', 1810.00, 'facturado', 12, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(14, 'MAERSK', '2026-06-25', '00:00:01', 'JUN-22-JUN-25', 'POSICIONAMIENTO DE VACIO EN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER(HDC)', 10, '67010357551', 'CAAU8386809', '2 EJES 470', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 3000.00, 'facturado', 12, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(15, 'MAERSK', '2026-06-25', '00:00:01', 'JUN-22-JUN-25', 'SUBIR VACIO EN REINTER SAN PEDRO SULA  POSICIONARSE  ENPLANTA DEL CLIENTE', 'GILDAN/CARIBEX WORLDWIDE HONDURAS -SAN PEDRO SULA ', 10, '67010357567', 'CAAH902104-5', '2 EJES', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 1810.00, 'facturado', 12, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(16, 'MAERSK', '2026-06-25', '00:00:01', 'JUN-22-JUN-25', 'POSICIONAMIENTO DE VACIO EN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER(HDC)', 10, '67010357557', 'GAOU7770787', '2 EJES', NULL, 'RUBEN DARIO RODRIGUEZ AMAYA', 'JAS1458', 3000.00, 'facturado', 12, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(17, 'MAERSK', '2026-06-30', '08:56:00', 'JUN-26-JUL-02', 'PREDIO PUERTO CORTES APMPUCAB', 'MAERSK HN PUCAB', 10, '', 'SEAC410254', 'SEAC410254 40EX', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 3000.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(18, 'MAERSK', '2026-06-30', '00:00:08', 'JUN-26-JUL-02', 'POSICIONAMIENTO VACIO EN ZIP SAN JOSE', 'GILDAN/CARIBEX-SAN PEDRO SULA', 10, '', 'MRSU8217112', '2 EJES 40', NULL, 'EMILIO YOVANY RODRIGUEZ AMAYA', 'JDK8613', 1810.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(19, 'MAERSK', '2026-06-30', '00:00:08', 'JUN-26-JUL-02', 'TRASLADA DE SICARGA DIRECTO AL CLIENTE AGENCIA LA MUNDIAL', 'AGENCIA LA MUNDIAL SAN PEDRO SULA', 10, 'ASTER', 'MRSU621614', '2 EJES 40', NULL, 'VELENTIN MEJIA GOMEZ', 'TCB1850', 1810.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(20, 'MAERSK', '2026-06-30', '00:00:00', 'JUN-26-JUL-02', 'APMT PUCAP', 'MAERSK HNPUCAP PREDIO PUERTO CORTES', 10, '', 'SEAC850401', 'CC  CHASISS: SEAC850401', NULL, 'VELENTIN MEJIA GOMEZ', 'TCB1850', 3000.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(21, 'MAERSK', '2026-06-30', '00:00:10', 'JUN-26-JUL-02', 'MOV.LOCAL SUBIR VACIO A REINTER', 'PREDIO VLS', 10, '', 'GCXU5791458', '2 EJES 40', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 1810.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(22, 'MAERSK', '2026-07-01', '11:00:00', 'JUN-26-JUL-02', 'SUBIR VACIO EN REINTER SPS. POSICIONAR ', 'RIO NANCE-GIKDAN PROPERTIES', 10, '', 'TCKU7087180', '2 EJES 40', NULL, 'VELENTIN MEJIA GOMEZ', 'JDK8613', 3000.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(23, 'MAERSK', '2026-07-01', '03:45:00', 'JUN-26-JUL-02', 'MOV.LOCAL PREDIO REINTER', 'PREDIO VLS', 10, '', 'MRKU4277506', '2 EJES 40 TRA9756', NULL, 'VELENTIN MEJIA GOMEZ', 'JDK8613', 1810.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(24, 'MAERSK', '2026-07-01', '08:30:00', 'JUN-26-JUL-02', 'MOV. LOCAL PREDIO REINTER', 'PREDIO VLS SUBIR VACIO', 10, '6701032416', 'TCKU6626970', '2 EJES 40 TRA9791', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 1810.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(25, 'MAERSK', '2026-07-01', '01:00:00', 'JUN-26-JUL-02', 'SUBIR VACIO EN REINTER SAN PEDRO SULA Y POSICIONAR EN PLANTA DEL CLIENTE', 'GILDAN/ CARIBEX-SAN PEDRO SULA', 10, '67010412835', 'UETU8132411', '2 EJES 40', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 1810.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(26, 'MAERSK', '2026-07-02', '01:00:00', 'JUN-26-JUL-02', 'POSICIONAR VACIO EN GILDAN/CARIBEX SAN PEDRO SULA', 'GILDAN // CARBEX WORLDWIDE HONDURAS-SAN PEDRO SULA', 10, '67010412842', 'MRSU8126563', '2 EJES 40', NULL, 'EFRAIN ALBERTO SARMIENTO REYES', 'JAH9044', 1810.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(27, 'MAERSK', '2026-07-02', '01:00:00', 'JUN-26-JUL-02', 'POSICIONAR VACIO EN GILDAN PROPERTIES RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER(HDC) RIO NANCE', 10, '', 'CAAU6560655', '2 EJES 40', NULL, 'VELENTIN MEJIA GOMEZ', 'JDK8613', 3000.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:13'),
+(28, 'MAERSK', '2026-07-03', '15:05:00', 'JUL-03-JUL-09', 'SUBIR IMPORT EN OPC A ZOLI HANIL', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67010483203', 'MRSU5503920', '2 EJES 40', NULL, 'VELENTIN MEJIA GOMEZ', 'JDK8613', 3000.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:14'),
+(29, 'MAERSK', '2026-07-08', '00:00:12', 'JUL-03-JUL-09', 'RECOGER VACIO EN PLANTA DEL CLIENTE PARA REINTER S.P.S.', 'MOVESA-SAN PERO SULA', 10, 'ASTER', 'MRKU5507291', '2 EJES 40 TRAB794', NULL, 'VALENTIN MEJIA', 'JDK8613', 1810.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:14'),
+(30, 'MAERSK', '2026-07-09', '00:00:08', 'JUL-03-JUL-09', 'POSICIONAR VACIO EN GILDAN HDC HDC RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67010565233', 'FFAU7167250', '2 EJES 40 ', NULL, 'VALENTIN MEJIA', 'JDK8613', 3000.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:14'),
+(31, 'MAERSK', '2026-07-13', '10:43:00', 'JUL-10-JUL-16', 'RETIRO DE VACIO DEL CLIENTE A BAJAR VACIO A REINTER SPS', 'MOLINEROS COMERCIAL S.A', 10, 'ASTER', 'MRKU4490949', '2 EJES 40 TRA9732', NULL, 'VALENTIN MEJIA', 'JDK8613', 1810.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:14'),
+(32, 'MAERSK', '2026-07-11', '12:00:00', 'JUL-10-JUL-16', 'TRASLADO DE SICARGA DIRECTO  A CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL SAN PEDRO SULA', 10, 'ASTER', 'MRSU3008378', '2 EJES 40 TRA9441', NULL, 'VALENTIN MEJIA', 'JDK8613', 1810.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:14'),
+(33, 'MAERSK', '2026-07-22', '04:45:00', 'JUL-10-JUL-16', 'TRASLADO DE SICARGA DIRECTO  A CLIENTE A DESCARGAR', 'INVERSIONES ALHCLA SAN PEDRO SULA', 10, 'ASTER', 'MRSU5510153', '2 EJES 40 TRC7342', NULL, 'GALINDO FUNEZ', 'JDK8613', 1810.00, 'facturado', 22, '', NULL, NULL, 6, '2026-08-18 13:51:14'),
+(35, 'ALPLA', '2026-06-19', '00:00:00', '', 'OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, '', '', '', NULL, 'VELENTIN MEJIA GOMEZ', 'TCB1850', 2128.00, 'facturado', 11, '', NULL, NULL, 6, '2026-08-18 14:14:27'),
+(36, 'ALPLA', '2026-06-20', '00:00:00', '', 'OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, '', '', '', NULL, 'VELENTIN MEJIA GOMEZ', 'TCB1850', 2128.00, 'facturado', 11, '', NULL, NULL, 6, '2026-08-18 14:14:27'),
+(37, 'ALPLA', '2026-06-22', '00:00:00', '', 'OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, '', '', '', NULL, 'VELENTIN MEJIA GOMEZ', 'TCB1850', 2128.00, 'facturado', 11, '', NULL, NULL, 6, '2026-08-18 14:14:27'),
+(38, 'ALPLA', '2026-06-23', '00:00:00', '', 'OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, '', '', '', NULL, 'EFRAIN SARMIENTO', 'JAH9044', 2128.00, 'facturado', 11, '', NULL, NULL, 6, '2026-08-18 14:14:27'),
+(39, 'ALPLA', '2026-06-24', '00:00:00', '', 'ALPLA HN', 'OFIBODEGA CALPULES', 10, '', '', '', NULL, 'EFRAIN SARMIENTO', 'JAH9044', 2128.00, 'facturado', 11, '', NULL, NULL, 6, '2026-08-18 14:14:27'),
+(40, 'ALPLA', '2026-06-24', '00:00:00', '', 'OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, '', '', '', NULL, 'EFRAIN SARMIENTO', 'JAH9044', 2128.00, 'facturado', 11, '', NULL, NULL, 6, '2026-08-18 14:14:27'),
+(41, 'ALPLA', '2026-06-26', '00:00:00', '', 'BODEGA CALPULES', 'ALPLAHN', 10, '', '', '', NULL, 'VALENTIN MEJIA', 'TCB1850', 2128.00, 'facturado', 23, '', NULL, NULL, 6, '2026-08-18 14:14:27'),
+(42, 'ALPLA', '2026-06-27', '00:00:00', '', 'OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, '', '', '', NULL, 'VALENTIN MEJIA', 'TCB1850', 2128.00, 'facturado', 23, '', NULL, NULL, 6, '2026-08-18 14:14:27'),
+(43, 'ALPLA', '2026-06-29', '00:00:00', '', 'OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, '', '', '', NULL, 'VALENTIN MEJIA', 'TCB1850', 2128.00, 'facturado', 23, '', NULL, NULL, 6, '2026-08-18 14:14:27'),
+(44, 'ALPLA', '2026-08-06', NULL, 'JUL-31-AGO-06', 'ALMACEN ALPLA HN', 'PREDIO VASTAGO', 10, NULL, NULL, NULL, NULL, NULL, 'TCB1850', 2128.00, 'facturado', 32, 'SOLICITADO POR RENE/ DOCUMENTOS QUEDARON EN VASTAGO', NULL, NULL, 6, '2026-08-18 14:22:01'),
+(45, 'ALPLA', '2026-08-07', NULL, 'AGO-07-AGO-13', 'OFIBODEGA CALPULES', 'BODEGA ENLACE', 10, NULL, NULL, NULL, NULL, NULL, 'TCB1850', 2128.00, 'facturado', 32, NULL, NULL, NULL, 6, '2026-08-18 14:24:42'),
+(46, 'ALPLA', '2026-08-07', NULL, 'AGO-07-AGO-13', 'OFIBODEGA CALPULES', 'BODEGA ENLACE', 10, NULL, NULL, NULL, NULL, NULL, 'TCB1850', 2128.00, 'facturado', 32, NULL, NULL, NULL, 6, '2026-08-18 14:25:23'),
+(47, 'ALPLA', '2026-08-14', NULL, 'AGO-14-AGO-20', 'ALMACEN ALPLA HN', 'PREDIO VASTAGO', 10, NULL, NULL, NULL, 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 2128.00, 'facturado', 32, NULL, NULL, NULL, 6, '2026-08-18 14:26:10'),
+(48, 'MAERSK', '2026-08-04', '00:00:00', 'JUL-31-AGO-06', 'POSICIONAR VACIO EN PLANTA DEL CLIENTE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67011021534', 'TLLU4561808', '2 EJES 40 ', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:53'),
+(49, 'MAERSK', '2026-08-05', '00:00:00', 'JUL-31-AGO-06', 'MOVIMIENTO LOCAL PREDIO VLS-REINTER', 'ENTREGAR VACIO', 10, '67010962834', 'MRSU6656991', '2 EJES 40 ', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:53'),
+(50, 'MAERSK', '2026-08-05', '04:00:00', 'JUL-31-AGO-06', 'RECOLECTA VACIO EN SICARGA PARA REINTER', 'DIUNSA-SAN PEDRO SULA', 10, 'ASTER', 'MRSU7775763', '2 EJES 40 TRA9060', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:53'),
+(51, 'MAERSK', '2026-08-05', '10:00:00', 'JUL-31-AGO-06', 'POSICIONAR VACIO EN PLANTA DEL CLIENTE', 'GILDAN PROPIERTEIAS-RIO NANCE', 10, '67011021534', 'MRSU4287169', '2 EJES 40 ', NULL, 'GERMAN POSADAS', 'TCB1850', 3000.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:53'),
+(52, 'MAERSK', '2026-08-05', '00:00:00', 'JUL-31-AGO-06', 'MOVIMIENTO LOCAL PREDIO SICARGA-REINTER', 'INVERSIONES MALDONADO PEÑA S.A-SAN PEDRO SULA', 10, '67010873318', 'MRSU4733379', '2 EJES 40 ', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:53'),
+(53, 'MAERSK', '2026-08-05', '06:30:00', 'JUL-31-AGO-06', 'TRASLADO DE GRUPO LOGISTICO DIRECTO AL CLIENTE PROGRESO-ESPERA DESCARGA', 'ASOCIACION LA PERLA PROGRESO', 10, 'ASTER', 'MRKU900880', '2 EJES 40 ', NULL, 'GERMAN POSADAS', 'TCB1850', 3000.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:53'),
+(54, 'MAERSK', '2026-08-05', '11:30:00', 'JUL-31-AGO-06', 'RECOLACTA DE VACIO EN HONDUMARES LUEGO BAJAR VACIO REINTER SAN PEDRO SULA', 'DISTRIBUCIONES UNIVERSALES SA DE CV- SAN PEDRO SULA', 10, 'ASTER', 'MRSU4551522', '2 EJES 40 TRA9137', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:53'),
+(55, 'MAERSK', '2026-08-06', '10:00:00', 'JUL-31-AGO-06', 'POSICIONAR VACIO EN PLANTA DEL CLIENTE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '', 'CAAU7086290', '2 EJES 40 ', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:53'),
+(56, 'MAERSK', '2026-08-06', '00:00:00', 'JUL-31-AGO-06', 'RECOLECTA DE VACIO DEL CLEINTE A PTO. CORTES', 'AGENCIA LA MUNDIAL SA DE CV.-SAN PEDRO SULA', 10, 'ASTER', 'MRSU9956879', '2 EJES 40 TRA8393', NULL, 'GERMAN POSADAS', 'TCB1850', 3000.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:53'),
+(57, 'MAERSK', '2026-08-07', '08:00:00', 'AGO-07-AGO-13', 'TRASLADO DE SICARGA DIRECTO  A CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL SA DE CV.-SAN PEDRO SULA', 10, 'ASTER', 'CAAU5942360', '2 EJES 40 TRA8841', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:53'),
+(58, 'MAERSK', '2026-08-08', '00:00:00', 'AGO-07-AGO-13', 'POSICIONAR VACIO EN PLANTA DEL CLIENTE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '', 'MRSU2380101', '2 EJES 40 ', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:53'),
+(59, 'MAERSK', '2026-08-10', '00:00:00', 'AGO-07-AGO-13', 'POSICIONAR VACIO EN PLANTA DEL CLIENTE', 'GILDAN MAYAN TEXTILES-RIO NANCE', 10, '67011107301', 'CAJU5031205', '2 EJES 40 ', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:53'),
+(60, 'MAERSK', '2026-08-11', '08:00:00', 'AGO-07-AGO-13', 'TRASLADO DE GRUPO FISCAL LOGISTICO DIRECTO AL CLIENTE', 'AGENCIA LA MUNDIAL- SAN PEDRO SULA', 10, 'ASTER', 'MRKU5295016', '2 EJES 40 ', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:53'),
+(61, 'MAERSK', '2026-08-11', '08:00:00', 'AGO-07-AGO-13', 'ENTREGA DE VACIO Y CHASIS EN PUCAB', 'MAERKS HNPUCAB', 10, '', 'MRKU5295016', '2 EJES 40 ', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:53'),
+(62, 'MAERSK', '2026-08-11', '08:00:00', 'AGO-07-AGO-13', 'TRASLADO DE GRUPO FISCAL LOGISTICO DIRECTO AL CLIENTE', 'ATLANTIDA EXPRES-SAN PEDRO SULA', 10, 'ASTER', 'MSKU4663481', '2 EJES 40 TRA9097', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:54'),
+(63, 'MAERSK', '2026-08-11', '06:00:00', 'AGO-07-AGO-13', 'ENTREGA DE VACIO Y CHASIS EN PUCAB', 'MAERKS HNPUCAB', 10, '', 'MAEC763578', '', NULL, 'ORLANDO GUEVARA', 'TCA8426', 3000.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:54'),
+(64, 'MAERSK', '2026-08-13', '12:00:00', 'AGO-07-AGO-13', 'RETIRO DE VACIO DE REINTER SAP-A PUERTO CORTES', 'OPERADORA DEL ORIENTE SA CV', 10, '', 'MRKU0483453', '2 EJES 40 TRA7989', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:54'),
+(65, 'MAERSK', '2026-08-13', '00:00:00', 'AGO-07-AGO-13', 'POSICIONAR EN CHOLOMA', 'UTEXA-CHOLOMA', 10, '67011102746', 'HASU4865204', '', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 3000.00, 'facturado', 31, '', NULL, NULL, 6, '2026-08-18 17:25:54'),
+(69, 'MAERSK', '2026-07-02', NULL, 'JUN-26-JUL-02', 'AJUSTE FALTANTE SEMANA DEL 22-25 DE JUNIO', 'VASTAGO', 10, NULL, 'FALTANTE', NULL, NULL, NULL, NULL, 30.00, 'facturado', NULL, 'FALTANTE DE EN PERIODO DEL JUN-22-JUN-25-SE COMPENSO CON COMBUSTIBLE', NULL, NULL, 6, '2026-08-19 08:43:23'),
+(70, 'MAERSK', '2026-07-13', NULL, 'JUL-10-JUL-16', 'POSICIONAMIENTO DE VACIO EN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67010626028', 'MRSU8005432', '2 EJES 40 TRA8359', NULL, 'VALENTIN MEJIA', 'JDK8613', 3000.00, 'facturado', NULL, 'NO LO CONCILIO VASTAGO PARA ICLUIR EN FACTURA-SE COMPENSO CON COMBUSTIBE', NULL, NULL, 6, '2026-08-19 08:45:03'),
+(73, 'MAERSK', '2026-08-14', '15:00:00', 'AGO-14-AGO-20', 'MOV. LOCAL PREDIO DE VLS-REINTER VACIO', 'INVERSONES CROMECA-SAN PEDRO SULA', 10, 'ASTER', 'CAAU6237679', '2 EJES 40 TRB3102', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(74, 'MAERSK', '2026-08-15', NULL, 'AGO-14-AGO-20', 'SUBIR VACION EN LA CARBONERA PTO CORTES', 'EXTRUM-SAN PEDRO SULA', 10, NULL, 'MRSU5960206', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(75, 'MAERSK', '2026-08-15', NULL, 'AGO-14-AGO-20', 'SUBIR VACION EN LA CARBONERA PTO CORTES', 'EXTRUM-SAN PEDRO SULA', 10, NULL, 'GAOU7267685', '2 EJES 40', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 3000.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(76, 'MAERSK', '2026-08-18', '08:00:00', 'AGO-14-AGO-20', 'TRASLADO DE SICARGA DIRECTO A CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL- SAN PEDRO SULA', 10, 'ASTER', 'MRKU5625083', '2 EJES 40 TRA9214', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(77, 'MAERSK', '2026-08-18', '08:00:00', 'AGO-14-AGO-20', 'ENTREGA DE VACIO Y CHASIS EN PUCAB', 'MAERKS HNPUCAB', 10, NULL, 'SEAC410207', '2 EJES 40 TRA9214', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 3000.00, 'facturado', 31, 'SE ENTREGO VACIO Y CHASIS EN PTO. CORTES', NULL, NULL, 6, '2026-08-22 08:00:14'),
+(78, 'MAERSK', '2026-08-14', '13:00:00', 'AGO-14-AGO-20', 'POSICIONAR VACIO EN GILDAN/CARIBEX SAN PEDRO SULA', 'GILDAN/CARIBEX-SAN PEDRO SULA', 10, '67011138282', 'SEKU6895648', '2 EJES 40', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(79, 'MAERSK', '2026-08-18', NULL, 'AGO-14-AGO-20', 'TRASLADO DE SICARGA AL CLIENTE DIRECTO A DESCARGAR', 'COMPANIA DE INVERSIONES MULTIPLES EBENEZE-SAN PEDRO SULA', 10, 'ASTER', 'FFAU7175195', '2 EJES 40', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, 'PILOTO PERDIO LA ORIGINAL', NULL, NULL, 6, '2026-08-22 08:00:14'),
+(80, 'MAERSK', '2026-08-19', NULL, 'AGO-14-AGO-20', 'TRASLADO DE SICARGA AL CLIENTE DIRECTO A DESCARGAR', 'INMOVILIARIA LA MUNDIAL, SAN PEDRO SULA', 10, 'ASTER', 'MRKU3060310', '2 EJES 40', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(81, 'MAERSK', '2026-08-19', NULL, 'AGO-14-AGO-20', 'ENTREGA DE VACIO Y CHASIS EN REINTER SPS', 'VLS', 10, NULL, 'MRSU9260880', 'SEAC454171', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(82, 'MAERSK', '2026-08-19', NULL, 'AGO-14-AGO-20', 'TRASLADO DE SICARGA AL CLIENTE DIRECTO A DESCARGAR', 'INMOVILIARIA LA MUNDIAL, SAN PEDRO SULA', 10, 'ASTER', 'TCKU7026292', '2 EJES 40', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(83, 'MAERSK', '2026-08-18', '11:00:00', 'AGO-14-AGO-20', 'POSICIONAMIENTO DE VACIO EN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67011239288', 'MRSU7345952', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(84, 'MAERSK', '2026-08-18', NULL, 'AGO-14-AGO-20', 'RECOLECTA DE VACIO EN HONDUMARES PARA REINTER SAN PEDRO SULA', 'DISTRIBUCIONES UNIVERSALES SA DE CV- SAN PEDRO SULA', 10, 'ASTER', 'CAAU6914105', '2 EJES 40 TRA8992', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(85, 'MAERSK', '2026-08-18', NULL, 'AGO-14-AGO-20', 'TRASLADO DE SICARGA AL CLIENTE DIRECTO A DESCARGAR', 'INVERSIONES ALEJANDRA-SANPEDRO SULA', 10, 'ASTER', 'MRSU7683707', '2 EJES 40 TRC7434', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(86, 'MAERSK', '2026-08-19', NULL, 'AGO-14-AGO-20', 'POSICIONAMIENTO DE VACIO EN RIO NANCE', 'GILDAN HONDURAS PROPERTIES-RIO NACE', 10, NULL, 'CAAU9157725', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, 'RECOGIO VACIO EN PUCAB PRO. CORTES', NULL, NULL, 6, '2026-08-22 08:00:14'),
+(87, 'MAERSK', '2026-08-20', NULL, 'AGO-14-AGO-20', 'POSICIONAR VACIO EN PLANTA DEL CLIENTE RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67011345704', 'MRSU9710925', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(88, 'MAERSK', '2026-08-20', NULL, 'AGO-14-AGO-20', 'POSICIONAR VACIO EN PLANTA DEL CLIENTE ZIP SAN JOSE', 'GILDAN / CARBEX WORLDWIDE HONDURAS-SAN PEDRO SULA', 10, NULL, 'CAAU6914105', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(89, 'MAERSK', '2026-08-20', NULL, 'AGO-14-AGO-20', 'TRASLADO DE SICARGA AL CLIENTE DIRECTO A DESCARGAR', 'AGENCIA LA MUNDIAL SA DE CV.-SAN PEDRO SULA', 10, 'ASTER', 'TRHU7233169', '2 EJES 40 TRA8595', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(90, 'MAERSK', '2026-08-20', NULL, 'AGO-14-AGO-20', 'TRASLADO DE SICARGA DIRECTO A CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL SA DE CV.-SAN PEDRO SULA', 10, 'ASTER', 'SUDU6574772', '2 EJES 40 TRA8826 SAC467180', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(91, 'MAERSK', '2026-08-20', NULL, 'AGO-14-AGO-20', 'ENTREGA DE VACIO Y CHASIS EN PUCAB', 'MAERKS HNPUCAB', 10, NULL, 'SEAC467180', NULL, 27, 'ORLANDO GUEVARA CHAVEZ', 'TCA8426', 3000.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:00:14'),
+(92, 'MAERSK', '2026-08-21', NULL, 'AGO-21-AGO-27', 'RECOLECTA DE VACIO PLANTA DE CLIENTE VACIO A REINTER', 'AGENCIA LA MUNDIAL S.A DE C.V.-SAN PEDRO SULA', 10, 'ASTER', 'TRHU7233169', '2 EJES 40 SEAC405709', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 08:04:09'),
+(93, 'MAERSK', '2026-08-22', NULL, 'AGO-21-AGO-27', 'RECOGER VACIO EN SICARGA PARA REINTER', 'DIUNSA-SAN PEDRO SULA', 10, 'ASTER', 'MRSU4733466', '2 EJES 40 SEAC405709', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-22 12:44:42'),
+(94, 'MAERSK', '2026-08-21', NULL, 'AGO-21-AGO-27', 'RECOLECTA VACIO PLANTA DEL CLIENTE VACIO A TRAMADE PTO.CORTES', 'AGENCIA LA MUNDIAL S.A DE C.V.-SAN PEDRO SULA', 10, 'ASTER', 'TCKU7026292', '2 EJES 40 TRC5197 SEAC407561', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-24 14:41:45'),
+(95, 'MAERSK', '2026-08-21', NULL, 'AGO-21-AGO-27', 'RECOLECTA DE VACIO PLANTA DE CLIENTE VACIO A PUCAB CONCORDIA', 'AGENCIA LA MUCIAL S.A DE C.V. -SAN PEDRO SULA', 10, 'ASTER', 'MRKU3060310', '2 EJES 40 TRA8357 SEAC041151', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-24 14:45:38'),
+(96, 'MAERSK', '2026-08-22', NULL, 'AGO-21-AGO-27', 'RECOLECTAR VACIO EN PTO.CORTES Y POSICIONAR VACIO EN PLANTA DEL CLIENTE RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, NULL, 'MRSU2423501', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-24 14:46:27'),
+(97, 'MAERSK', '2026-08-24', NULL, 'AGO-21-AGO-27', 'POSICIONAR VACIO EN RIO NANCE', 'GILDAN CHOLTEX-RIO NANCE', 10, '67011417692', 'GAOU7138604', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 31, 'SOLO FIRMO EL MULERO', NULL, NULL, 6, '2026-08-25 07:55:49'),
+(98, 'MAERSK', '2026-08-25', NULL, 'AGO-21-AGO-27', 'TRASLADO DE HONDUMARES CARGADO DIRECTO AL CLIENTE A DESCARGAR VACIO A', 'INDUSTRIAS IMET S DE RL DE CV-SAN PEDRO SULA', 10, 'ASTER', 'GCXU5668382', '2 EJES 40 TRB3159 APM', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-28 14:49:22'),
+(99, 'MAERSK', '2026-08-25', '00:00:00', 'AGO-21-AGO-27', 'RECOLECTA DE VACIO ENTREGAR EN REINTER SAN PEDRO SULA', 'AGENCIA LA MUNDIAL S.A DE C.V.-SAN PEDRO SULA', 10, 'ASTER', 'MRSU9161450', '2 EJES 40 SEAC035028', NULL, 'MANUEL AGUILAR', 'JDK8613', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-28 14:49:22'),
+(100, 'MAERSK', '2026-08-26', NULL, 'AGO-21-AGO-27', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO PARA POSICIONAMIENTO', 'GILDAN / CARBEX WORLDWIDE HONDURAS-SAN PEDRO SULA', 10, '67011447337', 'TRHU4584982', '2 EJES 40', NULL, 'MANUEL AGUILAR', 'JDK8613', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-28 14:49:22'),
+(101, 'MAERSK', '2026-08-25', '08:00:00', 'AGO-21-AGO-27', 'RECOLECTA DE VACIO EN SICARGA HACIA REINTER', 'DIUNSA-SAN PEDRO SULA', 10, 'ASTER', 'TCNU1825640', '2 EJES 40 SEAC454726', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-28 14:49:22'),
+(102, 'MAERSK', '2026-08-25', '15:30:00', 'AGO-21-AGO-27', 'TRASLADO DE GRUPO LOGISTICO DIRECTO AL CLIENTE A DESCARGAR VACIO A ATLANTIDA EXPRES-SAN PEDRO SULA A PREDIO VLS-PTO. CORTES', 'ATLANTIDA EXPRES-SAN PEDRO SULA', 10, 'ASTER', 'MAEU9279383', '2 EJES 40 SEAC467521', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-28 14:49:22'),
+(103, 'MAERSK', '2026-08-25', '15:30:00', 'AGO-21-AGO-27', 'ATLANTIDA EXPRES-SAN PEDRO SULA', 'ATLANTIDA EXPRES-SAN PEDRO SULA', 10, 'ASTER', 'SEAC467521', '2 EJES 40 SEAC467521', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 3000.00, 'facturado', 31, 'SE ENTREGAVACIO Y C', NULL, NULL, 6, '2026-08-28 14:49:22'),
+(104, 'MAERSK', '2026-08-25', NULL, 'AGO-21-AGO-27', 'RECOLECTA DE VACIO EN CENTRAL DE ABASTOS IMPORTADORA DE FRUTAS', 'IMPORTADORA DE FRUTAS DE HONDURAS-SAN PEDRO SULA', 10, 'ASTER', 'SUDU8164843', '2 EJES 40 APLZ446001', NULL, 'ORLANDO GUEVARA', 'TCA8426', 3000.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-28 14:49:22'),
+(105, 'MAERSK', '2026-08-26', '11:00:00', 'AGO-21-AGO-27', 'BOLETEAR CHASIS DE 40 DE 3 EJES EN PUCAB Y SUBIR IMPORTACION EN OPC A LAS', 'DIPORM-SAN PEDRO SULA', 10, '67011351720', 'MNBU3576462', '2 EJES 40 TRKH171280', NULL, 'JOSE LUIS HERNANDEZ', 'TCB1850', 3000.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-28 14:49:22'),
+(106, 'MAERSK', '2026-08-26', '13:00:00', 'AGO-21-AGO-27', 'VACIO DE VLS-REINTER SPS', 'KUEHNE+NAGEL / PLYCEM CONSTRUSISTEMAS HONDURAS SA DE CV', 10, '67011441448', 'MRSU2104119', '2 EJES 40', NULL, 'MANUEL AGUILAR', 'JDK8613', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-28 14:49:22'),
+(107, 'MAERSK', '2026-08-27', '13:00:00', 'AGO-21-AGO-27', 'BOLETEAR CHASIS DE 40 EN REINTER S.P.S. Y SUBIR VACIO PARA POSICIONAMIENTO', 'GILDAN CARIBEX WORLDWIDE HONDURAS', 10, '67011447341', 'MRSU6624675', '2 EJES 40', NULL, 'ORLANDO GUEVARA', 'TCA8426', 1810.00, 'facturado', 31, NULL, NULL, NULL, 6, '2026-08-28 14:49:22'),
+(108, 'MAERSK', '2026-08-28', '08:00:00', 'AGO-28-SEP-03', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y POSICIONAR VACIO EN PLANTA DEL CLIENTE', 'GILDAN MAYAN TEXTILES-RIO NANCE', 10, NULL, 'MRSU9161450', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-01 11:28:22'),
+(109, 'MAERSK', '2026-08-28', '12:00:00', 'AGO-28-SEP-03', 'RECOLECTA DE VACIO DE ZIP VILLANUEVA A REINTER SAN PEDRO SULA', 'GILDAN ACTIVEWEAR VILLANUEVA S.A-VILLANUEVA', 10, 'ASTER', 'MRSU5415773', '2 EJES 40 SEAC850402', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 3000.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-01 11:29:27'),
+(110, 'MAERSK', '2026-08-29', '09:00:00', 'AGO-28-SEP-03', 'BOLETEAR CHASIS  DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER SPS', 'GILDAN/CARIBEX WORLDWIDE HONDURAS -SAN PEDRO SULA', 10, NULL, 'MRSU9433991', '2 EJES 40', 27, 'ORLANDO GUEVARA CHAVEZ', 'TCA8426', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-01 11:30:33'),
+(111, 'MAERSK', '2026-09-01', '08:00:00', 'AGO-28-SEP-03', 'BOLETEAR CHASIS DE 40 2 EJES EN REINTER SPS', 'MVP GROUP- SAN PEDRO SULA', 10, '67011525231', 'TCKU7138456', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-01 13:02:20'),
+(112, 'MAERSK', '2026-09-01', '16:30:00', 'AGO-28-SEP-03', 'RECOLECTA DE VACIO EN PLANTA DEL CLIENTE HACIA PUCAB CONCORDIA', 'IMPORTACIONES EL MUNDO NUEVO-CHOLOMA', 10, 'ASTER', 'MRSU4316204', '2 EJES 40 SEAC047611', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-02 13:01:08'),
+(113, 'MAERSK', '2026-09-02', NULL, 'AGO-28-SEP-03', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER SPS Y POSICIONAR VACIO', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67011579008', 'MRSU5415773', '2 EJES 40', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 3000.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-02 15:05:25'),
+(114, 'MAERSK', '2026-09-02', NULL, 'AGO-28-SEP-03', 'BOLETEAR CHASIS DE 40 E 2 EJES EN REINTER SPS Y POSICIONAR VACIO', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67011579009', 'MRSU2007736', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'TCA8426', 3000.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-04 10:06:07'),
+(115, 'MAERSK', '2026-09-02', '17:00:00', 'AGO-28-SEP-03', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR VACIO REINTER', 'INVERSIONES ALEJANDRA-SANPEDRO SULA', 10, 'ASTER', 'SEKU6965998', '2 EJES 40 TCFH142431', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 905.00, 'facturado', 63, 'MOVIMIENTO EN FALSO, CUANDO LLEGO LUIS OTRO PILOTO LO HABIA RETIRADO', NULL, NULL, 6, '2026-09-04 10:11:16'),
+(116, 'MAERSK', '2026-09-03', '10:00:00', 'AGO-28-SEP-03', 'BOLETEAR CHSIS DE 40 DE 2 EJES EN REINTER Y POSICIONAR VACIO EN RIO NANCE', 'GILDAN MAYAN TEXTILES-RIO NANCE', 10, NULL, 'MRSU9554273', '2 EJES 40', 27, 'ORLANDO GUEVARA CHAVEZ', 'TCA8426', 3000.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-04 10:15:23'),
+(117, 'MAERSK', '2026-09-03', '16:00:00', 'AGO-28-SEP-03', 'RECOGER EQUIPO DE PLANTA DE CLIENTE HACIA REINTER SPS', 'AGENCIA LA MUNDIAL S.A DE C.V.-SAN PEDRO SULA', 10, 'ASTER', 'MSKU1024002', '2 EJES 40 TCFH450018', 27, 'ORLANDO GUEVARA CHAVEZ', 'TCA8426', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-04 10:16:16'),
+(118, 'MAERSK', '2026-09-03', '08:00:00', 'AGO-28-SEP-03', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR', 'INVERSIONES MULTIPLES-SAN PEDRO SULA', 10, 'ASTER', 'MTSU9621586', '2 EJES 40 APMZ450815', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'TJDK8613', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-08 11:51:25'),
+(119, 'MAERSK', '2026-09-03', '08:00:00', 'AGO-28-SEP-03', 'TRASLADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR VACIO A PUCAB CONCORDIA', 'INVERSIONES MULTIPLES-SAN PEDRO SULA', 10, NULL, 'APMZ450815', '2 EJES 40 APMZ450815', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'TJDK8613', 3000.00, 'facturado', 63, 'SE ENTREGO VACIO Y CHASIS EN PUCAB PTO.COTES', NULL, NULL, 6, '2026-09-08 11:53:51'),
+(120, 'MAERSK', '2026-09-07', '08:00:00', 'SEP-04-SEP-10', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACO EN REINTER SAN PEDRO SULA', 'NEXT LEVEL EVERMORE MANUFACTURING SERVICES SA - CHOLOMA', 10, NULL, 'MRSU6313673', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'TJDK8613', 3000.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-08 11:56:14'),
+(121, 'MAERSK', '2026-09-07', '08:00:00', 'SEP-04-SEP-10', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACO EN REINTER SAN PEDRO SULA', 'NEXT LEVEL EVERMORE MANUFACTURING SERVICES SA - CHOLOMA', 10, NULL, 'MRSU4442429', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'JDM6604', 3000.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-08 12:00:58'),
+(122, 'MAERSK', '2026-09-07', '08:00:00', 'SEP-04-SEP-10', 'RETIRAR VACIO DE PLANTA DEL CLIENTE HACIA REINTER', 'AGENCIA LA MUNDIAL', 10, 'ASTER', 'MRSU3645720', '2 EJES 40  SEAC047288', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-08 12:01:47'),
+(123, 'ALPLA', '2026-08-27', NULL, 'AGO-21-AGO-27', 'RESINA DOW, RESINA PROFAX, CAJA PARA TAPA, TARIMAS NUEVAS RESINA CB612-OFIBODEGA CALPULES', 'ALMACEN ALPLA HN', 10, NULL, NULL, NULL, 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 2128.00, 'facturado', 32, NULL, NULL, NULL, 6, '2026-09-08 12:50:52'),
+(124, 'MAERSK', '2026-09-08', '08:00:00', 'SEP-04-SEP-10', 'RECOLESCTA DE EQUIPO VACIO EN PLANTA DEL CLIENTE HACIA PREDIO REINTER BAJAR VACIO', 'AGENCIA LA MUNDIAL', 10, 'ASTER', 'MRSU5060086', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'TCB1850', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-09 10:47:03'),
+(125, 'MAERSK', '2026-09-09', '13:00:00', 'SEP-04-SEP-10', 'BOLETEAR CHASIS DE 40 2 EJES EN REINTER SPS Y PSOSICIONAR VACIO', 'GILDAN HONSURAS DISTRIBUTION CENTER (HDC)- RIO NANCE', 10, '67011680789', 'CAAU5942360', '2 EJES 40', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCA8426', 3000.00, 'facturado', 63, 'SE HIZO EL 8/9/2026- EN BOLETA ESTA EL TCB1850', NULL, NULL, 6, '2026-09-09 10:48:29'),
+(126, 'MAERSK', '2026-09-09', '13:00:00', 'SEP-04-SEP-10', 'BOLETEAR CHAIS DE 40 DE 2 EJES EN REINTER SPS Y POSICIONAR VACIO', 'GILDAN HONSURAS DISTRIBUTION CENTER (HDC)- RIO NANCE', 10, '67011680788', 'MRSU6789839', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, 'SE HIZO EL 8/9/2026- EN BOLETA ESTA EL TCB1850', NULL, NULL, 6, '2026-09-09 10:49:41'),
+(127, 'MAERSK', '2026-09-09', '08:00:00', 'SEP-04-SEP-10', 'BOLETEAR CHSIS DE 40 DE 2 EJES EN REINTER Y POSICIONAR VACIO ZIP SAN JOSE', 'GILDAN/CARIBEX WORLWIDE HONDURAS-SAN PEDRO SULA', 10, '67011681717', 'MRKU5922749', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-09 17:10:53'),
+(129, 'MAERSK', '2026-09-09', '08:00:00', 'SEP-04-SEP-10', 'BOLETEAR CHASIS DE 40 DE EJES Y SUBIR VACIO EN REINTER Y POSICIONAR VACIO EN ZIP SAN JOSE', 'GILDAN/CARIBEX WORLDWIDE HONDURAS-SAN PEDRO SULA', 10, '67011681718', 'MRSU6108473', '2 EJES 40', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'JDK8613', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-09 17:14:25'),
+(130, 'MAERSK', '2026-09-09', '15:32:00', 'SEP-04-SEP-10', 'ENTREGAR VACIO Y CHSIS EN REINTER', 'MOLINEROS COMERCIAL S.A', 10, NULL, 'MRKU5537465', 'CHAS40 SEAC424623', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCA1850', 800.00, 'facturado', 63, 'PILOTO DE VASTAGO SE QUEDO CON LA ORIGINAL', NULL, NULL, 6, '2026-09-09 17:15:44'),
+(131, 'MAERSK', '2026-09-08', '16:00:00', 'SEP-04-SEP-10', 'RECOGER EQUIPO VACIO EN SICARGA HACIA REINTER SPS', 'VLS', 10, 'ASTER', 'CAAU7069250', 'CHAS40 SEAC402959', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-09 17:17:09'),
+(132, 'MAERSK', '2026-09-11', '20:00:00', 'SEP-11-SEP-17', 'BOLETEAR CHISIS DE 40 DE 2 EJES EN REINTER SUBIR VACIO EN REINTER POSICIONAMIENTO', 'GILDAN MAYAN TEXTILES-RIO NANCE', 10, NULL, 'MRSU9195234', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-11 13:06:45'),
+(133, 'ALPLA', '2026-09-10', NULL, NULL, 'RESINA DOW, RESINA PROFAX, CAJA PARA TAPA, TARIMAS NUEVAS RESINA CB612', 'OFIBODEGA CALPULES', 10, NULL, NULL, NULL, 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'TCA1850', 2128.00, 'facturado', 51, NULL, NULL, NULL, 6, '2026-09-11 13:31:23'),
+(134, 'MAERSK', '2026-09-11', '13:00:00', 'SEP-11-SEP-17', 'RECOLECTA DE VACIO DEL CLIENTE A REINTER SAN PEDRO SULA', 'AGENCIA LA MUNDIAL- SAN PEDRO SULA', 10, 'ASTER', 'TCKU6859782', '2 EJES 40 SEAC423527', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCA8426', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-17 07:44:20'),
+(135, 'MAERSK', '2026-09-12', '11:00:00', 'SEP-11-SEP-17', 'RECOGER VACIO DEL CLIENTE Y ENTREGARLO EN REINTER SAN PEDRO SULA', 'MOVESA-SAN PERO SULA', 10, 'ASTER', 'MRSU5045447', '2 EJES 40 MAEC531049', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-17 07:45:26'),
+(136, 'MAERSK', '2026-09-12', '12:00:00', 'SEP-11-SEP-17', 'RECOGER VACIO DEL CLIENTE Y ENTREGARLO EN REINTER SAN PEDRO SULA', 'DIUNSA-SAN PEDRO SULA', 10, 'ASTER', 'SELU4067873', '2 EJES 40 MAEC7630055', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCA8426', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-17 07:46:28'),
+(137, 'MAERSK', '2026-09-16', NULL, 'SEP-11-SEP-17', 'RECOLECTA DE VACIO DE SICARGA DEL CLIENTE A REINTER SPS', 'DIUNSA-SAN PEDRO SULA', 10, 'ASTER', 'MRSU7480269', '2 EJES 40 SEAC465729', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, 'SE ENTERGO ENVASTAGO', NULL, NULL, 6, '2026-09-17 07:48:10'),
+(138, 'MAERSK', '2026-09-16', '10:00:00', 'SEP-11-SEP-17', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER SAN PEDRO SULA', 'GILDAN // CARBEX WORLDWIDE HONDURAS-SAN PEDRO SULA', 10, NULL, 'MRSU2810347', '2 EJES 40', 29, 'JOSE LUIS HERNANDEZ ZUNIGA', 'TCB1850', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-21 10:17:34'),
+(139, 'MAERSK', '2026-09-16', NULL, 'SEP-11-SEP-17', 'RECOGER VACIO EN CENTRAL DE ABASTOS DIRECTO A S&T#1', 'IMPORTADORA DE FRUTAS DE HONDURAS-SAN PEDRO SULA', 10, 'ASTER', 'MNBU4281548', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-21 10:18:39'),
+(140, 'MAERSK', '2026-09-17', NULL, 'SEP-11-SEP-17', 'RECOGER EQUIPO VACIO EN PLANTA DEL CLIENTE HACIA REINTER SAP', 'HANES CHOLOMA ZIP VILLANUEVA', 10, NULL, 'CAAU8140733', '2 EJES 40 SEAC425299', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, 'DE ZIP VILLANUEVA A REINTER', NULL, NULL, 6, '2026-09-21 10:20:19'),
+(141, 'MAERSK', '2026-09-17', NULL, 'SEP-11-SEP-17', 'TRASLADO DE EQUIPO CARGADO DE SICARGA AL CLIENTE VACIO REINTER', 'INMOBILIARIA LA MUNDIAL-SAN PEDRO SULA', 10, 'ASTER', 'MRSU6191050', '2 EJES 40 SEAC463761', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-21 10:21:23'),
+(142, 'MAERSK', '2026-09-18', NULL, 'SEP-18-SEP-24', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE DESCARGAR', 'ALMACEN PAJARO AZUL-SAN PEDRO SULA', 10, 'ASTER', 'GCXU6239422', '2 EJES 40 SEAC461973', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 63, 'NO SE MOVIO EL CONTENEDOR POR PROBLEMAS DE DOCUMENTACION ADUANA', NULL, NULL, 6, '2026-09-21 10:22:24'),
+(143, 'MAERSK', '2026-09-19', '08:00:00', 'SEP-18-SEP-24', 'RECOLECTA DE VACIO DE SICARGA A REINTER', 'DIUNSA-SAN PEDRO SULA', 10, 'ASTER', 'MRSU5457824', '2 EJES 40 NOLZ410341', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, 'SE FINALIZO EL DIA 21/9/26', NULL, NULL, 6, '2026-09-21 10:25:59'),
+(144, 'MAERSK', '2026-09-21', '08:00:00', 'SEP-18-SEP-24', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER DIRECTO A CARGAR', 'GILDAN MAYAN TEXTILES-RIO NANCE', 10, NULL, 'MRSU7382278', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-21 17:44:47'),
+(145, 'MAERSK', '2026-09-23', NULL, 'SEP-18-SEP-24', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE DESCARGAR', 'INVERSIONES MULTIPLES-SAN PEDRO SULA', 10, 'ASTER', 'MRSU3644702', '2 EJES 40 SEAC410047', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-23 15:13:34'),
+(146, 'MAERSK', '2026-09-22', '08:00:00', 'SEP-18-SEP-24', 'TRASLADO DE EQUIPO CARGADO DIRECTO AL CLIENTE A DESCARGAR', 'ALMACEN PAJARO AZUL-SAN PEDRO SULA', 10, 'ASTER', 'GCXU6239422', '2 EJES 40 SEAC461973', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, NULL, NULL, NULL, 6, '2026-09-23 15:15:38'),
+(147, 'MAERSK', '2026-09-23', NULL, 'SEP-18-SEP-24', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN RINTER Y SUBIR VACIO A CARGAR', 'GILDAN MAYA TEXTILES- RIO NANCE', 10, NULL, 'MIEU3908227', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'JDM6604', 3000.00, 'facturado', 63, NULL, NULL, NULL, 8, '2026-09-24 15:37:52'),
+(148, 'MAERSK', '2026-09-24', '08:00:00', 'SEP-18-SEP-24', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN PUCAB Y SUBIR VACIO A POSICIONAR', 'GILDAN MAYAN TEXTILES-RIO NANCE', 10, NULL, 'MIEU3201595', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, NULL, NULL, NULL, 8, '2026-09-25 09:17:36'),
+(149, 'MAERSK', '2026-09-24', NULL, 'SEP-18-SEP-24', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO A POSICIONAR', 'GILDAN / CARIBEX WORLDWIDE HONDURAS', 10, NULL, 'MRSU8987160', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, NULL, NULL, NULL, 8, '2026-09-25 09:25:12'),
+(150, 'MAERSK', '2026-09-23', '08:00:00', 'SEP-18-SEP-24', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR', 'INVERSIONES MULTIPLES SAN PEDRO SULA', 10, 'ASTER', 'MRKU4734768', '2 EJES 40 TCFHRC4643', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, NULL, NULL, NULL, 8, '2026-09-25 09:33:59'),
+(151, 'MAERSK', '2026-09-23', '08:00:00', 'SEP-18-SEP-24', 'VACIO A PUCAB#2 PUERTO CORTES', 'INVERSIONES MULTIPLES SAN PEDRO SULA', 10, 'ASTER', 'TCFHRC4643', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'JDM6604', 3000.00, 'facturado', 63, NULL, NULL, NULL, 8, '2026-09-25 09:36:44'),
+(152, 'MAERSK', '2026-10-05', '12:00:00', 'OCT-02-OCT-08', 'RECOGER EQUIPO VACIO DE PLANTA DE CLIENTE Y ENTREGAR VACIO EN PUCAB CONCORDIA CHASIS A PUCAB', 'MOVESA- SAN PEDRO SULA', 10, 'ASTER', 'MRKU4979288', '2 EJES 40 SEAC454413', 30, 'BIENVENIDO MONCADA', 'TCB5555', 3000.00, 'anulado', NULL, NULL, NULL, NULL, 8, '2026-09-25 09:41:06'),
+(153, 'MAERSK', '2026-09-22', '08:00:00', 'SEP-18-SEP-24', 'TRASLADO DE EQUIPO CARGADO DIRECTO AL CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL SAN PEDRO SULA', 10, 'ASTER', 'SEAC467450', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, NULL, NULL, NULL, 8, '2026-09-25 09:46:43'),
+(154, 'MAERSK', '2026-09-22', NULL, 'SEP-18-SEP-24', 'TRASLADO DE EQUIPO CARGADO DIRECTO AL CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL SAN PEDRO SULA', 10, 'ASTER', 'MRKU3818550', '2 EJES 40 SEAC467450', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 1810.00, 'facturado', 63, NULL, NULL, NULL, 8, '2026-09-25 09:54:37'),
+(155, 'MAERSK', '2026-09-25', '13:00:00', 'SEP-25-OCT-01', 'BOLETEAR CHASIS DE 40 E 2 EJES EN PUCAB Y SUBIR VACIO A POSICIONAR', 'GILDAN//CARIBEX WORLDWIDE HONDURAS', 10, '67012057031', 'CAAU769050', '2 EJES 40 SEAC049493', 30, 'BIENVENIDO MONCADA', 'JDK8613', 1810.00, 'facturado', 63, NULL, NULL, NULL, 8, '2026-09-25 16:09:37'),
+(156, 'MAERSK', '2026-09-25', '08:00:00', 'SEP-25-OCT-01', 'TRASLADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL SA DE CV', 10, 'ASTER', 'MRKU3566947', '2 EJES 40 SEAC049493', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, NULL, NULL, NULL, 8, '2026-09-28 09:15:16'),
+(157, 'MAERSK', '2026-09-25', '08:00:00', 'SEP-25-OCT-01', 'TRASLADO DE SICARGA DIRECTO AL CLIENTE DECARRGAR', 'AGENCIA LA MUNDIAL SA DE CV', 10, 'ASTER', 'SEAC049493', '2 EJES 40 SEAC049493', 30, 'BIENVENIDO MONCADA', 'JDM6604', 3000.00, 'facturado', 63, 'VACIO A  S&T#2 TRAMADE', NULL, NULL, 8, '2026-09-28 09:28:20'),
+(158, 'MAERSK', '2026-09-26', '08:00:00', 'SEP-25-OCT-01', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN PUCAB Y SUBIR VACIO PARA POSICIONAR', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC)', 10, NULL, 'MRSU8866908', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 63, 'VACIO S&T#2 TRAMADE', NULL, NULL, 8, '2026-09-28 09:40:42'),
+(159, 'MAERSK', '2026-09-29', '10:00:00', 'SEP-25-OCT-01', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO PARA POSICIONAR', 'GILDAN//CARIBEX WORLDWIDE HONDURAS', 10, '67012130987', 'MRSU7274015', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'JDM6604', 1810.00, 'facturado', 63, NULL, NULL, NULL, 8, '2026-09-30 08:19:40'),
+(160, 'MAERSK', '2026-09-30', '08:00:00', 'SEP-25-OCT-01', 'TRASLADO DE EQUIPO CARGADO DE SICARGA AL CLIENTE', 'AGENCIA LA MUNDIAL S.A DE C.V', 10, 'ASTER', 'MRSU6548683', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'TCA5555', 1810.00, 'facturado', 63, NULL, NULL, NULL, 8, '2026-10-02 09:25:28'),
+(161, 'MAERSK', '2026-10-01', '08:00:00', 'SEP-25-OCT-01', 'RECOGER VACIO EN AGENCIA LA MUNDAL', 'AGENCIA LA MUNDIAL S.A DE C.V', 10, 'ASTER', 'MRSU6011987', '2 EJES 40 MAEC 505897', 30, 'BIENVENIDO MONCADA', 'TCA5555', 1810.00, 'facturado', 70, NULL, NULL, NULL, 8, '2026-10-02 09:27:44'),
+(162, 'MAERSK', '2026-10-01', '09:30:00', 'SEP-25-OCT-01', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE VACIO SE ENTREGA EN REINTER SAN PEDRO SULA', 'INDUSTRIAS IMET S DE R.L DE C.V', 10, 'ASTER', 'GAOU7194038', '2 EJES 40 SEAC047480', 30, 'BIENVENIDO MONCADA', 'TCB5555', 1810.00, 'facturado', 70, NULL, NULL, NULL, 8, '2026-10-03 08:23:02'),
+(163, 'MAERSK', '2026-10-02', '08:00:00', 'OCT-02-OCT-08', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER Y SUBIR VACIO POSICIONAR EN RIO NANCE', 'GILDAN CHOLTEX - RIO NANCE', 10, '67012207540', 'CAAU8200154', '2 EJES 20', 30, 'BIENVENIDO MONCADA', 'TCB5555', 3000.00, 'facturado', 70, NULL, NULL, NULL, 8, '2026-10-03 08:28:34'),
+(164, 'MAERSK', '2026-10-02', '03:00:00', 'OCT-02-OCT-08', 'RECOGER EQUIPO VACIO HACIA REINTER', 'INDUSTRIAS TIARA', 10, 'ASTER', 'MRSU8819681', '2 EJES 40 TCFH450021', 30, 'BIENVENIDO MONCADA', 'TCB5555', 1810.00, 'facturado', 70, NULL, NULL, NULL, 8, '2026-10-05 09:58:03'),
+(165, 'MAERSK', '2026-10-05', '08:00:00', 'OCT-02-OCT-08', 'BOLETAER CHASIS DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER', 'ZIP VILLANUEVA', 10, '67012184990', 'MRSU7394514', '2 EJES 20', 30, 'BIENVENIDO MONCADA', 'TCB5555', 3000.00, 'facturado', 70, NULL, NULL, NULL, 8, '2026-10-05 11:59:23'),
+(166, 'MAERSK', '2026-10-05', '12:00:00', 'OCT-02-OCT-08', 'RECOGER EQUIPO VACIO EN PLANTA DEL CLIENTE Y ENTREGAR VACIO EN PUCAB CONCORDIA CHASIS A PUCAB', 'MOVESA', 10, 'ASTER', 'MRKU4979288', '2 EJES 40 SEAC454413', 30, 'BIENVENIDO MONCADA', 'TCB5555', 3000.00, 'facturado', 70, NULL, NULL, NULL, 8, '2026-10-07 08:56:53'),
+(167, 'MAERSK', '2026-09-04', NULL, 'AGO-28-SEP-03', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER Y POSICIONAR EN GILDAN RIO NANCE', 'GILDAN MAYAN TEXTILES RIO NANCE', 10, NULL, 'MRSU6975469', NULL, 27, 'ORLANDO GUEVARA CHAVEZ', 'TCA8426', 3000.00, 'facturado', 63, NULL, NULL, NULL, 8, '2026-10-07 10:44:10'),
+(168, 'MAERSK', '2026-10-06', '08:00:00', 'OCT-02-OCT-08', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO A DESCARGAR AL CLIENTE LUEGO VACIO  REINTER', 'AGENCIA LA MUNDIAL S.A DE C.V', 10, 'ASTER', 'TCKU6520865', 'APLZ133061', 30, 'BIENVENIDO MONCADA', 'TCB5555', 1810.00, 'facturado', 70, NULL, NULL, NULL, 8, '2026-10-13 10:25:03'),
+(169, 'MAERSK', '2026-10-13', NULL, 'OCT-09-OCT-15', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO LUEGO POSICIONAR EN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC) RIO NANCE', 10, '67012438630', 'CAJU5233968', '2 EJES 40', 28, 'MANUEL ANTONIO AGUILAR DIAZ', 'JDK8613', 3000.00, 'facturado', 70, NULL, NULL, NULL, 8, '2026-10-14 08:39:52');
+INSERT INTO `movimientos` (`id_movimiento`, `tipo`, `fecha`, `hora`, `periodo`, `flete`, `destino`, `cliente_id`, `ot`, `contenedor`, `chasis`, `motorista_id`, `motorista`, `placa`, `tarifa`, `estado`, `factura_id`, `observacion`, `grupo_id`, `flete_num`, `usuario_id`, `fecha_creacion`) VALUES
+(170, 'MAERSK', '2026-10-14', '12:00:00', 'OCT-09-OCT-15', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER Y POSICIONR EN GILDAN VILLANUEVA', 'ZIP VILLANUEVA', 10, NULL, 'GAOU7779207', '2 EJES 40', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 70, NULL, NULL, NULL, 8, '2026-10-14 16:59:02'),
+(171, 'MAERSK', '2026-10-17', '12:00:00', 'OCT-16-OCT-22', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO PARA POSICIONAR EN RIO NANCE', 'GILDAN MAYAN TEXTILES - RIO NANCE', 10, NULL, 'MRSU7938557', '2 EJES 40', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 70, NULL, NULL, NULL, 8, '2026-10-17 11:58:10'),
+(172, 'MAERSK', '2026-10-16', '08:00:00', 'OCT-16-OCT-22', 'TRASLADO DE EQUIPO CARGADO DE PREDIO FISCAL DE GRUPO LOGISTICO DIRECTO A DESCARGAR  AL CLIENTE  VACIO S&T PUERTO CORTES', 'DAYIN MARTINEZ', 10, 'ASTER', 'MSKU4654767', '2 EJES 40', 30, 'BIENVENIDO MONCADA', 'TCB5555', 4810.00, 'facturado', 70, NULL, NULL, NULL, 8, '2026-10-19 14:16:39'),
+(173, 'MAERSK', '2026-10-20', '08:00:00', '19-OCT / 24-OCT', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGA VACIO A REINTER', 'AGENCIA LA MUNDIAL SA DE CV-SAN PEDRO SULA', 10, 'ASTER', 'MRKU3430863', '2 EJES 40 / TRB1878', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 4810.00, 'facturado', 70, 'SE REALIZO MOVIMIENTO 1 EN SPS Y MOVIMIENTO 2 IR A PUCAB PUERTO CORTES DE DEJAR CONTENEDOR Y CHASIS', NULL, NULL, 9, '2026-10-23 16:37:17'),
+(174, 'MAERSK', '2026-10-23', '18:00:00', '19-OCT / 24-OCT', 'TRASLADO DE EQUIPO CARGADO DEL PREDIO FISCAL GRUPO LOGISITICO ANTIGUO PREDIO DE BTD. DIRECTO AL CLIENTE A DESCARGAR VACIO REINTER', 'ASOCIACION LA PERLA-EL PROGRESO', 10, 'ASTER', 'TCKU7625520', '2 EJES / TRA9735', 35, 'JUAN RENEE CASTILLO FERNANDEZ', 'JDK8613', 3000.00, 'facturado', 70, NULL, NULL, NULL, 9, '2026-10-23 16:44:08'),
+(175, 'MAERSK', '2026-10-23', '08:00:00', '19-OCT / 24-OCT', 'TRASLADO DE EQUIPO CARGADO DE PREDIO FISCAL ZOFRACO, DIRECTO AL CLIENTE A DESCARGAR VACIO A PUCAB CONCORDIA CHASIS A PUCAB 1', 'IMPORTACIONES EL MUNDO NUEVO-CHOLOMA', 10, 'ASTER', 'MRSU8140617', '2 EJES / TRC7407', 35, 'JUAN RENEE CASTILLO FERNANDEZ', 'JDK8613', 4810.00, 'facturado', 70, 'MOVIMIENTO 1 DE ZOFRACO SPS A IMPORTACIONES EL MUNDO NUEVO CHOLOMA , MOVIMIENTO 2 DE CHOLOMA A PUCAB PUERTO CORTES ENTREGAR CONTENEDOR Y CHASIS', NULL, NULL, 9, '2026-10-23 17:06:01'),
+(176, 'MAERSK', '2026-10-23', '07:00:00', '19-OCT / 24-OCT', 'TRASLADO DE EQUIPO CARGADO DE SICARGO DIRECTO AL CLIENTE A DESCARGAR, LUEGO VACIO A REINTER', 'AGENCIA LA MUNDIAL SA DE CV-SAN PEDRO SULA', 10, 'ASTER', 'MIEU3540006', '2 EJES / TRA8212', 35, 'JUAN RENEE CASTILLO FERNANDEZ', 'TCB1850', 1810.00, 'facturado', 70, 'SE TRASLADO EQUIPO CARGADO DE SICARGO DIRECTO AL CLIENTE PERO SE DEJO COLOCADO EN ANDEN YA QUE NO LO DESCARGARON SE NOTIFICO AL VASTAGO Y DIJERON SE DEJARA EN EL CLIENTE FINALIZANDO EL VIAJE.', NULL, NULL, 9, '2026-10-24 08:22:06'),
+(177, 'MAERSK', '2026-10-22', '16:00:00', '19-OCT / 24-OCT', 'RECOGER EQUIPO VACIO DE LA PLANTA DEL CLIENTE Y ENTREGAR EN REINTER SAN PEDRO SULA', 'AGENCIA LA MUNDIAL - SAN PEDRO SULA', 10, 'ASTER', 'MRSU3150839', '2 EJES / TRC4014', 30, 'BIENVENIDO MONCADA', 'TCA8426', 3000.00, 'facturado', 70, 'MOVIMIENTO 1 SE RECOGIO UNIDAD VACIA EN CLIENTE PARA REINTER QUE NO LO ACEPTO POR MAL ESTADO FISICO, MOVIMIENTO 2 DE REINTER A PUCAB CONCORDIA Y PUCAB 1.', NULL, NULL, 9, '2026-10-24 10:12:09'),
+(178, 'MAERSK', '2026-10-23', '11:00:00', '19-OCT / 24-OCT', 'TRASLADO DE EQUIPO CARGADO DE ZOFRACO DIRECTO AL CLIENTE A DESCARGAR, LUEGO VACIO A PUCAB CONCORDIA CHASIS PUCAB 1', 'AMERICAN INTERNACIONAL TRADING S.A', 10, 'ASTER', 'MRSU5859628', '2 EJES / TRA7985', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCA8426', 4810.00, 'facturado', 70, 'MOVIMIENTO 1 TRASLADO DE EQUIPO CARGADO DE ZOFRACO DIRECTO AL CLIENTE, MOVIMIENTO 2 LUEGO VACIO A PUERTO CORTES ENTREGAR CONTENER Y CHASIS A PUCAB CONCORDIA Y PUCAB 1.', NULL, NULL, 9, '2026-10-24 10:24:59'),
+(179, 'MAERSK', '2026-10-22', '08:00:00', '19-OCT/ 24-OCT', 'TRASLADO DE EQUIPO CARGADO DE SICARGO DIRECTO AL CLIENTE A DESCARGAR LUEGO VACIO REINTE', 'AGENCIA LA MUNDIAL-SAN PEDRO SULA', 10, 'ASTER', 'MRSU3150839', '2 EJES / TRC4014', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 1810.00, 'facturado', 70, NULL, NULL, NULL, 9, '2026-10-24 11:58:07'),
+(180, 'MAERSK', '2026-10-20', '08:00:00', 'OCT-16-OCT-22', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR VACIO A REINTER', 'AGENCIAL LA MUNDIAL S.A DE C.V', 10, 'ASTER', 'GAOU7481064', '2 EJES 40 TCFHRC4657', 30, 'BIENVENIDO MONCADA', 'TCA8426', 1810.00, 'facturado', 70, NULL, NULL, NULL, 8, '2026-10-24 12:05:23'),
+(181, 'MAERSK', '2026-10-21', '08:00:00', 'OCT-16-OCT-22', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO Y POSICIONAR EN ZIP SAN JOSE GILDAN CARIBEX', 'GILDAN CARIBEX WORLDWIDE HONDURAS', 10, '67012590482', 'CAAU7592493', '2 EJES 40 TCFH400376', 30, 'BIENVENIDO MONCADA', 'TCA8426', 1810.00, 'facturado', 70, NULL, NULL, NULL, 8, '2026-10-24 12:09:31'),
+(182, 'MAERSK', '2026-10-26', '10:00:00', '26 OCT- 31-OCT', 'BOLETEAR CHASIS DE 40 DE 3 EJES EN REINTER SAN PEDRO SULA Y SUBIR VACIO PARA POCISIONAR EN PLANTA DEL CLIENTE.', 'NEXT LEVEL/ EVERMORE MANUFACTURING SERVICES SA', 10, '67012642142', 'MRSU6299997', '3 EJES 40 / TRC7322', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 70, 'EL DIA SABADO SE REALIZA EL RETIRO DEL CHASIS EN REINTER Y RETORNA AL PREDIO VAMER, LUNES 26-OCT SUBE EL CHASIS A MAQUILA EN ZOLI HONDURAS, CHOLOMA.', NULL, NULL, 9, '2026-10-26 09:59:45'),
+(183, 'MAERSK', '2026-10-24', '10:00:00', '19-OCT 24-OCT', 'BOLETAER CHASIS DE 40 DE 3 EJES EN PUCAB PARA SUBIR EQUIPO CARGADO EN OPC A LAS 2:00PM DURECTO AL CLIENTE A DESCARGAR.', 'PRODUCTO IMPORTADOS AMERICANOS SA', 10, '67012595441', 'MRKU0946183', '3 EJES 40 TRC7868', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 3000.00, 'facturado', 70, 'BOLETEAR CHASIS DE 40 DE 3 EJES EN VASTAGO PARA PUCAB 1 Y CONTENEDOR EN PUCAB CONCORDIA.', NULL, NULL, 9, '2026-10-26 11:50:34'),
+(184, 'MAERSK', '2026-10-27', '12:00:00', '26-OCT 31-OCT', 'RECOGER EQUIPO VACIO DE PLANTA DEL CLIENTE Y BAJAR VACIO EN PUCAB CONCORDIA PUERTO CORTES, CHASIS A PUCAB 1', 'ASTRO CARTON HONDURAS SAN PEDRO SULA', 10, 'ASTER', 'MRKU5634249', '2 EJES 40 TRA8831', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 3000.00, 'facturado', 70, NULL, NULL, NULL, 9, '2026-10-28 16:10:33'),
+(185, 'MAERSK', '2026-10-27', '10:00:00', '26-OCT 31-OCT', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER SAN PEDRO SULA Y SUBIR VACIO PARA POSICIONAR EN PLANTA DEL CLIENTE, GILDAN VILLANUEVA.', 'GILDAN VILLANUEVA-VILLANUEVA CORTES', 10, NULL, 'MRSU2373530', '2 EJES 40', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 3000.00, 'facturado', 70, NULL, NULL, NULL, 9, '2026-10-28 16:15:21'),
+(186, 'MAERSK', '2026-10-27', '10:00:00', '26-OCT 31-OCT', 'BOLETAER CHASIS DE 40 DE 2 EJES EN REINTER SAN PEDRO SULA Y SUBIR VACIO', 'GILDAN HONDURAS PROPERTIES-RIO NANCE', 10, NULL, 'MIEU3539284', '2 EJES 40', 37, 'VICTOR MANUEL VIERA VAN GELDREN', 'JDK8613', 3000.00, 'facturado', 70, 'ENTREGA DE LA UNIDAD VACIA EN GILDAN VILLANUEVA.', NULL, NULL, 9, '2026-10-28 16:21:15'),
+(187, 'MAERSK', '2026-10-27', '08:00:00', '26-OCT 31-OCT', 'RECOGER EQUIPO VACIO DE PLANTA DEL CLIENTE Y BAJAR VACIO EN PUCAB CONCORDIA PUERTO CORTES, CHASIS A PUCAB 1', 'EMPIRE OF HONDURAS-SAN PEDRO SULA', 10, 'ASTER', 'HASU4355469', '2 EJES 40 TRC7273', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 70, NULL, NULL, NULL, 9, '2026-10-28 16:30:34'),
+(188, 'MAERSK', '2026-10-28', '08:00:00', '26-OCT 31-OCT', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER SAN PEDRO SULA Y SUBIR VACIO POSICIONAR EN ZIP SAN JOSE', 'GILDAN//CARIBEX WORLDWIDE HONDURAS-ZIP SAN JOSE', 10, '67012707162', 'TCKU7429702', '2 EJES 40 TRA8812', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 1810.00, 'facturado', 70, NULL, NULL, NULL, 9, '2026-10-28 16:34:50'),
+(189, 'MAERSK', '2026-10-28', '07:00:00', '26-OCT 31-OCT', 'RECOGER VACIO EN ZIP VILLANUEVA HANES DIRECTO A REINTER SAN PEDRO SULA', 'HANES CHOLOMA ZIP VILLANUEVA EDIFICIO 14.2', 10, 'ASTER', 'MRSU9290993', '2 EJES 40 TRB1619', 37, 'VICTOR MANUEL VIERA VAN GELDREN', 'JDK8613', 3000.00, 'facturado', 70, '**RECOGER EQUIPO VACIO DEL CLIENTE A PREDIO DE REINTER SAP.', NULL, NULL, 9, '2026-10-28 16:40:33'),
+(190, 'MAERSK', '2026-10-28', '13:00:00', '26-OCT 31-OCT', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER LUEGO POSICIONAR VACIO EN RIO NANCE.', 'GILDAN MAYAN TEXTILES-RIO NANCE', 10, '67012753693', 'MRSU2035701', '2EJES 40 TRA8947', 37, 'VICTOR MANUEL VIERA VAN GELDREN', 'JDK8613', 3000.00, 'facturado', 70, NULL, NULL, NULL, 9, '2026-10-29 10:06:04'),
+(191, 'MAERSK', '2026-11-02', '12:00:00', '01-NOV 07-NOV', 'RECOGER EQUIPO VACIO EN SICARGA Y ENTREGAR VACIO EN REINTER', 'DIUNSA-SAN PEDRO SULA', 10, 'ASTER', 'GAOU7483576', '2 EJES 40 TRC3537', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 1810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-02 16:11:14'),
+(192, 'MAERSK', '2026-11-03', NULL, '01-NOV 07-NOV', 'BOLEATEAR CHASISDE 20 DE 2 EJES Y SUBIR VACIO EM REINTER DIRECTO A CARGAR AL CLIENTE, LUEGO OPC PUERTO CORTES.', 'MVP GROUP-SAN PEDRO SULA', 10, '67012805966', 'MRSU3636902', '2 EJES 20', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 905.00, 'facturado', 72, 'LEVANTAR CONTENEDOR EN REINTER PARA PREDIO VASTAGO.', NULL, NULL, 9, '2026-11-03 15:20:36'),
+(193, 'MAERSK', '2026-11-03', '08:00:00', '01-NOV 07-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR LUEGO VACIO A REINTER', 'INVERSIONES MULTIPLES-SAN PEDRO SULA', 10, 'ASTER', 'MRSU6143978', '2 EJES 40 TRB2693', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 1810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-04 08:17:15'),
+(194, 'MAERSK', '2026-11-04', '08:00:00', '01 NOV 07 NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACIO EN REINTER SAP POSICIONAR VACIO EN ZIP SAN JOSE', 'GILDAN//CARIBEX WORLDWIDE HONDURAS', 10, NULL, 'MIEU3549533', '2 EJES 20 TRA8829', 25, 'RUBEN DARIO RODRIGUEZ AMAYA', 'TCB5555', 1810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-04 08:28:14'),
+(195, 'MAERSK', '2026-11-04', '08:00:00', '01 NOV 7-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGADO DIRECTO AL CLIENTE A DESCARGAR LUEGO VACIO A PUCAB CONCORDIA CHASIS PUCAB 1', 'INVERSIONES MULTIPLES-SAN PEDRO SULA', 10, 'ASTER', 'HASU4905101', '2 EJES 40 TRC3780', 25, 'RUBEN DARIO RODRIGUEZ AMAYA', 'TCB5555', 4810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-05 11:15:03'),
+(196, 'MAERSK', '2026-11-04', '08:00:00', '01 NOV 7 NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGO DIRECTO AL CLIENTE A DESCARGAR VACIO A REINTER', 'INMOBILIARIA LA MUNDIAL-SAN PEDRO SULA', 10, 'ASTER', 'CAAU5392644', '2 EJES 40 TRA8359', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TVB1850', 1810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-05 11:18:45'),
+(197, 'MAERSK', '2026-11-04', '08:00:00', '01-NOV 07-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGO DIRECTO AL CLIENTE A DESCARGAR VACIO A REINTER', 'AGENCIA LA MUNDIAL SA DE CV-SAN PEDRO SULA', 10, 'ASTER', 'CAAU7595804', '2EJES 40 TRA9375', 34, 'EDUARDO FALCONERY POLANCO PERELLO', 'JDK8613', 1810.00, 'facturado', 72, 'CONDUCTOR ALEX URBINA', NULL, NULL, 9, '2026-11-05 11:24:02'),
+(198, 'MAERSK', '2026-11-05', '07:00:00', '01-NOV 07-NOV', 'RECOGER EQUIPO VACIO DEL CLIENTE DIRECTO A ENTREGAR A REINTER SAN PEDRO SULA', 'ASTRO CARTON', 10, 'ASTER', 'MRSU2308766', '2 EJES 40 TRC7422', 25, 'RUBEN DARIO RODRIGUEZ AMAYA', 'TCB5555', 1810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-05 11:28:41'),
+(199, 'MAERSK', '2026-11-03', '08:00:00', '01-NOV 07-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR LUEGO VACIO A REINTER', 'INVERSIONES MULTIPLES-SAN PEDRO SULA', 10, 'ASTER', 'MRSU61433978', '2 EJES 40 TRB2693', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 1810.00, 'anulado', NULL, NULL, NULL, NULL, 9, '2026-11-06 09:07:40'),
+(200, 'MAERSK', '2026-11-04', '08:00:00', '01-NOV 07-NOV', 'TRASLADO DE EQUIPO CARGADO PREDIO FISCAL DIRECCION SECTOR NUEVO HORIZONTE CO.23 DE ABRIL 500 METROS DELANTE DE COLEGIO 11 DE JUNIO FRENTE A TRANSP. DA', 'VISION LOGISTICA-SAN PEDRO SULA', 10, 'ASTER', 'MSKU4771439', '2 EJES 40 TRA9436', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 6000.00, 'facturado', 72, '2MOVIMINENTOS A PUERTO CORTES', NULL, NULL, 9, '2026-11-06 09:16:39'),
+(201, 'MAERSK', '2026-11-04', '16:00:00', '01-NOV 07-NOV', 'RECOGER EQUIPO VACIO DEL CLIENTE DIRECTO A ENTREGAR A REINTER SAN PEDRO SULA', 'ASTRO CARTON', 10, 'ASTER', 'TCKU6865358', 'E EJES 40 TRC3768', 25, 'RUBEN DARIO RODRIGUEZ AMAYA', 'TCB5555', 1810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-06 09:24:47'),
+(202, 'MAERSK', '2026-11-05', '14:00:00', '01-NOV 07-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR LUEGO VACIO A REINTER SAN PEDRO SULA', 'INMOBILIARIA LA MUNDIAL-SAN PEDRO SULA', 10, 'ASTER', 'CAAU5427381', '2 EJES 40 TRA9971', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 1810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-06 09:29:29'),
+(203, 'MAERSK', '2026-11-05', '13:00:00', '01-NOV 07-NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIRLO VACIO PARA POSICIONAMIENTO EN ZIP SAN JOSE', 'GILDAN//CARIBEX WORLDWIDE HONDURAS', 10, '67012859181', 'MIEU3443726', '2 EJES 40', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 1810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-06 09:33:14'),
+(204, 'MAERSK', '2026-11-06', '16:00:00', '01-NOV 07-NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO PARA PARA POSICIONAMIENTO EN ZIP VILLANUEVA', 'GILDAN VILLANUEVA-ZIP VILLANUEVA', 10, '67012889642', 'MRSU8634625', '3 EJES 40', 25, 'RUBEN DARIO RODRIGUEZ AMAYA', 'TCB5555', 3000.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-06 09:49:51'),
+(205, 'MAERSK', '2026-11-06', '08:00:00', '01-NOV 07-NOV', 'BOLETEAR CHASIS  DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO POSICIONAMIENTO EN GILDAN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC)', 10, '67012906176', 'CAJU6331059', '2 EJES 40', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-06 09:53:16'),
+(206, 'MAERSK', '2026-11-06', '08:00:00', '01-NOV 07-NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO PARA POSICIONAMIENTO EN ZIP VILLANUEVA', 'GILDAN VILLANUEVA-ZIP VILLANUEVA', 10, '67012889641', 'CAJU6342536', '3 EJES 40', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 3000.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-06 09:57:08'),
+(207, 'MAERSK', '2026-11-04', '08:00:00', '01-NOV 07-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR VACIO A PREDIO DE REINTER SAP', 'AGENCIA LA MUNDIAL SA DE CV', 10, 'ASTER', 'MIEU3517177', '2 EJES 40 TRA9423', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 1810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-06 15:00:19'),
+(208, 'MAERSK', '2026-11-06', '16:00:00', '01-NOV 07-NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO PARA POSICIONAMIENTO EN RIO NANCE', 'GILDAN MAYAN TEXTILES', 10, '67012932714', 'MRSU2854962', '2 EJES 40', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 3000.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-07 09:42:59'),
+(209, 'MAERSK', '2026-11-06', '16:00:00', '01-NOV 07-NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO PARA POSICIONAMIENTO EN RIO NANCE', 'GILDAN MAYA TEXTILES', 10, '67012932717', 'MRSU7500278', '2 EJES 40', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-07 09:45:19'),
+(210, 'MAERSK', '2026-11-06', '08:00:00', '01-NOV 07-NOV', 'RECOGER EQUIPO VACIO DE PLANTA DEL CLIENTE PARA REINTER SAN PEDRO SULA', 'HANES CHOLOMA ZIP VILLANUEVA EDIFICIO 14.2', 10, 'ASTER', 'TCKU7847702', '2 EJES 40 TRB7923', 25, 'RUBEN DARIO RODRIGUEZ AMAYA', 'TCB5555', 3000.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-07 09:48:06'),
+(211, 'MAERSK', '2026-11-05', '08:00:00', '01-NOV 07-NOV', 'TRASLADO DE EQUIPO CARGADO DE PREDIO FISICAL DE SICARGA DIRECTO AL CLIENTE A DESCARGAR VACIO A PUCAB CONCORDIA CHASIS PUCAB1', 'INVERSIONES MULTIPLES', 10, 'ASTER', 'MRSU3242030', '2 EJES 40 TRC3714', 34, 'EDUARDO FALCONERY POLANCO PERELLO', 'JDK8613', 4810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-07 09:51:40'),
+(212, 'MAERSK', '2026-11-07', '14:00:00', '01-NOV 07-NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO LUEGO POSICIONAR EN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC)', 10, '67012938157', 'MRSU7119600', '2 EJES 40', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 3000.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-09 08:21:16'),
+(213, 'MAERSK', '2026-11-07', '14:00:00', '01-NOV 07-NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO LUEGO POSICIONAR EN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC)', 10, '67012938158', 'CAAU7595804', '2 EJES 40 TRC3558', 25, 'RUBEN DARIO RODRIGUEZ AMAYA', 'TCB5555', 3000.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-09 08:24:53'),
+(214, 'MAERSK', '2026-11-09', '08:00:00', '08-NOV 14-NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO LUEGO POSICIONAR EN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER (HDC)', 10, '67012938156', 'CAJU6341000', '2 EJES 40', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-09 15:02:36'),
+(215, 'MAERSK', '2026-11-09', '13:00:00', '08-NOV 14-NOV', 'RECOGER EQUIPO VACIO DE PLANTA DEL CLIENTE HACIA REINTER SAP', 'INCERSIONES SIMAS SRL DE CV', 10, 'ASTER', 'MRSU4985597', '2 EJES 40 TRA9230', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 1810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-09 15:12:42'),
+(216, 'MAERSK', '2026-11-10', '11:00:00', '08-NOV 14-NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES Y SUBIR VACIO DIRECTO A POSICIONAR VACIO RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER', 10, NULL, 'MRSU6858185', '2 EJES 40', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-10 11:56:50'),
+(217, 'MAERSK', '2026-11-10', '08:00:00', '08-NOV 14-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL-SAN PEDRO SULA', 10, 'ASTER', 'TGBU5379968', '2 EJES 40 TRC3448', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 1810.00, 'facturado', 72, NULL, 217, 1, 9, '2026-11-10 16:29:50'),
+(218, 'MAERSK', '2026-11-10', NULL, '08-NOV 14-NOV', 'VACIO A PUCAB CONCORDIA CHASIS PUCAB1', 'AGENCIA LA MUNDIAL-SPS', 10, 'ASTER', 'TGBU5379968', '2 EJES 40 TRC3448', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 3000.00, 'facturado', 72, NULL, 217, 2, 9, '2026-11-10 16:29:50'),
+(219, 'MAERSK', '2026-11-10', '08:30:00', '08-NOV 14-NOV', 'TRASLADO DE EQUIPO CARGADO EN HONDUMARES DIRECTO AL CLIENTE A DESCARGAR', 'MUEBLERIA ELEMENTS', 10, 'ASTER', 'MRSU7064301', '2 EJES 40 TRC3529', 25, 'RUBEN DARIO RODRIGUEZ AMAYA', 'TCB5555', 1810.00, 'facturado', 72, NULL, 219, 1, 9, '2026-11-11 08:29:56'),
+(220, 'MAERSK', '2026-11-10', NULL, '08-NOV 14-NOV', 'LUEGO VACIO A REINTER', 'MUEBLERIA ELEMENTS', 10, 'ASTER', 'MRSU7064301', '2 EJES 40 TRC3529', 25, 'RUBEN DARIO RODRIGUEZ AMAYA', 'TCB5555', 0.00, 'facturado', 72, NULL, 219, 2, 9, '2026-11-11 08:29:56'),
+(221, 'MAERSK', '2026-11-10', '08:00:00', '08-NOV 14-NOV', 'RECOGER EQUIPO VACIO DE PLANTA DEL CLIENTE HACIA REINTER', 'AMERICAN INTERNATIONAL TRADING S.A.', 10, 'ASTER', 'SEKU4605879', '2 EJES 40 TRB2805', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 1810.00, 'facturado', 72, 'POR FALTA DE TIEMPO PROGRAMACION 2PM SE ENTREGO EL CHASIS EL DIA SIGUIENTE.', 221, 1, 9, '2026-11-11 14:57:06'),
+(222, 'MAERSK', '2026-11-11', NULL, '08-NOV 14-NOV', 'DE PREDIO VAMER LUEGO EN CHASIS A PUCAB1 PUERTO CORTES', 'AMERICAN INTERNATIONAL TRADING S.A.', 10, 'ASTER', 'SEKU4605879', '2 EJES 40 TRB2805', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 72, 'POR FALTA DE TIEMPO PROGRAMACION 2PM SE ENTREGO EL CHASIS EL DIA SIGUIENTE.', 221, 2, 9, '2026-11-11 14:57:06'),
+(223, 'MAERSK', '2026-11-11', '08:00:00', '08-NOV 14-NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO PARA POSICIONARLO', 'GILDAN CHOLTEX', 10, '90133266', 'CAJU6346450', '2 EJES 40', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-11 15:00:32'),
+(224, 'MAERSK', '2026-11-11', '12:00:00', '08-NOV 14-NOV', 'RECOGER EQUIPO VACIO EN PLANTA DEL CLIENTE', 'HANES CHOLOMA ZIP VILLANUEVA', 10, 'ASTER', 'SELU4055764', '2 EJES 40 TRA8441', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB185', 3000.00, 'facturado', 72, NULL, 224, 1, 9, '2026-11-12 15:02:00'),
+(225, 'MAERSK', '2026-11-12', NULL, '08-NOV 14-NOV', 'DE PREDIO VAMER ENTREGAR EN REINTER SAN PEDRO SULA', 'HANES CHOLOMA ZIP VILLANUEVA', 10, 'ASTER', 'SELU4055764', '2 EJES 40 TRA8441', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'TCB8323', 0.00, 'facturado', 72, NULL, 224, 2, 9, '2026-11-12 15:02:00'),
+(226, 'MAERSK', '2026-11-11', '08:00:00', '08-NOV 14-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGA', 'INVERSIONES MULTIPLES-SAN PEDRO SULA', 10, 'ASTER', 'MIEU3870965', '2 EJES 40 TRA9374', 34, 'EDUARDO FALCONERY POLANCO PERELLO', 'JDK8613', 1810.00, 'facturado', 72, NULL, 226, 1, 9, '2026-11-12 15:09:12'),
+(227, 'MAERSK', '2026-11-11', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0.00, 'anulado', NULL, NULL, 226, 2, 9, '2026-11-12 15:09:12'),
+(228, 'MAERSK', '2026-11-11', '08:00:00', '08-NOV 14-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR', 'AIRE FRIO', 10, 'ASTER', 'CAAU7898441', '2 EJES 40 TRA9499', 25, 'RUBEN DARIO RODRIGUEZ AMAYA', 'TCB5555', 1810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-12 15:12:19'),
+(229, 'MAERSK', '2026-11-11', '08:00:00', '08-NOV 14-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR', 'INVERSIONES MULTIPLES SAN PEDRO SULA', 10, 'ASTER', 'MIEU3877424', '2 EJES 40 TRC5197', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JAH9040', 1810.00, 'facturado', 72, NULL, 229, 1, 9, '2026-11-13 14:12:30'),
+(230, 'MAERSK', '2026-11-12', NULL, '08-NOV 14-NOV', 'VACIO EN PREDIO VAMER LUEGO A REINTER', 'INVERSIONES MULTIPLES SAN PEDRO SULA', 10, 'ASTER', 'MIEU3877424', '2 EJES 40 TRC5197', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'TCB8323', 0.00, 'facturado', 72, NULL, 229, 2, 9, '2026-11-13 14:12:30'),
+(231, 'MAERSK', '2026-11-12', '08:00:00', '08-NOV 14-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO A CLIENTE A DESCARGAR.', 'INVERSIONES MULTIPLES', 10, 'ASTER', 'MIEU3868016', '2 EJES 40 TRB3153', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 1810.00, 'facturado', 72, NULL, 231, 1, 9, '2026-11-13 14:15:27'),
+(232, 'MAERSK', '2026-11-13', NULL, '08-NOV 14-NOV', 'DE PREDIO VAMER VACIO A REINTER', 'INVERSIONES MILTIPLES', 10, 'ASTER', 'MIEU3868016', '2 EJES 40 TRB3153', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'TCB8323', 0.00, 'facturado', 72, NULL, 231, 2, 9, '2026-11-13 14:15:27'),
+(233, 'MAERSK', '2026-11-12', '08:00:00', '08-NOV 14-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR', 'AGENCIA LA MUNDIAL', 10, 'ASTER', 'MIEU3537980', '2 EJES 40 TRA9132', 34, 'EDUARDO FALCONERY POLANCO PERELLO', 'TCB5555', 1810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-13 14:17:50'),
+(234, 'MAERSK', '2026-11-13', '13:00:00', '08-NOV 14-NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER LUEGO POSICIONAR VACIO EN RIO NANCE', 'GILDAN MAYAN TEXTILES RIO NANCE', 10, '90133374', 'MIEU4045157', '2 EJES 40', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'TCB8323', 3000.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-13 14:19:43'),
+(235, 'MAERSK', '2026-11-13', '09:00:00', '08-NOV 14-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA AL CLIENTE DIRECTO A DESCARGAR', 'INMOBILIRIA LA MUNDIAL', 10, 'ASTER', 'MIEU4066437', '2 EJES 40 TRC3406', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'TCB8323', 1810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-13 14:21:34'),
+(236, 'MAERSK', '2026-11-14', '08:00:00', '08-NOV 14-NO', 'TRASLADO DE EQUIPO CARGADO DEL PREDIO FISCAL PM COL 23 DE ABRIL 500 METROS ADELANTE DEL COLEGIO 11 DE JUNIO FRENTE A TRANSPORTE DASHEN PUERTO CORTES D', 'ALMACEN PAJARO AZUL-SAN PEDRO SULA', 10, 'ASTER', 'MRKU7690093', '2 EJES 40 TRC4023', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 72, NULL, 236, 1, 9, '2026-11-16 12:01:36'),
+(237, 'MAERSK', '2026-11-16', '08:00:00', '08-NOV 14-NO', 'VACIO EN PREDIO VAMER PARA PUCAB CONCORDIA LUEGO CHASIS A PUCAB1', 'ALMACEN PAJARO AZUL- SPS', 10, 'ASTER', 'MRKU7690093', '2 EJES 40 TRC4023', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 72, NULL, 236, 2, 9, '2026-11-16 12:01:36'),
+(238, 'MAERSK', '2026-11-17', '08:00:00', '15-NOV 21-NOV', 'RECOGER EQUIPO VACIO DE PLANTA DEL CLIENTE HACIA REINTER SAN PEDRO SULA', 'AGENCIA LA MUNDIAL SA DE CV', 10, 'ASTER', 'MRSU6988738', '2 EJES 40 TRB3112', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 1810.00, 'facturado', 72, NULL, NULL, NULL, 9, '2026-11-17 16:32:33'),
+(239, 'MAERSK', '2026-11-16', '08:00:00', '15-NOV 21-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR VACIO PUCAB CONCORDIA CHASIS LUEGO CHASIS A PUCA1', 'INVERSIONES MULTIPLES', 10, 'ASTER', 'MIEU3877487', '2 EJES 40', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JDK8613', 1810.00, 'facturado', 72, 'CONTENEDOR QUEDO PEGADO EN ANDEN LA MUNDIAL YA QUE NO SE DESCARGO EL VIAJE AHI FINALIZO.', NULL, NULL, 9, '2026-11-17 16:37:41'),
+(240, 'MAERSK', '2026-11-17', '08:00:00', '15-NOV 21-NOV', 'TRASLADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR.', 'AGENCIA LA MUNDIAL SA DE CV', 10, 'ASTER', 'MRKU2704907', '2 EJES 40 TRC7333', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JDK8613', 1810.00, 'facturado', 72, NULL, 240, 1, 9, '2026-11-17 16:43:21'),
+(241, 'MAERSK', '2026-11-18', NULL, '15-NOV 21-NOV', 'LUEGO VACIO A TCF CAMPANA CHASIS A PUCAB#1', 'AGENCIA LA MUNDIAL SA DE CV', 10, 'ASTER', 'MRKU2704907', '2 EJES 40 TRC7333', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JDK8613', 3000.00, 'facturado', 72, NULL, 240, 2, 9, '2026-11-17 16:43:21'),
+(242, 'MAERSK', '2026-11-20', '14:00:00', '15-NOV 21-NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO LUEGO POSICIONAR EN GILDAN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTRER (HDC)', 10, '67013196173', 'FFAU7102795', '2 EJES 40', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 75, NULL, NULL, NULL, 9, '2026-11-21 08:50:27'),
+(243, 'MAERSK', '2026-11-20', '14:00:00', '15-NOV 21-NOV', 'RECOGER EQUIPO VACIO DE HONDUMARES A REINTER SAN PEDRO SULA VACIO A REINTER SPS', 'DISTRIBUCIONES UNIVERSALES SA DE CV', 10, 'ASTER', 'CAJU5166936', '2 EJES 40 TRC7273', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'JDK8613', 1810.00, 'facturado', 75, NULL, NULL, NULL, 9, '2026-11-21 08:55:15'),
+(244, 'ALPLA', '2026-11-23', '08:00:00', '22-NOV 28-NOV', 'DE VASTAGO A ALPA EXPOCENTRO A DESCARGAR FURGON.', 'ALMACEN ALPLA HN-SPS', 10, '000-001-08-000864', 'TRA8071', 'N/A', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'TCB8323', 2128.00, 'facturado', 76, NULL, NULL, NULL, 9, '2026-11-24 10:55:47'),
+(245, 'ALPLA', '2026-11-23', '14:00:00', '22-NOV 28-NOV', 'CARGAR EN OFI BODEGA CALPULES Y LLEVARLO A DESCARGA ALMACEN ALPLAS HN-SPS', 'ALMACEN ALPLAS HN-SPS', 10, '000-001-08-000866', 'TRA8071', 'N/A', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'TCB8323', 2128.00, 'facturado', 76, NULL, NULL, NULL, 9, '2026-11-24 11:00:06'),
+(246, 'ALPLA', '2026-11-24', '08:00:00', '22-NOV 28-NOV', 'FURGON VACIO A CARGAR OFI BODEGA ALPLA CALPULES LUEGO DESCARGAR EN ALMACEN ALPLA HN-SPS', 'ALPLA HONDURAS SA', 10, '000-001-08-00869', 'TRB0031', 'N/A', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'TCB8323', 2128.00, 'facturado', 76, NULL, NULL, NULL, 9, '2026-11-25 08:33:14'),
+(247, 'ALPLA', '2026-11-24', '14:00:00', '22-NOV- 28-NOV', 'FURGON VACIO A CARGAR OFI BODEGA ALPLA LUEGO A PREDIO VASTAGO', 'ALPLA HONDURAS SA', 10, '000-001-08-000871', 'TRB0031', 'N/A', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'TCB8323', 2128.00, 'facturado', 76, NULL, NULL, NULL, 9, '2026-11-25 08:36:50'),
+(248, 'MAERSK', '2026-11-24', '14:00:00', '22-NOV 28-NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER SPS Y SUBIR VACIO PARA POSICIONAMIETO EN ZIP VILLANUEVA', 'GILDAN VILLANUEVA', 10, NULL, 'UETU5856861', '2 EJES 40 TRA8441', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 75, NULL, NULL, NULL, 9, '2026-11-25 14:50:13'),
+(249, 'MAERSK', '2026-11-24', '14:00:00', '22-NOV 28-NOV', 'COLOCAR CONTENEDOR EN ANDEN EN BODEGA DE RANSA ESPERAR DESCARGA', 'KIMBERLY CALRK', 10, 'ASTER', 'MIEU3236082', '2 EJES 40 TRA9414', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 1810.00, 'facturado', 75, NULL, 249, 1, 9, '2026-11-27 14:22:16'),
+(250, 'MAERSK', '2026-11-25', NULL, '22-NOV 28-NOV', 'DEL PREDIO VAMER VACIO CONTENEDOR A TCF CAMPANA Y CHASIS A PUCAB1', 'KIMBERLY CLARK', 10, 'ASTER', 'MIEU3236082', '2 EJES 40 TRA9414', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'facturado', 75, NULL, 249, 2, 9, '2026-11-27 14:22:16'),
+(251, 'MAERSK', '2026-11-26', '08:00:00', '22-NOV 28-NOV', 'RECOGER EQUIPO VACIO DE ZIP VILLANUEVA Y ENTREGAR VACIO EN TCF CAMPANA LUEGO CHASIS A PUCAB1', 'HANES CHOLOMA ZIP VILLANUEVA', 10, 'ASTER', 'MRKU5922749', '2 EJES 40 TRC3534', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'TCB8323', 3000.00, 'facturado', 75, NULL, NULL, NULL, 9, '2026-11-27 14:24:49'),
+(252, 'MAERSK', '2026-11-26', '08:00:00', '22-NOV 28-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR VACIO A TCF CAMPANA CHASIS PUCAB1', 'INVERSIONES MULTIPLES', 10, 'ASTER', 'MRKU2021599', '2 EJES 40 TRA8229', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 4810.00, 'facturado', 75, NULL, NULL, NULL, 9, '2026-11-27 14:27:00'),
+(253, 'MAERSK', '2026-11-27', '09:00:00', '22-NOV 28-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE DIRECTO A DESCARGAR LUEGO VACIO A TCF CAMPANA CHASIS PUCAB1', 'AIRE FRIO', 10, 'ASTER', 'TCKU6441745', '2 EJES 40 TRB7945', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 4810.00, 'facturado', 75, NULL, NULL, NULL, 9, '2026-11-27 14:29:56'),
+(254, 'MAERSK', '2026-11-27', '08:00:00', '22-NOV 28-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE DIRECTO A DESCARGAR LUEGO VACIO A TCF CAMPANA CHASIS PUCAB1', 'INMOBILIARIA LA MUNDIAL', 10, 'ASTER', 'TGBU6013401', '2 EJES 40 TRC-7884', 34, 'EDUARDO FALCONERY POLANCO PERELLO', 'TCB8323', 4810.00, 'facturado', 75, NULL, NULL, NULL, 9, '2026-11-27 14:32:20'),
+(255, 'MAERSK', '2026-11-28', '08:00:00', '22-NOV 28-NOV', 'TRASLADO DE EQUIPO CARGADO DE SICARGA AL CLIENTE DIRECTO A DESCARGAR LUEGO VACIO', 'ALMACEN PAJARO AZUL', 10, 'ASTER', 'BSIU9846846', '2 EJES 40 TRC3448', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'TCB8323', 4810.00, 'pendiente', NULL, NULL, NULL, NULL, 9, '2026-11-30 16:18:23'),
+(256, 'MAERSK', '2026-11-30', '08:00:00', '29-NOV 05-DIC', 'BOLETEAR CHASIS DE 40 DE EJES EN REINTER Y POSICIONAR VACIO EN ZIP VILLANUEVA', 'GILDAN VILLANUEVA', 10, '67013325504', 'MIEU4041887', '2 EJES 40', 39, 'EDUARDO ALFREDO GOMEZ MEDINA', 'TCB8323', 3000.00, 'pendiente', NULL, NULL, NULL, NULL, 9, '2026-12-02 09:31:20'),
+(257, 'MAERSK', '2026-12-01', '08:00:00', '30-NOV 05-DIC', 'TRASLADO DE EQUIPO CARGADO DE SICARGA DIRECTO AL CLIENTE A DESCARGAR LUEGO VACIO A PUCAB CONCORDIA CHASIS PUCAB1', 'AGENCIA LA MUNDIAL SA DE CV', 10, 'ASTER', 'HASU4372846', '2 EJES 40 TRC7331', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 4810.00, 'pendiente', NULL, NULL, NULL, NULL, 9, '2026-12-02 13:58:29'),
+(258, 'MAERSK', '2026-11-28', '08:00:00', '22-NOV 28-NOV', 'BOLETEAR CHASIS DE 40 DE 2 EJES EN REINTER Y SUBIR VACIO POSICIONAR EN RIO NANCE', 'GILDAN HONDURAS DISTRIBUTION CENTER HDC', 10, '67013325507', 'TIIU8281676', '2 EJES 40', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'pendiente', NULL, NULL, NULL, NULL, 9, '2026-12-02 14:02:23'),
+(259, 'MAERSK', '2026-11-30', '13:00:00', '29-NOV 05-DIC', 'TRASLADO DE EQUIPO CARGADO DE CORANORTE AL CLIENTE DIRECTO A DESCARGAR LUEGO VACIO A REINTER CONTACTO MELITON TORRES / 8792-0536', 'HUGO ADALBERTO HERNANDEZ CEDILLO', 10, 'ASTER', 'MRSU5940914', '2 EJES 40 TRA9379', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'pendiente', NULL, NULL, NULL, NULL, 9, '2026-12-02 14:08:07'),
+(260, 'MAERSK', '2026-12-02', '08:00:00', '29-NOV 05-DIC', 'TRASLADO DE EQUIPO CARGADO DE SICARGA AL CLIENTE DIRECTO A DESCARGAR LUEGO VACIO A PUCAB CONCORDIA CHASIS PUCAB1', 'AGENCIA LA MUNDIAL SA DE CV', 10, 'ASTER', 'MRKU3372849', '2 EJES 40 TRC3426', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'TCB8323', 4810.00, 'pendiente', NULL, NULL, NULL, NULL, 9, '2026-12-04 08:59:26'),
+(261, 'MAERSK', '2026-12-02', '12:00:00', '29-NOV 05-DIC', 'RECOGER EQUIPO VACIO DE ZIP VILLANUEVA PARA REINTER', 'HANES CHOLOMA ZIP VILLANUEVA', 10, 'ASTER', 'MIEU3445631', '2 EJES 40 TRC3564', 19, 'WILLIAM NORTIE ARDON CRUZ', 'TCB1850', 3000.00, 'pendiente', NULL, NULL, NULL, NULL, 9, '2026-12-04 09:15:01'),
+(262, 'MAERSK', '2026-12-04', '08:00:00', '29-NOV 05-DIC', 'BOLETEAR CHASIS DE 40 DE 2 EJES SUBIR VACIO EN REINTER PARA POSICIONAR VACIO EN RIO NANCE', 'GILDAN MAYAN TEXTILES', 10, '67013474815', 'UETU9252406', '2 EJES 40', 36, 'DONNY MARIANO HERNANDEZ GODOY', 'TCB8323', 3000.00, 'pendiente', NULL, NULL, NULL, NULL, 9, '2026-12-04 13:56:43');
 
 -- --------------------------------------------------------
 
@@ -2626,7 +3698,7 @@ CREATE TABLE `ordenes_trabajo` (
 --
 
 INSERT INTO `ordenes_trabajo` (`id_orden`, `numero_orden`, `fecha_apertura`, `fecha_cierre`, `cliente_id`, `usuario_id`, `placa`, `marca`, `modelo`, `anio`, `color`, `kilometraje`, `numero_motor`, `numero_chasis`, `descripcion_trabajo`, `estado`, `cotizacion_origen_id`, `observaciones`, `fecha_creacion`, `cotizacion_id`) VALUES
-(2, 'OT-2026-001', '2026-09-28', NULL, 2, 7, 'UNIDAD 366', '', '', NULL, '', NULL, 'CHURUMBULO', '', 'TRABAJO 1: BASES PARA LUZ CE CORTESIA ( 4 POR LADO)\nTRABAJO 2: COLGADOR PARA MANGUERAS FRONTALES\nTRABAJO 3: LINEA DE VIDA\nTRABAJO 4: REPARAR PARED FRONTAL, POR LA PARTE INTERNA\nTRABAJO 5: REVISION GENERAL', 'en_proceso', NULL, '', '2026-09-28 11:16:15', NULL),
+(2, 'OT-2026-001', '2026-09-28', '2026-11-21', 2, 7, 'UNIDAD 366', '', '', NULL, '', NULL, 'CHURUMBULO', '', 'TRABAJO 1: BASES PARA LUZ CE CORTESIA ( 4 POR LADO)\nTRABAJO 2: COLGADOR PARA MANGUERAS FRONTALES\nTRABAJO 3: LINEA DE VIDA\nTRABAJO 4: REPARAR PARED FRONTAL, POR LA PARTE INTERNA\nTRABAJO 5: REVISION GENERAL', 'finalizada', NULL, '', '2026-09-28 11:16:15', NULL),
 (3, 'OT-2026-002', '2026-09-28', NULL, 2, 7, 'TROCO BOOSTER', '', '', NULL, '', NULL, '', '', 'TRABAJO 1: FABRICAR TROCO PARA BOOSTER Y PROBADOR DE LUCES', 'borrador', NULL, '', '2026-09-28 11:26:57', NULL),
 (4, 'OT-2026-003', '2026-09-28', NULL, 7, 7, '', '', 'TANQUE', NULL, '', NULL, '', '', 'TRABAJO 1: SOLDADURA EXTERIOR\nTRABAJO 2:  SOLDADURA INTERIOR\nTRABAJO 3: MANTENIMIENTO DE LOS 4 SIN FINES Y SUSTITUIR SUS CHUMACERAS\nTRABAJO 4: INTADO DE LOS 2 BOOM\nTRABAJO 5: MANTENIMIENTO DE CANOA\nTRABAJO 6: REPARACION DE GUARDAFANGOS\nTRABAJO 7: ENGRASE DE SISETMA DE DESCARGA\nTRABAJO 8: REPARACION DE BOOM PLUMA\nTRABAJO 9: SUSTITUCION DE MANGUERAS DAÑADAS', 'borrador', NULL, '', '2026-09-28 11:31:09', NULL),
 (5, 'OT-2026-004', '2026-09-28', NULL, 7, 7, 'TCH3196', '', '', NULL, '', NULL, 'CAMION GRANELERO', '', 'TRABAJO 1: REPARACION DE EJE DE TOMAFUERZA\nTRABAJO 2: REPARACION DE LINEAS DE AIRE DE SUSPENSION TRASERA Y TERCER EJE', 'en_proceso', NULL, '', '2026-09-28 11:37:34', NULL),
@@ -2644,7 +3716,29 @@ INSERT INTO `ordenes_trabajo` (`id_orden`, `numero_orden`, `fecha_apertura`, `fe
 (17, 'OT-2026-016', '2026-10-16', NULL, 2, 7, '612', '', 'PIPA GRANELERA', NULL, '', NULL, '', '', 'TRABAJO 1: FABRICAR BASES PARA LUCES DE CORTESÍAS, CUATRO BASES POR LADO.\nTRABAJO 2: REPARACION DE GUARDAFANGO DELANTERO IZQUIERDO\nTRABAJO 3: FABRICACION DE BUMPER TRASERO Y SUS BASES\nTRABAJO 4: FABRICAR BASE DE MANDOS HIDRAULICOS \nTRABAJO 5: REPARACION DE BASE DE BOOM VERTICAL\nTRABAJO 6: REPARACION DE CANOA\nTRABAJO 7: REPARACION DE ASPAS DE TORNILLO SIN FIN VERTICAL', 'en_proceso', NULL, '', '2026-10-16 11:10:54', NULL),
 (18, 'OT-2026-017', '2026-10-27', NULL, 2, 9, '612', '', 'PIPA GRANELERA', NULL, '', NULL, '', '', 'MOVIMIENTO TALLER ULTRA REPUESTOS', 'en_proceso', NULL, '', '2026-10-27 09:06:39', NULL),
 (19, 'OT-2026-018', '2026-10-31', NULL, 2, 7, 'UNIDAD 486', '', 'CAMION GRANELERO', NULL, '', NULL, '', '', 'TRABAJO 1: REPARACION DE PIERNA DE EJE DE LEVANTE, MATERIAL Y MANO DE OBRA', 'en_proceso', NULL, '', '2026-10-31 07:46:58', NULL),
-(20, 'OT-2026-019', '2026-11-03', NULL, 2, 9, '617', '', 'PIPA GRANELERA', NULL, '', NULL, '', '', 'TRASLADO DE PLANTEL VAMER A ULTRA REPUESTOS SPS', 'borrador', NULL, '', '2026-11-03 15:23:13', NULL);
+(20, 'OT-2026-019', '2026-11-03', NULL, 2, 9, '617', '', 'PIPA GRANELERA', NULL, '', NULL, '', '', 'TRASLADO DE PLANTEL VAMER A ULTRA REPUESTOS SPS', 'en_proceso', NULL, '', '2026-11-03 15:23:13', NULL),
+(21, 'OT-2026-020', '2026-11-09', NULL, 2, 7, '602', 'TRA4746', 'PIPA GRANELERA', NULL, '', NULL, '', '', 'TRABAJO 1: AJUSTAR TORNILLOS DE TANDEM\nTRABAJO 2: REPARAR FISURAS EN PAREDES\nTRABAJO 3: FUGA DE ACEITE HIDRÁULICO EN UN TAPÓN DEL MANDO TRIPLE\nTRABAJO 4: MANIVELAS DURAS AL ESTAR CARGADO, CUESTA QUE ABRAN.\nTRABAJO 5: CAMBIAR TORNILLOS DE ABRAZADERA DE TUBO VERTICAL  \nTRABAJO 6: FIJAR CORRECTAMENTE TOLVA DE CADENA\nTRABAJO 7: FABRICAR E INSTALAR COLGADOR DE MANGUERAS FRONTALES.\nTRABAJO 8: INSTALAR BASES PARA LUCES CORTESÍAS (2 POR LADO)', 'en_proceso', NULL, 'OT_S602_091126_1102', '2026-11-09 13:40:53', NULL),
+(22, 'OT-2026-021', '2026-11-09', NULL, 2, 7, '599', '', 'PIPA GRANELERA', NULL, '', NULL, '', '', 'TRABAJO 1: FABRICAR PORTA STOP DE BOMPER. (SOLO DOS LUCES POR LADO Y LA CORTESÍA LATERAL DE 2PULG)\nTRABAJO 2: TAPADERA DE TUBO SUPERIOR ANDA FLOJA (ANDA AMARRADA CON CINTA)\nTRABAJO 3: INSTALAR PROTECTOR A REPOSADOR DE TUBO SUPERIOR.\nTRABAJO 4: FABRICAR E INSTALAR COLGADOR DE MANGUERAS FRONTAL.\nTRABAJO 5: INSTALAR LÍNEA DE VIDA.\nTRABAJO 6: CAJA DE MANDOS (FABRICAR MECANISMO PARA CERRAR PUERTA Y REPARAR FISURAS\nTRABAJO 7: TORNILLOS FLOJOS QUE SUJETAN TANDEM', 'borrador', NULL, 'OT_S599_091126_1119', '2026-11-09 13:44:20', NULL),
+(23, 'OT-2026-022', '2026-11-10', NULL, 17, 7, '', '', '', NULL, '', NULL, '', '', 'TRABAJO 1: CAMBIO DE 6 CHANELES', 'en_proceso', NULL, '', '2026-11-10 10:14:37', NULL),
+(24, 'OT-2026-023', '2026-11-13', NULL, 2, 7, '364', 'PIPA', '', NULL, '', NULL, '', '', 'TRABAJO 1: HANGER FISURADOS\nTRABAJO 2: BASE DE BOLSAS DE SUSPENSIÓN DAÑADAS.\nTRABAJO 3: REPARAR PARTES DAÑADAS CON FISURAS EN ALUMINIO \nTRABAJO 4: BASE PARA LUZ DE TRABAJO DEL TUBO SUPERIOR DE DESCARGA.\nTRABAJO 5: SUMINISTRO Y CAMBIO DE AMORTIGUADOR DAÑADO.', 'en_proceso', NULL, 'INSTALAR BASE Y ESCUADRA CON CHUMACERAS, Y COLGADOR DE MANGUERAS', '2026-11-13 09:59:15', NULL),
+(25, 'OT-2026-024', '2026-11-13', NULL, 1, 7, 'PIPA 12', '', 'PIPA GRANELERA', NULL, '', NULL, '', '', 'TRABAJO 1: PINTURA DE LOS BOOM EN BLANCO\nTRABAJO 2: FABRICAR GUARDA DE CADENA \nTRABAJO 3: INSTALAR CADENA NUEVA\nTRABAJO 4: MANTENIMIENTO GENERAL\nTRABAJO 5: PINTURA DE DEFENSA TRASERA\nTRABAJO 6: PINTURA DE GUARDAFANGOS, PORTALLANTAS Y CAJA \nTRABAJO 7: MANTENIMIENTO DE SINFINES\nTRABAJO 8: FABRICAR BASE DE DESCANSO DE BOOM VERTICAL\nTRABAJO 9: PINTAS BASES DE PATAS \nTRABAJO 10: PINTAR MANIVELAS \nTRABAJO 11: FABRICAR BASE Y ESCUADRA DE COLGADOR DE MANGUERAS FRONTALES\nTRABAJO 12: FABRICAR COLGADOR DE MANGUERAS', 'en_proceso', NULL, '', '2026-11-13 10:07:29', NULL),
+(26, 'OT-2026-025', '2026-11-13', NULL, 8, 7, 'LOWBOY', '', 'LOWBOY', NULL, '', NULL, '', '', 'TRABAJO 1: CAMBIO DE MADERA DE PISO', 'en_proceso', NULL, '', '2026-11-13 10:08:47', NULL),
+(27, 'OT-2026-026', '2026-11-13', NULL, 8, 7, 'LOWBOY', '', 'LOWBOY', NULL, '', NULL, '', '', 'TRABAJO 1: REPARACION DE SOLDADURA Y RECONSTRUCCION DE CUELLO DE GANZO \nTRABAJO 2: PINTURA GENERAL', 'en_proceso', NULL, '', '2026-11-13 10:09:40', NULL),
+(28, 'OT-2026-027', '2026-11-26', NULL, 2, 7, '534', '', 'CAMION GRANELERO', NULL, '', NULL, '', '', 'TRABAJO 1 INSTALACION DE TORNILLOS QUE SOSTIENEN ACOPLE HIDROMOTOR AL SINFÍN Y REMACHES\nTRABAJO 2 INSTALARLE 8  BASES PARA LUCES DE CORTESÍAS (ESTE LLEVARÍA 4 BASES POR LADO)\nTRABAJO 3 INSTALAR SOPORTE PARA COLGAR ESCOBA.', 'en_proceso', NULL, 'OT_S616_251126_0843', '2026-11-26 08:50:45', NULL),
+(29, 'OT-2026-028', '2026-11-26', NULL, 2, 7, '616', '', 'PIPA GRANELERA', NULL, '', NULL, '', '', 'TRABAJO 1 REPARAR BASE Y CAJA GIRATORIA DE TUBO VERTICAL Y SUMINISTRO DE CHUMACERA', 'en_proceso', NULL, '', '2026-11-26 08:51:30', NULL),
+(30, 'OT-2026-029', '2026-11-26', NULL, 2, 7, 'UNIDAD 487', '', 'CAMION GRANELERO', NULL, '', NULL, '', '', 'TRABAJO 1 REPARAR DAÑO EN CAJA TRASERA DE SINFÍN DE PISO Y AJUSTAR TORNILLOS DE SUJECION DEL TANQUE A CHASIS\nTRABAJO 2 INSTALAR BASES PARA LUCES DE CORTESÍA EN TANQUE (TRES BASES POR LADO)\nTRABAJO 3 FABRICAR BASE PARA PORTAR CONOS. CON CADENA. LOS CONOS LOS ANDA DENTRO DE CABINA.', 'en_proceso', NULL, '', '2026-11-26 08:52:54', NULL),
+(31, 'OT-2026-030', '2026-11-26', NULL, 18, 7, 'FURGON', 'TCF2587', 'FURGON SECO', NULL, 'BLANCO', NULL, '', '', 'TRABAJO 1 CAMBIO DE 8 CHANELES', 'en_proceso', NULL, '', '2026-11-26 08:57:33', NULL),
+(32, 'OT-2026-031', '2026-11-26', NULL, 8, 7, 'R-19', 'TRB1003', 'LOWBOY', NULL, 'AMARILLO', NULL, '', '', 'TRABAJO 1 REPARACION DE PISTON DE CUELLO DE GANZO', 'borrador', NULL, '', '2026-11-26 09:04:39', NULL),
+(33, 'OT-2026-032', '2026-11-26', NULL, 11, 7, 'PIPA TRC6019', 'TRC6019', 'PIPA GRANELERA', NULL, '', NULL, '', '', 'TRABAJO 1 PULIDO DE CANOA DE PIPA', 'borrador', NULL, '', '2026-11-26 09:08:42', NULL),
+(34, 'OT-2026-033', '2026-11-28', NULL, 18, 7, 'REFFER', '', '', NULL, '', NULL, '', '', 'REPARACION DE COSTADO LATERAL DERECHO\nTRABAJO 1 CAMBIAR 8 PARALES LATERALES DERECHO PARTE TRASERA', 'en_proceso', 85, 'Activada por aprobación de la cotización COT-2026-085', '2026-11-28 10:08:26', NULL),
+(35, 'OT-2026-034', '2026-11-28', '2026-11-28', 2, 7, '613', '', 'CAMION GRANELERO', NULL, '', NULL, '', '', 'TRABAJO 1 REPARACION DE SOLDADURA DE ESCALERA\nTRABAJO 2 SOLDADURA DE GUARDA FANGO DEL LADO DE LOS MANDOS *\nTRABAJO 3 REPARACION DE SOLDADURAS DE BOOM VERTICAL\nTRABAJO 4 REPARACION DE FISURAS LATERALES IZQ Y DER\nTRABAJO 5 REPARACION DE 2 COMPUERTAS DE CANOA', 'finalizada', NULL, 'SOLICITUD SOL-2026-002 — SOLICITÓ: OSMAR ANTONIO JOVEL GUEVARA\nOT_S613_271126_1125', '2026-11-28 10:22:30', NULL),
+(36, 'OT-2026-035', '2026-11-30', NULL, 8, 6, '17250', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'INSTALACIÓN DE 3 LÁMINAS DE METAL ANTIDERRAPANTE EN PISO.\nREPARAR FILTRACIONES DE AGUA EN PAREDES Y TECHO\nINSTALAR EMPAQUES DE COMPUERTA PARA ELIMINAR FILTRACIÓN DE LUZ\nINSTALAR LUZ EN INTERIOR DEL CAJÓN', 'en_proceso', 79, 'Activada por aprobación de la cotización COT-2026-079 · OT cliente: D602611 · OC: OC00001220', '2026-11-30 10:37:39', NULL),
+(37, 'OT-2026-036', '2026-12-04', NULL, 8, 7, '17250', '', 'CAMION', NULL, '', NULL, '', '', 'TRABAJO 1  INSTALACION DE PISO DE METAL MATERIALES LAM. HIERRO ANTIDERRAPANTE RHINOCERONTE 3/32-4X8 SIKAFLEX CONSUMIBLES PINTURA TORNILLOS DE PISO EMPAQUE PARA PUERTA LUZ DE CAJON Y CABLE', 'en_proceso', NULL, 'Solicitud SOL-2026-005 — solicitó: OSMAR ANTONIO JOVEL GUEVARA', '2026-12-04 11:34:42', NULL),
+(38, 'OT-2026-037', '2026-12-04', '2026-12-04', 2, 7, 'UNIDAD 487', '', '', NULL, '', NULL, '', '', 'TRABAJO 11. REPARAR VARIAS SOLDADURAS (  REFUERSOS DE GAURDAFANGO IZQ, REPARACION BASE DEL BOOM PLUMA)\nTRABAJO 2. ASEGURAR FIJACIÓN DE TORNILLOS QUE SUJETAN TANQUE AL CHASIS.', 'finalizada', NULL, 'SOLICITUD SOL-2026-008 — SOLICITÓ: OSMAR ANTONIO JOVEL GUEVARA\n\nOT_S487_031226_0956', '2026-12-04 11:59:57', NULL),
+(39, 'OT-2026-038', '2026-12-04', NULL, 2, 7, '603', '', 'PIPA GRANELERA', NULL, '', NULL, '', '', 'TRABAJO 1 RECONSTRUCCION DE SOPORTE DE TUBO VERTICAL Y FABRICAR SOPORTES', 'en_proceso', NULL, 'SOLICITUD SOL-2026-009 — SOLICITÓ: OSMAR ANTONIO JOVEL GUEVARA\n\nOT_S603_031226_1345', '2026-12-04 12:04:38', NULL),
+(40, 'OT-2026-039', '2026-12-04', NULL, 7, 7, '.', '', 'PIPA GRANELERA', NULL, '', NULL, '', '', 'TRABAJO 1 FABRICACION DE BANDA TRANSPORTADORA', 'en_proceso', NULL, '', '2026-12-04 12:06:34', NULL),
+(41, 'OT-2026-040', '2026-12-04', '2026-12-04', 2, 7, '613', '', 'CAMION GRANELERO', NULL, '', NULL, '', '', 'TRABAJO 1 REPARACION DE BASE Y CAJA DE GIRO DEL BOOM VERTICAL', 'cotizado', NULL, 'SOLICITUD SOL-2026-010 — SOLICITÓ: OSMAR ANTONIO JOVEL GUEVARA\n\n OT_S613_011226_1027', '2026-12-04 13:40:18', NULL),
+(42, 'OT-2026-041', '2026-12-04', '2026-12-04', 1, 7, 'PIPA 01', '', '', NULL, '', NULL, '', '', 'ASISTENCIA EN GRANJA  MARTA GARAY, DESMONAJE Y MONTAJE DE SIN FIN DAÑADO\nFABRICACION DE 1 SECCION DE TRANSPORTADOR DE ALIMENTOS', 'finalizada', NULL, 'Solicitud SOL-2026-011 — solicitó: OSMAR ANTONIO JOVEL GUEVARA', '2026-12-04 14:25:36', NULL);
 
 --
 -- Disparadores `ordenes_trabajo`
@@ -2721,7 +3815,15 @@ INSERT INTO `orden_tecnicos` (`id`, `orden_id`, `empleado_id`) VALUES
 (10, 16, 20),
 (12, 18, 19),
 (13, 19, 17),
-(14, 20, 19);
+(14, 20, 19),
+(15, 31, 17),
+(16, 32, 1),
+(19, 33, 1),
+(18, 33, 18),
+(21, 37, 22),
+(23, 38, 22),
+(24, 39, 17),
+(25, 40, 1);
 
 -- --------------------------------------------------------
 
@@ -2785,11 +3887,24 @@ INSERT INTO `pagos_clientes` (`id_pago`, `factura_id`, `cliente_id`, `usuario_id
 (32, 36, 8, 8, '2026-10-13', 12000.25, 104.35, 1304.38, 10591.52, 'transferencia', '594107563', 'Pago de factura', 'aplicado', '2026-10-13 15:06:25'),
 (33, 40, 8, 8, '2026-10-13', 56810.00, 494.00, 6175.00, 50141.00, 'transferencia', '594107562', 'Pago de factura', 'aplicado', '2026-10-13 15:08:29'),
 (34, 38, 3, 8, '2026-10-14', 33350.00, 290.00, 0.00, 33060.00, 'transferencia', '1254', 'Pago de factura', 'aplicado', '2026-10-15 08:39:46'),
-(35, 56, 15, 6, '2026-10-26', 5520.00, 0.00, 0.00, 0.00, 'efectivo', NULL, 'Pago factura 000-001-01-00000055', 'aplicado', '2026-10-26 10:41:15'),
+(35, 56, 15, 6, '2026-10-26', 5520.00, 0.00, 0.00, 5520.00, 'transferencia', '412488091', 'Pago factura 000-001-01-00000055', 'aplicado', '2026-10-26 10:41:15'),
 (36, 55, 3, 6, '2026-10-21', 50460.84, 0.00, 0.00, 50460.84, 'transferencia', '1259', 'Pago de factura', 'aplicado', '2026-10-26 15:49:29'),
 (37, 57, 3, 6, '2026-10-27', 297340.92, 2585.57, 0.00, 294755.35, 'transferencia', '1264', 'Pago de factura', 'aplicado', '2026-10-28 14:10:04'),
-(38, 65, 15, 6, '2026-10-29', 1840.00, 0.00, 0.00, 0.00, 'efectivo', NULL, 'Pago factura 000-001-01-00000064', 'aplicado', '2026-10-29 14:30:43'),
-(39, 66, 15, 8, '2026-11-03', 3680.00, 0.00, 0.00, 3680.00, 'transferencia', '412476767', 'Pago de factura', 'aplicado', '2026-11-03 15:52:43');
+(38, 65, 15, 6, '2026-10-29', 1840.00, 0.00, 0.00, 1840.00, 'transferencia', '280025336', 'Pago factura 000-001-01-00000064', 'aplicado', '2026-10-29 14:30:43'),
+(39, 66, 15, 8, '2026-11-03', 3680.00, 0.00, 0.00, 3680.00, 'transferencia', '412476767', 'Pago de factura', 'aplicado', '2026-11-03 15:52:43'),
+(40, 63, 10, 6, '2026-11-06', 42167.62, 0.00, 0.00, 42167.62, 'transferencia', '600408420', 'Pago de factura', 'aplicado', '2026-11-07 07:43:11'),
+(41, 62, 3, 6, '2026-11-07', 2647.67, 23.02, 0.00, 2624.65, 'transferencia', '1276', 'Pago de factura', 'aplicado', '2026-11-09 15:52:28'),
+(42, 64, 3, 6, '2026-11-07', 16482.38, 143.33, 0.00, 16339.05, 'transferencia', '1276', 'Pago de factura', 'aplicado', '2026-11-09 15:52:51'),
+(43, 68, 15, 6, '2026-11-11', 17250.00, 0.00, 0.00, 17250.00, 'transferencia', '70165374', 'Pago de factura', 'aplicado', '2026-11-16 12:35:34'),
+(44, 45, 3, 6, '2026-11-14', 29497.50, 256.50, 0.00, 29241.00, 'transferencia', '1284', 'Pago de factura', 'aplicado', '2026-11-16 12:48:18'),
+(45, 44, 3, 6, '2026-11-14', 22655.00, 197.00, 0.00, 22458.00, 'transferencia', '1284', 'Pago de factura', 'aplicado', '2026-11-16 12:48:43'),
+(46, 47, 3, 6, '2026-11-14', 29900.00, 260.00, 0.00, 29640.00, 'transferencia', '1284', 'Pago de factura', 'aplicado', '2026-11-16 12:49:02'),
+(47, 69, 3, 6, '2026-11-21', 54625.00, 475.00, 0.00, 54150.00, 'transferencia', '1291', 'Pago de factura', 'aplicado', '2026-11-23 08:33:14'),
+(48, 53, 10, 6, '2026-11-19', 2447.20, 0.00, 0.00, 2447.20, 'transferencia', '412449212', 'Pago de factura', 'aplicado', '2026-11-23 08:33:59'),
+(49, 63, 10, 6, '2026-11-23', 48412.13, 0.00, 0.00, 48412.13, 'transferencia', '412449212', 'Pago de factura', 'aplicado', '2026-11-23 08:37:08'),
+(50, 74, 3, 6, '2026-11-28', 2404.97, 20.91, 0.00, 2384.06, 'transferencia', '1296', 'Pago de factura', 'aplicado', '2026-11-30 13:46:34'),
+(51, 73, 3, 6, '2026-11-28', 267798.82, 2328.69, 0.00, 265470.13, 'transferencia', '1296', 'Pago de factura', 'aplicado', '2026-11-30 13:46:49'),
+(52, 70, 10, 6, '2026-11-27', 40000.00, 0.00, 0.00, 40000.00, 'transferencia', '412464039', 'Pago de factura', 'aplicado', '2026-11-30 13:48:58');
 
 -- --------------------------------------------------------
 
@@ -2844,12 +3959,12 @@ INSERT INTO `permisos` (`id_permiso`, `rol_id`, `modulo`, `puede_ver`, `puede_cr
 (34, 2, 'planillas', 0, 0, 0, 0),
 (146, 4, 'usuarios', 0, 0, 0, 0),
 (147, 4, 'roles', 0, 0, 0, 0),
-(150, 4, 'cotizaciones', 0, 0, 0, 0),
+(150, 4, 'cotizaciones', 1, 0, 0, 0),
 (151, 4, 'facturacion', 0, 0, 0, 0),
 (153, 4, 'compras', 1, 1, 1, 1),
 (154, 4, 'pagos', 0, 0, 0, 0),
 (155, 4, 'planillas', 0, 0, 0, 0),
-(156, 4, 'reportes', 1, 1, 1, 0),
+(156, 4, 'reportes', 1, 1, 1, 1),
 (175, 3, 'usuarios', 0, 0, 0, 0),
 (176, 3, 'roles', 0, 0, 0, 0),
 (178, 3, 'ordenes_trabajo', 0, 0, 0, 0),
@@ -2910,8 +4025,8 @@ INSERT INTO `permisos` (`id_permiso`, `rol_id`, `modulo`, `puede_ver`, `puede_cr
 (406, 4, 'reportes_ventas', 0, 0, 0, 0),
 (407, 4, 'reportes_cxc', 0, 0, 0, 0),
 (408, 4, 'reportes_retenciones', 0, 0, 0, 0),
-(409, 4, 'reportes_rentabilidad', 1, 1, 1, 0),
-(410, 4, 'reportes_inventario', 1, 1, 1, 0),
+(409, 4, 'reportes_rentabilidad', 1, 1, 1, 1),
+(410, 4, 'reportes_inventario', 1, 1, 1, 1),
 (1411, 1, 'recibos', 1, 1, 1, 1),
 (1412, 2, 'recibos', 0, 0, 0, 0),
 (1413, 3, 'recibos', 1, 1, 1, 1),
@@ -2950,7 +4065,33 @@ INSERT INTO `permisos` (`id_permiso`, `rol_id`, `modulo`, `puede_ver`, `puede_cr
 (1561, 1, 'marcaciones', 1, 1, 1, 1),
 (1562, 2, 'marcaciones', 0, 0, 0, 0),
 (1563, 3, 'marcaciones', 1, 1, 1, 1),
-(1564, 4, 'marcaciones', 0, 0, 0, 0);
+(1564, 4, 'marcaciones', 0, 0, 0, 0),
+(1649, 1, 'reportes_movimientos', 1, 1, 1, 1),
+(1650, 2, 'reportes_movimientos', 1, 0, 0, 0),
+(1651, 3, 'reportes_movimientos', 1, 0, 0, 0),
+(1652, 4, 'reportes_movimientos', 1, 1, 1, 1),
+(1653, 5, 'reportes_movimientos', 1, 1, 1, 1),
+(1706, 5, 'marcaciones', 0, 0, 0, 0),
+(1714, 1, 'reportes_pagos', 1, 1, 1, 1),
+(1715, 3, 'reportes_pagos', 1, 0, 0, 0),
+(1716, 2, 'reportes_pagos', 0, 0, 0, 0),
+(1717, 4, 'reportes_pagos', 0, 0, 0, 0),
+(1718, 5, 'reportes_pagos', 0, 0, 0, 0),
+(1721, 1, 'backups', 1, 1, 1, 1),
+(1722, 2, 'backups', 0, 0, 0, 0),
+(1723, 3, 'backups', 0, 0, 0, 0),
+(1724, 4, 'backups', 0, 0, 0, 0),
+(1725, 5, 'backups', 0, 0, 0, 0),
+(1790, 1, 'carnets', 1, 1, 1, 1),
+(1791, 3, 'carnets', 1, 1, 1, 1),
+(1792, 2, 'carnets', 0, 0, 0, 0),
+(1793, 4, 'carnets', 0, 0, 0, 0),
+(1794, 5, 'carnets', 0, 0, 0, 0),
+(1797, 1, 'solicitudes', 1, 1, 1, 1),
+(1798, 2, 'solicitudes', 1, 0, 0, 0),
+(1799, 4, 'solicitudes', 1, 1, 1, 1),
+(1800, 3, 'solicitudes', 0, 0, 0, 0),
+(1801, 5, 'solicitudes', 1, 1, 1, 1);
 
 -- --------------------------------------------------------
 
@@ -3008,7 +4149,11 @@ INSERT INTO `planillas` (`id_planilla`, `periodo_mes`, `periodo_anio`, `quincena
 (205, 9, '2026', '2da', '2026-09-30', 43000.00, 0.00, 0.00, 0.00, 0.00, 1079.22, 4390.01, 39869.99, '', 'cerrada', 8, 1, '2026-10-20 09:30:34'),
 (209, 9, '2026', '2da', '2026-09-30', 188000.00, 0.00, 0.00, 0.00, 0.00, 3597.36, 17670.95, 193769.35, '', 'cerrada', 8, 2, '2026-10-20 10:18:01'),
 (215, 10, '2026', '2da', '2026-10-31', 43000.00, 0.00, 0.00, 0.00, 0.00, 1079.22, 7155.68, 35844.32, '', 'cerrada', 8, 1, '2026-10-30 09:00:39'),
-(218, 10, '2026', '2da', '2026-10-31', 225250.00, 0.00, 0.00, 0.00, 0.00, 3885.16, 35318.51, 221082.49, '', 'cerrada', 8, 2, '2026-11-03 11:00:23');
+(218, 10, '2026', '2da', '2026-10-31', 225250.00, 0.00, 0.00, 0.00, 0.00, 3885.16, 35318.51, 221082.49, '', 'cerrada', 8, 2, '2026-11-03 11:00:23'),
+(228, 11, '2026', '1ra', '2026-11-15', 211250.00, 0.00, 0.00, 0.00, 0.00, 0.00, 3900.00, 236285.00, '', 'borrador', 8, 2, '2026-11-30 14:09:49'),
+(229, 11, '2026', '1ra', '2026-11-15', 43000.00, 0.00, 0.00, 0.00, 0.00, 0.00, 9600.00, 34800.00, '', 'borrador', 8, 1, '2026-11-30 14:12:26'),
+(234, 11, '2026', '2da', '2026-11-30', 203750.00, 0.00, 0.00, 0.00, 0.00, 3309.58, 8092.92, 222912.08, '', 'borrador', 8, 2, '2026-11-30 15:27:59'),
+(235, 11, '2026', '2da', '2026-11-30', 43000.00, 0.00, 0.00, 0.00, 0.00, 1079.22, 1079.22, 41920.78, '', 'borrador', 8, 1, '2026-11-30 15:30:16');
 
 -- --------------------------------------------------------
 
@@ -3046,7 +4191,7 @@ INSERT INTO `proveedores` (`id_proveedor`, `nombre`, `rtn`, `telefono`, `direcci
 (11, 'INVERSIONES PALCON S. DE R.L. DE C.V.', '', '', '', '', '', 'activo', '2026-07-30 13:30:46'),
 (12, 'INVERSIONES EBEN EZER', '', '', '', '', '', 'activo', '2026-07-30 13:30:54'),
 (13, 'GRUPO HMC S.A.', '', '', '', '', '', 'activo', '2026-07-30 13:30:59'),
-(14, 'CEMCOL COMERCIAL, S.A DE C.V.', '', '', '', '', '', 'activo', '2026-07-30 13:31:07'),
+(14, 'CEMCOL COMERCIAL, S.A DE C.V.', '05019000046793', '', '', '', '', 'activo', '2026-07-30 13:31:07'),
 (15, 'YC INDUSTRIAL S. DE R.L.', '', '', '', '', '', 'activo', '2026-07-30 13:31:14'),
 (16, 'ABOGADA DENIA MAYTE VILLANUEVA RIVERA', '', '', '', '', '', 'activo', '2026-07-30 13:31:21'),
 (17, 'UNO HONDURAS S.A DE C.V', '08029995457769', '', '', '', '', 'activo', '2026-09-12 11:47:10'),
@@ -3055,7 +4200,11 @@ INSERT INTO `proveedores` (`id_proveedor`, `nombre`, `rtn`, `telefono`, `direcci
 (20, 'FERRETERIA ZUMMAR S.A. DE C.V.', '', '', '', '', '', 'activo', '2026-09-12 11:50:15'),
 (21, 'REPUESTOS PARA CAMIONES , S.A DE C.V.', '', '', '', '', '', 'activo', '2026-09-12 11:50:39'),
 (22, 'AGENCIA LA MUNDIAL, S.A DE C.V', '05019026315890', '', '', '', '', 'activo', '2026-09-17 12:54:19'),
-(23, 'FERRETERIA CALPULES S. DE R.L', '05019998173837', '', '', '', '', 'activo', '2026-10-06 11:53:25');
+(23, 'FERRETERIA CALPULES S. DE R.L', '05019998173837', '', '', '', '', 'activo', '2026-10-06 11:53:25'),
+(24, 'GASOLINERA UNO BELLA VISTA', '05019019094968', '', '', '', '', 'activo', '2026-11-06 09:59:28'),
+(25, 'SERCOM DE HONDURAS S.A DE C.V', '08019003250060', '', '', '', '', 'activo', '2026-11-06 10:08:44'),
+(26, 'ACCESORIOS PARA COMPUTADORAS Y OFICINAS S.A DE C.V', '05019995108892', '', '', '', '', 'activo', '2026-11-06 10:10:27'),
+(27, 'MUNICIPALIDAD DE PUERTO CORTES', '03019000044953', '', '', '', '', 'activo', '2026-11-07 09:50:02');
 
 -- --------------------------------------------------------
 
@@ -3106,10 +4255,41 @@ INSERT INTO `recibos` (`id_recibo`, `numero`, `correlativo`, `fecha`, `semana`, 
 (14, '000-001-01-00000014', 14, '2026-10-28', NULL, 17, 'WALTER ISAIAS OVIEDO ESPINAL', '0609-1996-00452', NULL, 1076.46, 0.00, 1076.46, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 215, 8, '2026-10-28 13:46:45'),
 (15, '000-001-01-00000015', 15, '2026-10-28', 4, 37, 'VICTOR MANUEL VIERA VAN GELDREN', '0501-1970-07914', NULL, 500.00, 0.00, 500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 218, 8, '2026-10-29 10:35:02'),
 (16, '000-001-01-00000016', 16, '2026-10-29', 4, 37, 'VICTOR MANUEL VIERA VAN GELDREN', '0501-1970-07914', NULL, 666.00, 0.00, 666.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 218, 8, '2026-10-29 16:44:46'),
-(17, '000-001-01-00000017', 17, '2026-11-02', 1, 36, 'DONNY MARIANO HERNANDEZ GODOY', '1503-1978-01296', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', NULL, 8, '2026-11-02 10:50:27'),
-(18, '000-001-01-00000018', 18, '2026-11-02', 1, 37, 'VICTOR MANUEL VIERA VAN GELDREN', '0501-1970-07914', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', NULL, 8, '2026-11-02 15:58:54'),
-(19, '000-001-01-00000019', 19, '2026-11-02', 1, 25, 'RUBEN DARIO RODRIGUEZ AMAYA', '0509-1967-00116', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', NULL, 8, '2026-11-02 16:00:42'),
-(20, '000-001-01-00000020', 20, '2026-11-02', 1, 19, 'WILLIAM NORTIE ARDON CRUZ', '0703-1981-05217', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', NULL, 8, '2026-11-02 16:01:16');
+(17, '000-001-01-00000017', 17, '2026-11-02', 1, 36, 'DONNY MARIANO HERNANDEZ GODOY', '1503-1978-01296', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 228, 8, '2026-11-02 10:50:27'),
+(18, '000-001-01-00000018', 18, '2026-11-02', 1, 37, 'VICTOR MANUEL VIERA VAN GELDREN', '0501-1970-07914', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 228, 8, '2026-11-02 15:58:54'),
+(19, '000-001-01-00000019', 19, '2026-11-02', 1, 25, 'RUBEN DARIO RODRIGUEZ AMAYA', '0509-1967-00116', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 228, 8, '2026-11-02 16:00:42'),
+(20, '000-001-01-00000020', 20, '2026-11-02', 1, 19, 'WILLIAM NORTIE ARDON CRUZ', '0703-1981-05217', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 228, 8, '2026-11-02 16:01:16'),
+(21, '000-001-01-00000021', 21, '2026-11-15', NULL, 16, 'MELVIN DANILSON GOMEZ AGUILAR', '0606-1992-01062', NULL, 500.00, 0.00, 500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 228, 8, '2026-11-07 11:50:49'),
+(22, '000-001-01-00000022', 22, '2026-11-09', 2, 36, 'DONNY MARIANO HERNANDEZ GODOY', '1503-1978-01296', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 228, 8, '2026-11-09 09:09:36'),
+(23, '000-001-01-00000023', 23, '2026-11-09', 2, 37, 'VICTOR MANUEL VIERA VAN GELDREN', '0501-1970-07914', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 228, 8, '2026-11-09 09:11:02'),
+(24, '000-001-01-00000024', 24, '2026-11-09', 2, 25, 'RUBEN DARIO RODRIGUEZ AMAYA', '0509-1967-00116', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 228, 8, '2026-11-09 09:11:42'),
+(25, '000-001-01-00000025', 25, '2026-11-09', 2, 19, 'WILLIAM NORTIE ARDON CRUZ', '0703-1981-05217', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 228, 8, '2026-11-09 09:12:27'),
+(26, '000-001-01-00000026', 26, '2026-11-14', NULL, 1, 'ANGEL DANIEL GUDIEL DIAZ', '1503-1992-00266', NULL, 2000.00, 0.00, 2000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 229, 8, '2026-11-11 11:36:28'),
+(27, '000-001-01-00000027', 27, '2026-11-16', 3, 25, 'RUBEN DARIO RODRIGUEZ AMAYA', '0509-1967-00116', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 234, 8, '2026-11-16 16:55:30'),
+(28, '000-001-01-00000028', 28, '2026-11-16', 3, 36, 'DONNY MARIANO HERNANDEZ GODOY', '1503-1978-01296', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', 'PENDIENTE', 'emitido', 234, 8, '2026-11-18 09:02:28'),
+(29, '000-001-01-00000029', 29, '2026-11-23', 3, 37, 'VICTOR MANUEL VIERA VAN GELDREN', '0501-1970-07914', NULL, 1000.00, 0.00, 1000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', 'PENDIENTE 2500', 'emitido', 234, 8, '2026-11-18 09:04:19'),
+(30, '000-001-01-00000030', 30, '2026-11-16', 3, 19, 'WILLIAM NORTIE ARDON CRUZ', '0703-1981-05217', NULL, 500.00, 0.00, 500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 234, 8, '2026-11-18 09:05:44'),
+(31, '000-001-01-00000031', 31, '2026-11-14', NULL, 16, 'MELVIN DANILSON GOMEZ AGUILAR', '0606-1992-01062', NULL, 1000.00, 0.00, 1000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'anulado', NULL, 8, '2026-11-23 10:46:51'),
+(32, '000-001-01-00000032', 32, '2026-11-14', NULL, 17, 'WALTER ISAIAS OVIEDO ESPINAL', '0609-1996-00452', NULL, 1000.00, 0.00, 1000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 229, 8, '2026-11-23 10:47:51'),
+(33, '000-001-01-00000033', 33, '2026-11-14', NULL, 22, 'JASON ARIEL ACEVEDO MEJIA', '0501-2005-02527', NULL, 1000.00, 0.00, 1000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 229, 8, '2026-11-23 10:48:20'),
+(34, '000-001-01-00000034', 34, '2026-11-14', NULL, 32, 'FRANKLIN DONAY LIRA MARADIAGA', '0719-1989-00485', NULL, 1000.00, 0.00, 1000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 229, 8, '2026-11-23 10:49:19'),
+(35, '000-001-01-00000035', 35, '2026-11-14', NULL, 1, 'ANGEL DANIEL GUDIEL DIAZ', '1503-1992-00266', NULL, 1000.00, 0.00, 1000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 229, 8, '2026-11-23 11:12:11'),
+(36, '000-001-01-00000036', 36, '2026-11-14', NULL, 17, 'WALTER ISAIAS OVIEDO ESPINAL', '0609-1996-00452', NULL, 1000.00, 0.00, 1000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 229, 8, '2026-11-23 11:12:51'),
+(37, '000-001-01-00000037', 37, '2026-11-14', NULL, 22, 'JASON ARIEL ACEVEDO MEJIA', '0501-2005-02527', NULL, 1000.00, 0.00, 1000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 229, 8, '2026-11-23 11:13:53'),
+(38, '000-001-01-00000038', 38, '2026-11-16', NULL, 16, 'MELVIN DANILSON GOMEZ AGUILAR', '0606-1992-01062', NULL, 1000.00, 0.00, 1000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'anulado', NULL, 8, '2026-11-23 11:16:30'),
+(39, '000-001-01-00000039', 39, '2026-11-14', NULL, 32, 'FRANKLIN DONAY LIRA MARADIAGA', '0719-1989-00485', NULL, 1000.00, 0.00, 1000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 229, 8, '2026-11-23 11:16:54'),
+(40, '000-001-01-00000040', 40, '2026-11-16', NULL, 18, 'WILLIAN DANIEL BAUTISTA GUEVARA', '1413-2004-00278', NULL, 1000.00, 0.00, 1000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'anulado', NULL, 8, '2026-11-23 11:17:26'),
+(41, '000-001-01-00000041', 41, '2026-11-24', 4, 25, 'RUBEN DARIO RODRIGUEZ AMAYA', '0509-1967-00116', NULL, 1000.00, 0.00, 1000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 234, 8, '2026-11-24 11:24:19'),
+(42, '000-001-01-00000042', 42, '2026-11-27', 4, 25, 'RUBEN DARIO RODRIGUEZ AMAYA', '0509-1967-00116', NULL, 2000.00, 0.00, 2000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 234, 8, '2026-11-27 09:25:46'),
+(43, '000-001-01-00000043', 43, '2026-11-28', 3, 37, 'VICTOR MANUEL VIERA VAN GELDREN', '0501-1970-07914', NULL, 2500.00, 0.00, 2500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 234, 6, '2026-11-28 09:23:00'),
+(44, '000-001-01-00000044', 44, '2026-11-28', 4, 37, 'VICTOR MANUEL VIERA VAN GELDREN', '0501-1970-07914', NULL, 1000.00, 0.00, 1000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 234, 6, '2026-11-28 09:23:50'),
+(45, '000-001-01-00000045', 45, '2026-11-16', 3, 19, 'WILLIAM NORTIE ARDON CRUZ', '0703-1981-05217', NULL, 3000.00, 0.00, 3000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 234, 8, '2026-11-30 10:50:55'),
+(46, '000-001-01-00000046', 46, '2026-11-27', 4, 19, 'WILLIAM NORTIE ARDON CRUZ', '0703-1981-05217', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 234, 8, '2026-11-30 14:19:02'),
+(47, '000-001-01-00000047', 47, '2026-11-30', 4, 25, 'RUBEN DARIO RODRIGUEZ AMAYA', '0509-1967-00116', NULL, 500.00, 0.00, 500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', '3ER PAGO PENDIENTE', 'emitido', 234, 8, '2026-11-30 14:20:54'),
+(48, '000-001-01-00000048', 48, '2026-11-30', 4, 36, 'DONNY MARIANO HERNANDEZ GODOY', '1503-1978-01296', NULL, 2000.00, 0.00, 2000.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', 234, 8, '2026-11-30 14:21:44'),
+(49, '000-001-01-00000049', 49, '2026-11-30', 4, 36, 'DONNY MARIANO HERNANDEZ GODOY', '1503-1978-01296', NULL, 500.00, 0.00, 500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', 'PENDIENTES 2DO PAGO', 'emitido', 234, 8, '2026-11-30 14:22:25'),
+(50, '000-001-01-00000050', 50, '2026-11-30', 4, 37, 'VICTOR MANUEL VIERA VAN GELDREN', '0501-1970-07914', NULL, 2500.00, 0.00, 2500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', 'PENDIENTE 2DO PAGO', 'emitido', 234, 8, '2026-11-30 14:24:07'),
+(51, '000-001-01-00000051', 51, '2026-12-01', 1, 19, 'WILLIAM NORTIE ARDON CRUZ', '0703-1981-05217', NULL, 3500.00, 0.00, 3500.00, '2030-06-16', '000-001-01-00000001 AL 000-001-01-00100000', NULL, 'emitido', NULL, 8, '2026-12-01 08:33:08');
 
 -- --------------------------------------------------------
 
@@ -3149,7 +4329,38 @@ INSERT INTO `recibos_detalle` (`id_detalle`, `recibo_id`, `concepto_tipo`, `desc
 (23, 17, 'viaticos', 'SEMANA DEL 02/11 AL 08/11', 3500.00),
 (24, 18, 'viaticos', 'SEMANA DEL 02/11 AL 08/11', 3500.00),
 (25, 19, 'viaticos', 'SEMANA DEL 02/11 AL 08/11', 3500.00),
-(26, 20, 'viaticos', 'SEMANA DEL 02/11 AL 08/11', 3500.00);
+(26, 20, 'viaticos', 'SEMANA DEL 02/11 AL 08/11', 3500.00),
+(27, 21, 'abono_prestamo', 'ULTIMA CUOTA DE PRESTAMO', 500.00),
+(28, 22, 'viaticos', 'SEMANA DEL 09/11 AL 15/11', 3500.00),
+(29, 23, 'viaticos', 'SEMANA DEL 09/11 AL 15/11', 3500.00),
+(30, 24, 'viaticos', 'SEMANA DEL 09/11 AL 15/11', 3500.00),
+(31, 25, 'viaticos', 'SEMANA DEL 09/11 AL 15/11', 3500.00),
+(33, 27, 'viaticos', 'SEMANA DEL 16/11 AL 22/11', 3500.00),
+(38, 29, 'viaticos', 'SEMANA DEL 16/11 AL  22/11', 1000.00),
+(39, 28, 'viaticos', 'SEMANA DEL 16/11 AL 22/11', 3500.00),
+(40, 31, 'adelanto_salario', 'VALE 14/11 TRANSFERENCIA', 1000.00),
+(41, 32, 'adelanto_salario', 'VALE 14/11 TRANSFERENCIA', 1000.00),
+(42, 33, 'adelanto_salario', 'VALE 14/11 TRANSFERENCIA', 1000.00),
+(43, 34, 'adelanto_salario', 'VALE 14/11 TRANSFERENCIA', 1000.00),
+(48, 38, 'adelanto_salario', 'VALE 16/11 EFECTIVO', 1000.00),
+(50, 40, 'adelanto_salario', 'VALE 16/11 EFECTIVO', 1000.00),
+(51, 41, 'viaticos', 'SEMANA DEL 23/11 AL 29/11', 1000.00),
+(53, 42, 'viaticos', 'SEMANA DEL 23/11 AL 29/11', 2000.00),
+(54, 43, 'viaticos', 'SEMANA DEL 16/11 AL  22/11', 2500.00),
+(55, 44, 'viaticos', 'SEMANA DEL 23/11 AL 29/11', 1000.00),
+(56, 35, 'adelanto_salario', 'VALE 16/11 EFECTIVO', 1000.00),
+(57, 26, 'adelanto_salario', 'VALE DE LA II DE OCTUBRE 2026', 2000.00),
+(58, 37, 'adelanto_salario', 'VALE 16/11 EFECTIVO', 1000.00),
+(59, 36, 'adelanto_salario', 'VALE 16/11 EFECTIVO', 1000.00),
+(60, 39, 'adelanto_salario', 'VALE 16/11 EFECTIVO', 1000.00),
+(61, 30, 'viaticos', 'SEMANA DEL 16/11 AL 22/11', 500.00),
+(62, 45, 'viaticos', 'SEMANA DEL 16/11 AL 22/11', 3000.00),
+(63, 46, 'viaticos', 'SEMANA DEL 23/11 AL 29/11', 3500.00),
+(64, 47, 'viaticos', 'SEMANA DEL 23/11 AL 29/11', 500.00),
+(65, 48, 'viaticos', 'SEMANA DEL 23/11 AL 29/11', 2000.00),
+(67, 50, 'viaticos', 'SEMANA DEL 23/11 AL 29/11', 2500.00),
+(68, 49, 'viaticos', 'SEMANA DEL 23/11 AL 29/11', 500.00),
+(69, 51, 'viaticos', 'SEMANA DEL 30/11 AL 06/12', 3500.00);
 
 -- --------------------------------------------------------
 
@@ -3173,7 +4384,7 @@ CREATE TABLE `recibos_serie` (
 --
 
 INSERT INTO `recibos_serie` (`id_serie`, `prefijo`, `rango_inicio`, `rango_fin`, `correlativo_actual`, `fecha_limite_emision`, `estado`, `fecha_registro`) VALUES
-(1, '000-001-01', 1, 100000, 20, '2030-06-16', 'activo', '2026-10-19 15:59:51');
+(1, '000-001-01', 1, 100000, 51, '2030-06-16', 'activo', '2026-10-19 15:59:51');
 
 -- --------------------------------------------------------
 
@@ -3933,9 +5144,177 @@ INSERT INTO `sesiones_admin` (`id_sesion`, `usuario_id`, `token`, `ip_address`, 
 (671, 9, '86d55c39e6f8596d3f022440e899ed1c2b8aa16607ace3bccb4929830a583284', '192.168.40.159', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', '2026-11-04 08:14:03', '2026-11-04 10:59:51', '2026-11-04 23:14:03', 'activa'),
 (672, 6, 'd5060ceb41fd6bc5f94385456c550c2c9e5d0b8b6e0d7f1455e88518e4f1581d', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', '2026-11-04 15:54:46', '2026-11-04 16:07:34', '2026-11-05 06:54:46', 'activa'),
 (673, 8, '4ff041b19d2349c180a1f93261464fdff7d9c94deb04eb51f55fcf96a7658b91', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', '2026-11-04 16:53:54', '2026-11-04 17:00:50', '2026-11-05 07:53:54', 'cerrada'),
-(674, 6, 'b1a953ad0813d60a1031339211b53b39fb4c8bf62e1d2f348a244ab4faff1f8a', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', '2026-11-05 07:20:19', '2026-11-05 11:10:59', '2026-11-05 22:20:19', 'activa'),
-(675, 8, '0acf84d9b31aa3cd8dd932310fd2cc3ade5a5bd65fa04b053b7566f9c1eba706', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', '2026-11-05 08:13:04', '2026-11-05 10:39:24', '2026-11-05 23:13:04', 'activa'),
-(676, 9, '5f6a340ca5aa18678ffd754f68af9b26e01db3098c5881c4b045f93775d3d7e1', '192.168.40.172', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', '2026-11-05 10:58:09', '2026-11-05 11:24:57', '2026-11-06 01:58:09', 'activa');
+(674, 6, 'b1a953ad0813d60a1031339211b53b39fb4c8bf62e1d2f348a244ab4faff1f8a', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', '2026-11-05 07:20:19', '2026-11-05 11:34:46', '2026-11-05 22:20:19', 'activa'),
+(675, 8, '0acf84d9b31aa3cd8dd932310fd2cc3ade5a5bd65fa04b053b7566f9c1eba706', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', '2026-11-05 08:13:04', '2026-11-05 15:57:45', '2026-11-05 23:13:04', 'activa'),
+(676, 9, '5f6a340ca5aa18678ffd754f68af9b26e01db3098c5881c4b045f93775d3d7e1', '192.168.40.172', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', '2026-11-05 10:58:09', '2026-11-05 11:28:41', '2026-11-06 01:58:09', 'activa'),
+(677, 6, 'a08f230e3b7aea7b895d59f6340e57546b7bb61643999ec65536a58e377f8cfa', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', '2026-11-05 15:24:47', '2026-11-05 16:46:32', '2026-11-06 06:24:47', 'activa'),
+(678, 8, 'cd9d172a27b39b4f6c7ea0b18b67726f79e4b86d80ceb9a2dd0d03754046edf2', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-06 08:06:28', '2026-11-06 16:01:34', '2026-11-06 23:06:28', 'activa'),
+(679, 9, '23473b9841a8552193fa2948deab4479c380776aa4d819cacfd79b5f90190e6f', '192.168.40.172', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', '2026-11-06 09:00:27', '2026-11-06 10:11:42', '2026-11-07 00:00:27', 'cerrada'),
+(680, 6, '5a77185bcebf4e733f40f6e2b55043054819b9f96746b57667d9aaa9f6544334', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', '2026-11-06 09:24:48', '2026-11-06 09:24:51', '2026-11-07 00:24:48', 'activa'),
+(681, 9, '341e1ab3afd01c5fce8f660a9b1680a7ee916d59be230690c594938c2612a9d5', '192.168.40.172', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', '2026-11-06 14:50:38', '2026-11-06 15:41:22', '2026-11-07 05:50:38', 'activa'),
+(682, 8, 'b594cff9f1cc0f7eadc248b5ee003395d6afc776685c9f59bff7a6f5070b28da', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-06 16:18:02', '2026-11-06 16:58:26', '2026-11-07 07:18:02', 'cerrada'),
+(683, 6, '943be0f330d4a70064573277a42241edbedc209de86428f90bfa9fa7e88108d9', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', '2026-11-07 07:39:16', '2026-11-07 12:53:18', '2026-11-07 22:39:16', 'activa'),
+(684, 8, '9117c51bcaee86198eda17b64b228e0aa2798892d69b374cb47e059606f5b959', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-07 08:00:28', '2026-11-07 11:54:58', '2026-11-07 23:00:28', 'cerrada'),
+(685, 9, 'dc5911826da446b4408320b13bfbfb7d61c5d301cef1c81bc95278d9864a15ce', '192.168.40.177', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', '2026-11-07 08:12:30', '2026-11-07 09:45:55', '2026-11-07 23:12:30', 'cerrada'),
+(686, 9, '95f4971dfd71107cc245ab5c2c76e4a890d29d092dca1abdbc4c9283a2ee0f7c', '192.168.40.177', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', '2026-11-07 09:45:57', '2026-11-07 11:34:02', '2026-11-08 00:45:57', 'activa');
+INSERT INTO `sesiones_admin` (`id_sesion`, `usuario_id`, `token`, `ip_address`, `user_agent`, `fecha_creacion`, `fecha_ultimo_acceso`, `fecha_expiracion`, `estado`) VALUES
+(687, 6, '7f750a196ae7d2751e1e2f33ef6c2d77dc6886df930c0f28b22f830e702c8d2c', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-09 08:08:07', '2026-11-09 15:52:52', '2026-11-09 23:08:07', 'activa'),
+(688, 9, '097b44f78e2dc2f8f4f990ff1cbdf830ec706829f824ccb112bd469556b9ea0f', '192.168.40.184', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-09 08:18:32', '2026-11-09 15:13:31', '2026-11-09 23:18:32', 'activa'),
+(689, 8, '7e3f42232b4b3489f740baa9342c4a90103f88156076df8fa7feeea62d31e348', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-09 08:42:13', '2026-11-09 09:39:42', '2026-11-09 23:42:13', 'activa'),
+(690, 8, '0caff6e256ced73d59b826fb9f25ab20b332582cd485a4a5519107d60d55c6fa', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-09 09:49:49', '2026-11-09 09:49:56', '2026-11-10 00:49:49', 'activa'),
+(691, 8, '989c84b2107436af3cad4ec0b657d6f0aab01bc8e2402926197b3704ad8cc779', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-09 09:50:52', '2026-11-09 16:19:04', '2026-11-10 00:50:52', 'activa'),
+(692, 7, '3c41416de4413f869c2364dfd147933ddaef64c533093df9d93cb8dedab54cdb', '192.168.40.189', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', '2026-11-09 13:34:07', '2026-11-09 16:00:00', '2026-11-10 04:34:07', 'activa'),
+(693, 9, '68b3557e585d7b878b7c21ab2227fe5c7a957b6fc40e152eac48fcda43b83f67', '192.168.40.184', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-09 15:56:21', '2026-11-09 15:56:43', '2026-11-10 06:56:21', 'activa'),
+(694, 6, '50f8c2bfadbc52fb9f6a19599eea7fb870664dc7dc10513e6da301205588af42', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-10 08:20:42', '2026-11-10 15:21:37', '2026-11-10 23:20:42', 'cerrada'),
+(695, 8, '82fe5780834e58ef3dc6dd94fee58eea26b3d4885262db90bbd25777379676b6', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-10 08:23:45', '2026-11-10 16:04:14', '2026-11-10 23:23:45', 'activa'),
+(696, 7, 'c4f8bf67baeaddc101eb59abb3b476101fee044f595d3d83808ef08f3593b061', '192.168.40.189', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', '2026-11-10 10:13:51', '2026-11-10 10:15:28', '2026-11-11 01:13:51', 'activa'),
+(697, 9, '3c9c4fa644d39d847d9c6415fbdc9195a0eec2e25d142de822ee0215db5f44bb', '192.168.40.190', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-10 11:53:32', '2026-11-10 11:56:50', '2026-11-11 02:53:32', 'activa'),
+(698, 6, '59d2d55148cdc1b5b34ed50d4bb8a13aa538a5e764063f88ff0648d91dd249d9', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-10 15:21:45', '2026-11-10 16:31:54', '2026-11-11 06:21:45', 'activa'),
+(699, 8, '97bf9f992d9377f8b9b65659e3464b8943d93884524a84cfd2f1c7e788652e93', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-10 16:04:34', '2026-11-10 16:10:27', '2026-11-11 07:04:34', 'activa'),
+(700, 9, 'e173fc93cc07d487c37f7c4a958cac46d1805b3f2831a0768864a323da6330f4', '192.168.40.190', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-10 16:26:16', '2026-11-10 16:32:40', '2026-11-11 07:26:16', 'cerrada'),
+(701, 6, '7d81996523e04a390c0a9a0a94714caa1efc8fc429db6a33637ca33bda5279ce', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-10 16:32:17', '2026-11-10 16:35:58', '2026-11-11 07:32:17', 'cerrada'),
+(702, 9, 'c9d64d1010c8ca767d9cc8b7ff56c441dca35709cc8836f6e10b5991826e23f6', '192.168.40.190', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-10 16:32:57', '2026-11-10 16:33:17', '2026-11-11 07:32:57', 'activa'),
+(703, 9, '2408bd7d9c5be86ae510d26e623f9805aa7ac988ac9e01665af1e1b5eaca1f49', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-10 16:36:05', '2026-11-10 16:36:47', '2026-11-11 07:36:05', 'cerrada'),
+(704, 6, '60be8b6987f101b0f59dfb8c700a406077e8df188463c4f78fb14d74ff93732b', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-10 16:36:53', '2026-11-10 16:43:34', '2026-11-11 07:36:53', 'activa'),
+(705, 6, '4b565059899ab992c5d3455287a6b9a12f9634a2a93abba1c4557a3ca71d6eb0', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-10 16:44:47', '2026-11-10 16:59:39', '2026-11-11 07:44:47', 'activa'),
+(706, 6, '1e342624e0d96833ac117d71915939462dbe02844af9aeea63db848692aa0499', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-11 07:37:38', '2026-11-11 07:38:28', '2026-11-11 22:37:38', 'activa'),
+(707, 6, '8f169e65e427a392c6c8ddc1fd388792d45b1cbdc1a134c50fc13b152ba4d4f7', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-11 07:39:06', '2026-11-11 14:57:04', '2026-11-11 22:39:06', 'activa'),
+(708, 8, '6504a52a6a7578226f25dfca421fb192114b6e3b3cd422bc2f3bad885a46b2d9', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-11 08:10:16', '2026-11-11 14:37:22', '2026-11-11 23:10:16', 'activa'),
+(709, 9, '8b09a1687b01fbb94cc44aa64b87df03aebb12f54c674b1c4a677d375cbc74c4', '192.168.40.190', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-11 08:18:30', '2026-11-11 08:29:56', '2026-11-11 23:18:30', 'activa'),
+(710, 7, 'a45f633df637c4227dd577e3d3e020e1eed5404ea9ffe6c7eb70e2ac054657cd', '192.168.40.189', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-11 13:17:00', '2026-11-11 13:24:24', '2026-11-12 04:17:00', 'activa'),
+(711, 9, '29b8f935f11509dc5f5a240e967304d766f9e7b807b1c6926aff2009ac2d8cd2', '192.168.40.190', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-11 14:20:29', '2026-11-11 15:38:53', '2026-11-12 05:20:29', 'cerrada'),
+(712, 6, 'fdb044dd3b7f57304fd4c799ee8ff3223523a39a96ba95174a8f66f0a57df4bb', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-11 16:27:21', '2026-11-11 16:41:09', '2026-11-12 07:27:21', 'activa'),
+(713, 6, '3505c77ae933a94621214a23f850915d4b21434c6b61f08e9b09bf88bb67c45a', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-12 07:46:43', '2026-11-12 15:38:21', '2026-11-12 22:46:43', 'activa'),
+(714, 8, 'cb51771264eae9d2af4ff1a1a5cc25a43bec93ba07cfe48c50c442e80aa38c04', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-12 10:29:56', '2026-11-12 16:59:36', '2026-11-13 01:29:56', 'cerrada'),
+(715, 9, '449e5658c279a617f533dce286eb72a3228355b9433e7f21922be1ce126f86bd', '192.168.40.190', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-12 14:54:52', '2026-11-12 15:16:02', '2026-11-13 05:54:52', 'activa'),
+(716, 6, 'dc91707a88f0fa6051d6fe404b5f605c3cd1e2cca87d78b859c36a6e33a4e145', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-12 16:32:47', '2026-11-12 16:32:50', '2026-11-13 07:32:47', 'activa'),
+(717, 6, '69d1f1ebe4f48e3926a8459ad4633206fc86644a2abf68a3ac78e70c5f2087c2', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-13 07:32:29', '2026-11-13 15:04:30', '2026-11-13 22:32:29', 'activa'),
+(718, 8, 'e66a47872e0049090a41f9e494c9eb37dc765f6215b7edbf0b63bdd5b9ddf611', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-13 08:04:02', '2026-11-13 15:32:22', '2026-11-13 23:04:02', 'activa'),
+(719, 7, '979dd339c0fe2271c230b975e57ddeaa59c799d15871abcff13d7f2c629c2a17', '192.168.40.189', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-13 09:43:09', '2026-11-13 10:13:42', '2026-11-14 00:43:09', 'activa'),
+(720, 9, '909e7a20694f7945abe724041ccb90f9ec96937d63199c21fbac0897ec2de6b1', '192.168.40.190', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-13 14:05:20', '2026-11-13 14:26:49', '2026-11-14 05:05:20', 'activa'),
+(721, 8, '89cd981cd44d3203d82595aed3e1f61117ef87a575ec63e86fb6423b2946e1f0', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-14 08:06:30', '2026-11-14 11:54:56', '2026-11-14 23:06:30', 'cerrada'),
+(722, 7, '3616ae147fb800d993da557aa5cbaf82f5fc8010bd901f59d620eef1019fd386', '192.168.40.189', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-14 08:39:44', '2026-11-14 08:40:19', '2026-11-14 23:39:44', 'activa'),
+(723, 6, '2891764244f33fb58527e083105671417e17ba1522bfb72522c8b88684626bf4', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-14 13:07:08', '2026-11-14 13:30:36', '2026-11-15 04:07:08', 'activa'),
+(724, 8, '1a7a31c813f749229cf2b88396c2ed4e3d1496939c39bad6a6c484bb19dea4cf', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-16 08:06:04', '2026-11-16 15:05:21', '2026-11-16 23:06:04', 'activa'),
+(725, 6, '97b7363a3de9ae85d171a8423ec98b3391bfcb0088d83b46353496dcbb56bd9b', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-16 08:08:26', '2026-11-16 13:17:27', '2026-11-16 23:08:26', 'activa'),
+(726, 9, 'be0bd460d6376cf386c6af357f13d800356bdffb6ba7d2c33a803c186f566532', '192.168.40.187', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-16 09:29:14', '2026-11-16 12:03:32', '2026-11-17 00:29:14', 'activa'),
+(727, 6, 'b8d21b1ea63b933e4e0c6c7289807d6d6f111a9eb87ffe263a72a466a2bbd5ca', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-16 16:22:13', '2026-11-16 17:36:20', '2026-11-17 07:22:13', 'activa'),
+(728, 8, 'a1c707a5c6108ad3b12a6212c4c28e691988c5a084a4c9542a5074a5c019954b', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-16 16:54:37', '2026-11-16 16:56:54', '2026-11-17 07:54:37', 'cerrada'),
+(729, 6, 'a4673415a7eb04f2712f693306bff815edf09435065906a3f0c726d3ca03fa8f', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-16 18:17:43', '2026-11-16 18:17:52', '2026-11-17 09:17:43', 'activa'),
+(730, 6, 'f05061a17ba09d098ba27f83f34e4e536a2f9d8e9c1615678d730a4ef6ebed58', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-17 07:46:02', '2026-11-17 14:14:25', '2026-11-17 22:46:02', 'activa'),
+(731, 8, '22d39ccac36bf1aa651e4bc28c9c38c19dfa3c82090dda2fb1b78b5f7f24ef5e', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-17 08:03:34', '2026-11-17 15:42:25', '2026-11-17 23:03:34', 'activa'),
+(732, 9, 'b9b41bb09535796503ee5e1c89572e737576b258b67c66a06b996c15077b5070', '192.168.40.187', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-17 11:15:17', '2026-11-17 11:15:40', '2026-11-18 02:15:17', 'activa'),
+(733, 8, 'fca792e9eb9a79ac70bf8fd819d33a867d7b04810c01f8b6cc980172da66dbc5', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-17 16:09:57', '2026-11-17 17:01:04', '2026-11-18 07:09:57', 'cerrada'),
+(734, 9, '9968433243a406c77de0fbf0a9d9c461a5b14b950ce864732848b03ae65b7da8', '192.168.40.187', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-17 16:30:21', '2026-11-17 16:43:21', '2026-11-18 07:30:21', 'activa'),
+(735, 6, '8587aa1733fe00cc6665248abac6472c895815e13ceb538f1b339b8c0ff178ea', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-17 16:56:32', '2026-11-17 17:40:43', '2026-11-18 07:56:32', 'activa'),
+(736, 6, '971048fc99d1409530619adec1fb5a7a030018e5f760294c1257fdd6480ac388', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-18 08:12:40', '2026-11-18 16:12:34', '2026-11-18 23:12:40', 'activa'),
+(737, 8, '15dced3780948bff434bb52eebb1c1a023828e6503b615af36dd8589cde7676f', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-18 08:14:16', '2026-11-18 15:21:22', '2026-11-18 23:14:16', 'activa'),
+(738, 8, '0524d3e6f07ee1c39f3b19fb9ec293e5d3dfbdce6d552beb511ab219129fc015', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', '2026-11-18 16:36:28', '2026-11-18 17:07:00', '2026-11-19 07:36:28', 'cerrada'),
+(739, 6, 'cf0629bf20c00ee533efad9af5f563eb859f244fe9f2e4c30deca02877b45557', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-18 16:57:22', '2026-11-18 17:08:00', '2026-11-19 07:57:22', 'activa'),
+(740, 8, 'b33dd9e7c1ab1fdcaede0babafc8ad678e2cc8581bacdf76409b9611281b7ac0', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-19 08:08:07', '2026-11-19 15:51:35', '2026-11-19 23:08:07', 'activa'),
+(741, 6, '0df51c08d636e1a487c756c26f62623c8dad0fbe4e42e3212bc1d15460670814', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-19 08:43:09', '2026-11-19 12:30:49', '2026-11-19 23:43:09', 'activa'),
+(742, 9, '5f507ddf77f10a1d5fde88ba089e839fcb7ad00d380801852add677e1562e26f', '192.168.40.203', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-19 10:12:39', '2026-11-19 11:01:19', '2026-11-20 01:12:39', 'activa'),
+(743, 9, '35c0903318f402df8b4d9a3ac055253d660470de1329406b004a63ae87a0ba5a', '192.168.40.203', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-19 12:48:01', '2026-11-19 12:48:04', '2026-11-20 03:48:01', 'activa'),
+(744, 6, '1716c897ae1df78304ed0991f114ee9961024c8e3f834b2c9f5b0a527d46231e', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-19 13:23:16', '2026-11-19 15:03:44', '2026-11-20 04:23:16', 'activa'),
+(745, 8, '8bf7722b56d71260adafc42a7a92b657b5eca6cb3502d34897d6f4ef6fed8ebb', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-19 16:18:22', '2026-11-19 16:59:21', '2026-11-20 07:18:22', 'cerrada'),
+(746, 6, '61f6f3af956295510a845173cce2735fd804dc9dbdc132d51d221ffa68dff262', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-20 07:55:37', '2026-11-20 15:46:04', '2026-11-20 22:55:37', 'activa'),
+(747, 8, '2f45070d22b715c1898079779de6af290e9de26082244ce59478ac67a2b16484', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-20 08:05:38', '2026-11-20 14:18:02', '2026-11-20 23:05:38', 'activa'),
+(748, 6, '1212c5b58d37e0e60e4c92b3b54d604a6ed681e4df076b405e330c1bed97e80d', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-20 15:57:53', '2026-11-20 16:32:00', '2026-11-21 06:57:53', 'activa'),
+(749, 8, '97fccda9060b16f9b2c36b4f792e5e6cb18d93a05b24d9838c76a202f86d3b3c', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-20 16:21:35', '2026-11-20 16:49:09', '2026-11-21 07:21:35', 'cerrada'),
+(750, 8, '396c0f74052d4a04b503885f3a9d8f596a5c4f3b6f320b30df0634e268463ed7', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-21 08:19:49', '2026-11-21 12:05:24', '2026-11-21 23:19:49', 'cerrada'),
+(751, 6, '99d3ff2c71d3ae95ed3d0016252be94ff130073cf118278dcc82b1c88edf8623', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-21 08:37:46', '2026-11-21 11:43:03', '2026-11-21 23:37:46', 'activa'),
+(752, 9, 'e75e5a838659c637d4592e96a612f0fef806a62921333620198b25c1a50352e8', '192.168.40.203', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0', '2026-11-21 08:43:56', '2026-11-21 11:24:10', '2026-11-21 23:43:56', 'activa'),
+(753, 8, '9e99bc4cee991c1cf936c37a8ac32940ad75e1bbb2dcb2e4a0dfaaafea5baa36', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-23 08:00:47', '2026-11-23 15:22:29', '2026-11-23 23:00:47', 'activa'),
+(754, 6, 'aed02cb6dd2c2d2ceb6954b6e9657f332beb42c6616ffb1a46f6d446f4350947', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-23 08:21:42', '2026-11-23 16:04:23', '2026-11-23 23:21:42', 'activa'),
+(755, 8, 'eb744f2269286662bef3dba3e66e215aa9496fb5f9715605ef64f8fe5bb21836', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-23 16:14:38', '2026-11-23 16:53:21', '2026-11-24 07:14:38', 'cerrada'),
+(756, 6, '3e9fca25cf601642297ce774ad7733aa669d784e175c418ea1188a9351e6c020', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-23 16:22:34', '2026-11-23 17:15:47', '2026-11-24 07:22:34', 'activa'),
+(757, 8, '19c72155b6017358fcc28907573aa1ec41fa2b83d9b8114c0e1500453498826f', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-24 08:20:31', '2026-11-24 13:41:49', '2026-11-24 23:20:31', 'activa'),
+(758, 9, '1c9cd8b755e7b48c84a18a85526e0f7812bff6db23fd7959562b1b0a46da1b86', '192.168.40.211', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-24 10:49:23', '2026-11-24 10:49:56', '2026-11-25 01:49:23', 'activa'),
+(759, 9, 'ca9a9640fdf88cf29087df3ab4d862653b1e3b07c8acc9786da4a1839d339598', '192.168.40.211', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-24 10:54:45', '2026-11-24 11:00:43', '2026-11-25 01:54:45', 'activa'),
+(760, 6, '556d4630c4b8d4c7ea5082c6c47bf919f7126a54a3b89201dd7dc6876f7c0ea5', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-24 11:42:33', '2026-11-24 17:47:41', '2026-11-25 02:42:33', 'cerrada'),
+(761, 6, '328dccbd0c31d25c1efbe8b9160266425c08d133ba05d589048c2e03f229c2af', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-24 17:47:47', '2026-11-24 18:09:50', '2026-11-25 08:47:47', 'cerrada'),
+(762, 6, '55f3678de2fa4191eb3da8c1f1cd27a497cb309312629badde13a95aa6781a0d', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-25 07:45:34', '2026-11-25 10:22:07', '2026-11-25 22:45:34', 'cerrada'),
+(763, 9, '13169d40004005fd792081c246028da6b5681f83df7b68b47416aa155b8a3387', '192.168.40.211', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-25 08:28:48', '2026-11-25 14:50:52', '2026-11-25 23:28:48', 'activa'),
+(764, 8, '40be7c5f1c1fbb983e36b8092a4bd0289154d47ed8255afcbcbbcce680a1b569', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-25 08:54:02', '2026-11-25 15:38:40', '2026-11-25 23:54:02', 'activa'),
+(765, 6, 'ffe4eca4db06fa74d2f7f6579fbf52c55928ff012c0b0cda488ab7c10aa2bb78', 'fe80::ade5:25b6:fd8f:444e', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-25 10:27:37', '2026-11-25 10:36:06', '2026-11-26 01:27:37', 'cerrada'),
+(766, 6, 'b4adedb09eafb51c55841111747bcc667ff58de0ecc5b1fca483b96c1342a20f', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-25 10:31:17', '2026-11-25 15:43:05', '2026-11-26 01:31:17', 'cerrada'),
+(767, 6, '08aa000b3fdd4f6121042961befe9410f66929f7ee2fb320847a9a86993d68bc', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-25 15:43:17', '2026-11-25 15:43:46', '2026-11-26 06:43:17', 'cerrada'),
+(768, 5, 'cad9d2dc8db808486bb06676e89f221998eb56f0fed9fc4fbd1934fc631f3bf5', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-25 15:43:51', '2026-11-25 15:54:30', '2026-11-26 06:43:51', 'cerrada'),
+(769, 6, 'a7b09ab303c550b591e13b110a1cbe7c12c682b443c0622e862ec6816104fc2a', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-25 15:54:37', '2026-11-25 18:11:12', '2026-11-26 06:54:37', 'activa'),
+(770, 6, '73e1f2b1471b652e454649aff149fb47a5495bdf176e444e97562e4308482f62', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-26 08:29:57', '2026-11-26 16:29:09', '2026-11-26 23:29:57', 'activa'),
+(771, 8, '691514a08ed3cd551de8ee00d98fa7d91aa7f04494728fbb9373b020c35c8a65', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-26 08:31:57', '2026-11-26 15:52:28', '2026-11-26 23:31:57', 'activa'),
+(772, 7, 'c005dc10b3575f9a05ff122e3217b7d764ee5ac53be563029e92e9371c7ef4f2', '192.168.40.218', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-26 08:45:58', '2026-11-26 14:37:39', '2026-11-26 23:45:58', 'activa'),
+(773, 8, '379ed0f3e83aa123ea3e46e943e016d02889af91b14889ecb66c6d0bc1a30146', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-26 16:48:56', '2026-11-26 16:59:05', '2026-11-27 07:48:56', 'cerrada'),
+(774, 6, 'ccf5f732296e81fd26e9c899a4c0609d553243b0996024dd972dc260b9735486', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-26 16:58:50', '2026-11-26 17:02:50', '2026-11-27 07:58:50', 'activa'),
+(775, 6, 'e2e46a0eae1c3052be0e54ba96382c6b7537f3813b2aa03463de75ce064e5ef3', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-27 07:53:57', '2026-11-27 15:20:06', '2026-11-27 22:53:57', 'activa'),
+(776, 8, 'dd0d462c24b817e8836459ee30992f9ee1b8f9a7bf9020df71307229e2cc7581', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-27 08:16:03', '2026-11-27 15:08:03', '2026-11-27 23:16:03', 'activa'),
+(777, 9, 'b24baf5f3ec2f7196921d216fc529568606b78a7dc1b85e5c4c4d0eaadf82ef6', '192.168.40.211', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-27 14:14:32', '2026-11-27 14:32:20', '2026-11-28 05:14:32', 'activa'),
+(778, 6, '8f2412764f257a3185a60fc8c591b777b7d778af9b7fd43b9842f0f8d75effa1', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-27 16:16:56', '2026-11-27 18:16:06', '2026-11-28 07:16:56', 'activa'),
+(779, 8, 'd0fd3ed5d6423ea8f381902eb5c7621e05a2e11007605bceff8cac7acb4a931e', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-27 16:19:42', '2026-11-27 16:54:42', '2026-11-28 07:19:42', 'cerrada'),
+(780, 6, 'bf2f4ea3017b3ebbdee03bfed4b0b5e80beba288d6f3be19de6c7d068acca2c2', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-28 09:00:46', '2026-11-28 10:06:10', '2026-11-29 00:00:46', 'cerrada'),
+(781, 7, '0d31f5adeb9b7d1d94ba36ac36097af7edea72eef588c595a97ff95cef0c3789', '192.168.40.218', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-28 09:27:56', '2026-11-28 10:05:50', '2026-11-29 00:27:56', 'cerrada'),
+(782, 7, 'dec5485bc73951274e1ad845502a24768e8084bb69014fbcc17e17b35b49c8e5', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-28 10:06:17', '2026-11-28 10:06:30', '2026-11-29 01:06:17', 'cerrada'),
+(783, 6, 'd0c4d5e7c5fecd2cb0dfa7d8bf05ab8afadca7680095f5f348032ce213ae3120', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-28 10:06:35', '2026-11-28 10:07:19', '2026-11-29 01:06:35', 'cerrada'),
+(784, 7, 'c76b4de47408f4df61a72151ec7a3fa612e4797879c9ada4c5b81a9173ef9d2a', '192.168.40.218', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-28 10:06:46', '2026-11-28 11:20:14', '2026-11-29 01:06:46', 'activa'),
+(785, 7, '430277d96530429e1d93c8f02ded5e27d3eda0238b246ba352811a746c26c613', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-28 10:07:24', '2026-11-28 10:07:29', '2026-11-29 01:07:24', 'cerrada'),
+(786, 6, 'e99e5035128754287401e6ad260806b11c8a6d88821eedbced58ebdead203c6c', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-28 10:07:36', '2026-11-28 12:21:04', '2026-11-29 01:07:36', 'activa'),
+(787, 6, '0adacd5d716af8512f459c0b05a4fa5b9564b1ba649b386d91f908bfb98b6999', 'fe80::ade5:25b6:fd8f:444e', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', '2026-11-28 10:08:40', '2026-11-28 10:17:16', '2026-11-29 01:08:40', 'activa'),
+(788, 7, '93a0ac13a575f16a3f5ab9f9d9f304e9d71220f51aa2efe7674bf36b5cc94fcb', '192.168.40.194', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-30 08:44:08', '2026-11-30 15:03:17', '2026-11-30 23:44:08', 'activa'),
+(789, 6, 'c9ba6244dfa0ea637794ae7ee323eb430f4b367433ebcf533b2426bc2592c498', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-11-30 08:59:16', '2026-11-30 15:06:00', '2026-11-30 23:59:16', 'activa'),
+(790, 9, '4d8d9881c9c9ebdd75eb8d4a1b1877fc9d3765c9ef4043e0c144c26c988480ef', '192.168.40.184', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-30 09:09:54', '2026-11-30 16:34:52', '2026-12-01 00:09:54', 'activa'),
+(791, 8, 'dc219815188d5c1055a055548355aff7955f61f6a9b0871f1d3f8ca75a703c2b', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-30 09:23:28', '2026-11-30 15:24:08', '2026-12-01 00:23:28', 'activa'),
+(792, 8, 'd2d46b0357147f588f5651c6e26096e3e175d13d0ba4b600197a426ee2cff792', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-11-30 15:24:28', '2026-11-30 16:58:37', '2026-12-01 06:24:28', 'cerrada'),
+(793, 8, '7bc598b4b7b2fcc922763f6fcfe57ce10ed834eeb2a099832868be68baf1a1ed', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-01 08:25:08', '2026-12-01 16:10:58', '2026-12-01 23:25:08', 'activa'),
+(794, 6, 'e38f214e2650a5c0aae1412cac1433c9148e4306a3e4869eb154460edf8217c5', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-12-01 09:47:55', '2026-12-01 15:48:57', '2026-12-02 00:47:55', 'activa'),
+(795, 8, '89b7dff429c814dba9179b4ba012b513b7057a293e7db70ca0403d1cd7e6ec9d', '192.168.40.135', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-02 08:02:07', '2026-12-02 14:11:03', '2026-12-02 23:02:07', 'activa'),
+(796, 9, '900ec87a2174d776b809142c931d142931901de1980415977892e8ac13bd48e3', '192.168.40.198', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-02 09:12:39', '2026-12-02 14:37:52', '2026-12-03 00:12:39', 'activa'),
+(797, 7, 'f51fb00431fb948496081ee72098a3ece17324d67a8732cbe93747d075e0ee39', '192.168.40.194', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-02 09:36:26', '2026-12-02 09:38:27', '2026-12-03 00:36:26', 'activa'),
+(798, 6, '54c266bc178de8a3c5bc2b0ee1d3f9c1696255b2e6c8d5a143135aec1f4ea058', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-12-03 08:17:19', '2026-12-03 16:16:42', '2026-12-03 23:17:19', 'activa'),
+(799, 6, '48a9cd299d70d7ceaba1013b80209462c52648d03d1c504ae6a14c68a2b38cae', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-12-03 16:36:27', '2026-12-03 17:36:36', '2026-12-04 07:36:27', 'activa'),
+(800, 6, '73a930e27f8f178c30a55cf93738eadd5621fcb4c52a93e01a5dc223d6311162', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-12-04 08:36:16', '2026-12-04 16:35:53', '2026-12-04 23:36:16', 'activa'),
+(801, 9, '4d553839e2f890fdc744da5ff488b549a2bd55dbef872882bfb9e305d058ad99', '192.168.40.198', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0', '2026-12-04 08:54:49', '2026-12-04 14:49:51', '2026-12-04 23:54:49', 'activa'),
+(802, 7, 'e0fcd14500cbabefa90c2ef5974ca87e208cb1195403a5154fd25a492043743b', '192.168.40.207', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-04 09:28:34', '2026-12-04 15:08:53', '2026-12-05 00:28:34', 'activa');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `solicitudes`
+--
+
+CREATE TABLE `solicitudes` (
+  `id_solicitud` int(10) UNSIGNED NOT NULL,
+  `numero_solicitud` varchar(20) NOT NULL COMMENT 'Ej: SOL-2026-001',
+  `fecha` date NOT NULL,
+  `cliente_id` int(10) UNSIGNED NOT NULL,
+  `solicitante` varchar(120) DEFAULT NULL COMMENT 'Persona del cliente que solicita',
+  `descripcion` text NOT NULL COMMENT 'Qué se solicita',
+  `prioridad` enum('normal','urgente') NOT NULL DEFAULT 'normal',
+  `decision` enum('ot','cotizacion') DEFAULT NULL COMMENT 'Resultado de la decisión OT / COT',
+  `estado` enum('pendiente','en_ot','en_cotizacion','anulada') NOT NULL DEFAULT 'pendiente',
+  `orden_id` int(10) UNSIGNED DEFAULT NULL,
+  `cotizacion_id` int(10) UNSIGNED DEFAULT NULL,
+  `vehiculo_id` int(10) UNSIGNED DEFAULT NULL,
+  `items_json` mediumtext DEFAULT NULL,
+  `usuario_id` int(10) UNSIGNED NOT NULL,
+  `fecha_creacion` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `solicitudes`
+--
+
+INSERT INTO `solicitudes` (`id_solicitud`, `numero_solicitud`, `fecha`, `cliente_id`, `solicitante`, `descripcion`, `prioridad`, `decision`, `estado`, `orden_id`, `cotizacion_id`, `vehiculo_id`, `items_json`, `usuario_id`, `fecha_creacion`) VALUES
+(1, 'SOL-2026-001', '2026-11-28', 18, 'OSMAR ANTONIO JOVEL GUEVARA', 'Cotización: REPARACION DE COSTADO LATERAL DERECHO', 'normal', 'cotizacion', 'en_cotizacion', 34, 85, 84, '[{\"descripcion\":\"REPARACION DE COSTADO LATERAL DERECHO\",\"tipo\":\"mano_obra\",\"cantidad\":1,\"precio_unitario\":7600,\"descuento_porcentaje\":0,\"descuento_monto\":0}]', 7, '2026-11-28 09:57:22'),
+(2, 'SOL-2026-002', '2026-11-28', 2, 'OSMAR ANTONIO JOVEL GUEVARA', 'TRABAJO 1 REPARACION DE SOLDADURA DE ESCALERA\nTRABAJO 2 SOLDADURA DE GUARDA FANGO DEL LADO DE LOS MANDOS *\nTRABAJO 3 REPARACION DE SOLDADURAS DE BOOM VERTICAL\nTRABAJO 4 REPARACION DE FISURAS LATERALES IZQ Y DER\nTRABAJO 5 REPARACION DE 2 COMPUERTAS DE CANOA', 'normal', 'ot', 'en_ot', 35, NULL, 85, NULL, 7, '2026-11-28 10:21:56'),
+(3, 'SOL-2026-003', '2026-11-28', 8, 'OSMAR ANTONIO JOVEL GUEVARA', 'Cotización: REPARACION DE PISTON', 'normal', 'cotizacion', 'en_cotizacion', NULL, 87, 55, '[{\"descripcion\":\"REPARACION DE PISTON\",\"tipo\":\"mano_obra\",\"cantidad\":2,\"precio_unitario\":29400,\"descuento_porcentaje\":0,\"descuento_monto\":0}]', 7, '2026-11-28 10:42:06'),
+(4, 'SOL-2026-004', '2026-11-28', 11, 'OSMAR ANTONIO JOVEL GUEVARA', 'Cotización: REPARACION DE SOLDADURA DE ALUMINIO DE BASE DE PISTON,; PULIDO DE CANOA', 'normal', 'cotizacion', 'en_cotizacion', NULL, 86, 83, '[{\"descripcion\":\"REPARACION DE SOLDADURA DE ALUMINIO DE BASE DE PISTON,\",\"tipo\":\"mano_obra\",\"cantidad\":1,\"precio_unitario\":4500,\"descuento_porcentaje\":0,\"descuento_monto\":0},{\"descripcion\":\"PULIDO DE CANOA\",\"tipo\":\"mano_obra\",\"cantidad\":1,\"precio_unitario\":12000,\"descuento_porcentaje\":0,\"descuento_monto\":0}]', 7, '2026-11-28 10:49:59'),
+(5, 'SOL-2026-005', '2026-12-04', 8, 'OSMAR ANTONIO JOVEL GUEVARA', 'TRABAJO 1  INSTALACION DE PISO DE METAL MATERIALES LAM. HIERRO ANTIDERRAPANTE RHINOCERONTE 3/32-4X8 SIKAFLEX CONSUMIBLES PINTURA TORNILLOS DE PISO EMPAQUE PARA PUERTA LUZ DE CAJON Y CABLE', 'normal', 'ot', 'en_ot', 37, NULL, 73, NULL, 7, '2026-12-04 11:34:17'),
+(6, 'SOL-2026-006', '2026-12-04', 3, 'OSMAR ANTONIO JOVEL GUEVARA', 'Cotización: MANO DE OBRA POR REPARACION LATERAL DERECHO DE CAJON DE CAMION; SUMINISTRO DE MATERIALES', 'normal', 'cotizacion', 'en_cotizacion', NULL, 89, 86, '[{\"descripcion\":\"MANO DE OBRA POR REPARACION LATERAL DERECHO DE CAJON DE CAMION\",\"tipo\":\"material\",\"cantidad\":1,\"precio_unitario\":6800,\"descuento_porcentaje\":0,\"descuento_monto\":0},{\"descripcion\":\"SUMINISTRO DE MATERIALES\",\"tipo\":\"material\",\"cantidad\":1,\"precio_unitario\":8200,\"descuento_porcentaje\":0,\"descuento_monto\":0}]', 7, '2026-12-04 11:51:28'),
+(7, 'SOL-2026-007', '2026-12-04', 3, 'OSMAR ANTONIO JOVEL GUEVARA', 'Cotización: MANO DE OBRA POR RECONSTRUCCION DE FURGON; SUMINISTRO DE MATERIALES', 'normal', 'cotizacion', 'en_cotizacion', NULL, 90, 87, '[{\"descripcion\":\"MANO DE OBRA POR RECONSTRUCCION DE FURGON\",\"tipo\":\"material\",\"cantidad\":1,\"precio_unitario\":115000,\"descuento_porcentaje\":0,\"descuento_monto\":0},{\"descripcion\":\"SUMINISTRO DE MATERIALES\",\"tipo\":\"material\",\"cantidad\":1,\"precio_unitario\":140000,\"descuento_porcentaje\":0,\"descuento_monto\":0}]', 7, '2026-12-04 11:56:53'),
+(8, 'SOL-2026-008', '2026-12-04', 2, 'OSMAR ANTONIO JOVEL GUEVARA', 'TRABAJO 11. REPARAR VARIAS SOLDADURAS (  REFUERSOS DE GAURDAFANGO IZQ, REPARACION BASE DEL BOOM PLUMA)\nTRABAJO 2. ASEGURAR FIJACIÓN DE TORNILLOS QUE SUJETAN TANQUE AL CHASIS.', 'normal', 'ot', 'en_ot', 38, NULL, 22, NULL, 7, '2026-12-04 11:59:27'),
+(9, 'SOL-2026-009', '2026-12-04', 2, 'OSMAR ANTONIO JOVEL GUEVARA', 'TRABAJO 1 RECONSTRUCCION DE SOPORTE DE TUBO VERTICAL Y FABRICAR SOPORTES', 'normal', 'ot', 'en_ot', 39, NULL, 63, NULL, 7, '2026-12-04 12:04:05'),
+(10, 'SOL-2026-010', '2026-12-04', 2, 'OSMAR ANTONIO JOVEL GUEVARA', 'TRABAJO 1 REPARACION DE BASE Y CAJA DE GIRO DEL BOOM VERTICAL', 'normal', 'ot', 'en_ot', 41, NULL, 85, NULL, 7, '2026-12-04 13:39:49'),
+(11, 'SOL-2026-011', '2026-12-04', 1, 'OSMAR ANTONIO JOVEL GUEVARA', 'ASISTENCIA EN GRANJA  MARTA GARAY, DESMONAJE Y MONTAJE DE SIN FIN DAÑADO\nFABRICACION DE 1 SECCION DE TRANSPORTADOR DE ALIMENTOS', 'normal', 'ot', 'en_ot', 42, NULL, 1, NULL, 7, '2026-12-04 14:25:27');
 
 -- --------------------------------------------------------
 
@@ -3995,7 +5374,7 @@ INSERT INTO `usuarios` (`id_usuario`, `nombre`, `usuario`, `contrasena`, `rol_id
 (2, 'ventas soldymeg', 'ventas', '$2y$10$HXqnzkwgJJ6Z4d8WwA9fLOPyUG3imDvJ/Wv.fMkUjMnmOXa5VBZSe', 2, NULL, 'inactivo', '2026-03-18 14:05:43'),
 (3, 'soldymeg', 'soldymeg', '$2y$10$zvDmsXDSIxSOduMDh5ObHO/hbBfJo6dXsk93dOass654QZO2OKeKO', 1, NULL, 'inactivo', '2026-03-27 08:40:31'),
 (4, 'SANTOS ARITA', 'sbelloza', '$2y$10$TPUWIp5T6BkWQZQrjB3Xa..3iuPQYnjxFMvjz0Y41HhcINoODix1O', 3, 23, 'inactivo', '2026-03-27 08:43:27'),
-(5, 'Soldymeg Operarador', 'operador', '$2y$10$whPPDyIlpt1VRPxozEmcou0TMNzcVMa1TX8x4tiC6clDhx1h5vIYy', 4, NULL, 'inactivo', '2026-03-27 08:43:48'),
+(5, 'Soldymeg Operarador', 'operador', '$2y$10$whPPDyIlpt1VRPxozEmcou0TMNzcVMa1TX8x4tiC6clDhx1h5vIYy', 4, NULL, 'activo', '2026-03-27 08:43:48'),
 (6, 'ELBIN MAURICIO ARITA ARITA', 'EARITA', '$2y$10$AkCBbzjXc5umb9dIdwFh1upImrHrMzJWam886iGyUaIDhDJmlxPyC', 1, 6, 'activo', '2026-04-23 15:19:34'),
 (7, 'OSMAR ANTONIO JOVEL GUEVARA', 'OJOVEL', '$2y$10$92dE4mprv21W0H9KozUU9eDrRkNudA5CUu4c/pr3k5MPq1hBsxXT2', 4, 31, 'activo', '2026-09-09 15:40:31'),
 (8, 'JEIMY SCARLETH LOPEZ BU', 'JLOPEZ', '$2y$10$GIEWRs40w08Z5dAcCS8KSu6L1zqMu2aWCcX/qDAYo5NiX2Ff/Or56', 3, 33, 'activo', '2026-09-23 09:56:58'),
@@ -4038,7 +5417,9 @@ INSERT INTO `vacaciones` (`id_vacacion`, `empleado_id`, `fecha_inicio`, `fecha_f
 (7, 12, '2025-01-16', '2026-10-26', 1.75, 8.00, 616.6667, 0.00, 'descanso', '2026-10-26', 'VAC  PROPORCIONALES 2026-2027', 'tomada', 8, '2026-10-26 16:45:20'),
 (8, 8, '2025-02-01', '2026-10-26', 1.67, 5.00, 500.0000, 0.00, 'descanso', '2026-10-26', '5 DIAS ADELANTADOS DE PERIODO 2026-2027', 'tomada', 8, '2026-10-26 16:46:59'),
 (9, 18, '2025-01-02', '2026-10-27', 1.75, 9.00, 533.3333, 0.00, 'descanso', '2026-10-27', 'GOCE DE VACACIONES DEL 23/10 AL 02/11/2026 (2025-2026)', 'tomada', 8, '2026-10-27 08:20:06'),
-(10, 21, '2025-01-06', '2026-11-03', 1.75, 10.00, 416.6667, 0.00, 'descanso', '2026-11-03', 'GOCE DE VACACIONES DEL 03/11 AL 13/11', 'tomada', 8, '2026-11-03 09:43:23');
+(10, 21, '2025-01-06', '2026-11-03', 1.75, 10.00, 416.6667, 0.00, 'descanso', '2026-11-03', 'GOCE DE VACACIONES DEL 03/11 AL 13/11', 'tomada', 8, '2026-11-03 09:43:23'),
+(11, 5, '2025-06-10', '2026-11-17', 1.42, 10.00, 400.0000, 0.00, 'descanso', '2026-11-17', 'GOCE DE VACACIONES DESDE 14/11/26 AL 25/11/2026', 'tomada', 8, '2026-11-17 09:33:50'),
+(12, 14, '2025-07-15', '2026-11-26', 1.33, 10.00, 400.0000, 0.00, 'descanso', '2026-11-26', 'GOCE DE 10 DIAS DE VACACIONES DEL 26/11 AL 07/12/2026', 'tomada', 8, '2026-11-26 15:51:30');
 
 -- --------------------------------------------------------
 
@@ -4137,7 +5518,24 @@ INSERT INTO `vehiculos` (`id_vehiculo`, `cliente_id`, `placa`, `marca`, `modelo`
 (69, 8, 'D63 HX', '', 'CABEZAL', NULL, '', '', '', '', 'activo', '2026-10-26 16:07:04'),
 (70, 8, 'D62 HB', '', 'CABEZAL', NULL, '', '', '', '', 'activo', '2026-10-26 16:08:38'),
 (71, 8, 'LOWBOY', '', 'PLATAFORMA', NULL, '', '', '', '', 'activo', '2026-10-26 16:18:59'),
-(72, 8, 'RETRO', '', 'OTROS', NULL, '', '', '', '', 'activo', '2026-10-26 16:23:47');
+(72, 8, 'RETRO', '', 'OTROS', NULL, '', '', '', '', 'activo', '2026-10-26 16:23:47'),
+(73, 8, '17250', '', 'CAMION', NULL, '', '', '', '', 'activo', '2026-11-05 11:32:06'),
+(74, 2, '602', 'TRA4746', 'PIPA GRANELERA', NULL, '', '', '', '', 'activo', '2026-11-09 13:35:52'),
+(75, 2, '599', '', 'PIPA GRANELERA', NULL, '', '', '', '', 'activo', '2026-11-09 13:42:51'),
+(76, 14, 'R2601', 'TCB1850', 'CABEZAL', NULL, 'BLANCO', '', '', '', 'activo', '2026-11-26 08:31:59'),
+(77, 14, 'R2602', 'TCB5555', 'CABEZAL', NULL, 'BLANCO', '', '', '', 'activo', '2026-11-26 08:32:23'),
+(78, 3, 'V9521', '', 'FURGON SECO', NULL, '', '', '', '', 'activo', '2026-11-26 08:34:03'),
+(79, 3, 'GV3672', '', 'FURGON SECO', NULL, '', '', '', '', 'activo', '2026-11-26 08:36:16'),
+(80, 15, 'CHASIS 3413', '', '', NULL, '', '', '', '', 'activo', '2026-11-26 08:39:10'),
+(81, 2, '534', '', 'CAMION GRANELERO', NULL, '', '', '', '', 'activo', '2026-11-26 08:49:20'),
+(82, 18, 'FURGON', 'TCF2587', 'FURGON SECO', NULL, 'BLANCO', '', '', '', 'activo', '2026-11-26 08:57:18'),
+(83, 11, 'PIPA TRC6019', 'TRC6019', 'PIPA GRANELERA', NULL, '', '', '', '', 'activo', '2026-11-26 09:08:22'),
+(84, 18, 'REFFER', '', 'FURGON REFFER', NULL, '', '', '', '', 'activo', '2026-11-28 09:55:39'),
+(85, 2, '613', '', 'CAMION GRANELERO', NULL, '', '', '', '', 'activo', '2026-11-28 10:19:13'),
+(86, 3, 'UAZ', '', 'CAMION', NULL, '', '', '', '', 'activo', '2026-12-04 11:48:57'),
+(87, 3, 'V6446', '', 'FURGON SECO', NULL, '', '', '', '', 'activo', '2026-12-04 11:55:33'),
+(88, 7, '.', '', 'PIPA GRANELERA', NULL, '', '', '', '', 'activo', '2026-12-04 12:06:14'),
+(89, 14, 'R2603', 'TCB8427', 'CABEZAL', NULL, 'BLANCO', '', '', '', 'activo', '2026-12-04 16:28:19');
 
 --
 -- Índices para tablas volcadas
@@ -4153,12 +5551,39 @@ ALTER TABLE `asistencia_registros`
   ADD KEY `idx_asist_planilla` (`planilla_id`);
 
 --
+-- Indices de la tabla `backup_config`
+--
+ALTER TABLE `backup_config`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indices de la tabla `backup_historial`
+--
+ALTER TABLE `backup_historial`
+  ADD PRIMARY KEY (`id_backup`),
+  ADD KEY `idx_bk_fecha` (`fecha`);
+
+--
 -- Indices de la tabla `cai_facturacion`
 --
 ALTER TABLE `cai_facturacion`
   ADD PRIMARY KEY (`id_cai`),
   ADD UNIQUE KEY `uk_cai_codigo` (`cai`),
   ADD KEY `fk_cai_usuario` (`usuario_id`);
+
+--
+-- Indices de la tabla `carnets`
+--
+ALTER TABLE `carnets`
+  ADD PRIMARY KEY (`id_carnet`),
+  ADD UNIQUE KEY `uq_carnet_empleado` (`empleado_id`),
+  ADD UNIQUE KEY `uq_carnet_token` (`token`);
+
+--
+-- Indices de la tabla `carnets_empresa`
+--
+ALTER TABLE `carnets_empresa`
+  ADD PRIMARY KEY (`empresa_id`);
 
 --
 -- Indices de la tabla `catalogo_precios`
@@ -4342,7 +5767,8 @@ ALTER TABLE `movimientos`
   ADD KEY `idx_mov_factura` (`factura_id`),
   ADD KEY `idx_mov_fecha` (`fecha`),
   ADD KEY `fk_movtrans_usuario` (`usuario_id`),
-  ADD KEY `fk_movimientos_motorista` (`motorista_id`);
+  ADD KEY `fk_movimientos_motorista` (`motorista_id`),
+  ADD KEY `idx_mov_grupo` (`grupo_id`);
 
 --
 -- Indices de la tabla `movimientos_inventario`
@@ -4470,6 +5896,15 @@ ALTER TABLE `sesiones_admin`
   ADD KEY `fk_sesiones_usuario` (`usuario_id`);
 
 --
+-- Indices de la tabla `solicitudes`
+--
+ALTER TABLE `solicitudes`
+  ADD PRIMARY KEY (`id_solicitud`),
+  ADD UNIQUE KEY `uk_numero_solicitud` (`numero_solicitud`),
+  ADD KEY `idx_sol_cliente` (`cliente_id`),
+  ADD KEY `idx_sol_estado` (`estado`);
+
+--
 -- Indices de la tabla `tipos_vehiculo`
 --
 ALTER TABLE `tipos_vehiculo`
@@ -4509,13 +5944,25 @@ ALTER TABLE `vehiculos`
 -- AUTO_INCREMENT de la tabla `asistencia_registros`
 --
 ALTER TABLE `asistencia_registros`
-  MODIFY `id_registro` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+  MODIFY `id_registro` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=54;
+
+--
+-- AUTO_INCREMENT de la tabla `backup_historial`
+--
+ALTER TABLE `backup_historial`
+  MODIFY `id_backup` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `cai_facturacion`
 --
 ALTER TABLE `cai_facturacion`
   MODIFY `id_cai` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT de la tabla `carnets`
+--
+ALTER TABLE `carnets`
+  MODIFY `id_carnet` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `catalogo_precios`
@@ -4533,7 +5980,7 @@ ALTER TABLE `categorias_material`
 -- AUTO_INCREMENT de la tabla `clientes`
 --
 ALTER TABLE `clientes`
-  MODIFY `id_cliente` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id_cliente` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT de la tabla `compras`
@@ -4545,7 +5992,7 @@ ALTER TABLE `compras`
 -- AUTO_INCREMENT de la tabla `cotizaciones`
 --
 ALTER TABLE `cotizaciones`
-  MODIFY `id_cotizacion` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=78;
+  MODIFY `id_cotizacion` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=92;
 
 --
 -- AUTO_INCREMENT de la tabla `departamentos`
@@ -4563,37 +6010,37 @@ ALTER TABLE `detalle_compras`
 -- AUTO_INCREMENT de la tabla `detalle_cotizacion`
 --
 ALTER TABLE `detalle_cotizacion`
-  MODIFY `id_detalle_cot` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=262;
+  MODIFY `id_detalle_cot` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=290;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_factura`
 --
 ALTER TABLE `detalle_factura`
-  MODIFY `id_detalle_fac` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=210;
+  MODIFY `id_detalle_fac` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=242;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_orden_mano_obra`
 --
 ALTER TABLE `detalle_orden_mano_obra`
-  MODIFY `id_mano_obra` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `id_mano_obra` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_orden_materiales`
 --
 ALTER TABLE `detalle_orden_materiales`
-  MODIFY `id_detalle_om` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id_detalle_om` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_planilla`
 --
 ALTER TABLE `detalle_planilla`
-  MODIFY `id_detalle` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3278;
+  MODIFY `id_detalle` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3556;
 
 --
 -- AUTO_INCREMENT de la tabla `empleados`
 --
 ALTER TABLE `empleados`
-  MODIFY `id_empleado` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=39;
+  MODIFY `id_empleado` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
 
 --
 -- AUTO_INCREMENT de la tabla `empresas`
@@ -4605,7 +6052,7 @@ ALTER TABLE `empresas`
 -- AUTO_INCREMENT de la tabla `facturas`
 --
 ALTER TABLE `facturas`
-  MODIFY `id_factura` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=67;
+  MODIFY `id_factura` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=79;
 
 --
 -- AUTO_INCREMENT de la tabla `factura_cotizaciones`
@@ -4617,19 +6064,19 @@ ALTER TABLE `factura_cotizaciones`
 -- AUTO_INCREMENT de la tabla `gastos_dmc`
 --
 ALTER TABLE `gastos_dmc`
-  MODIFY `id_gasto` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=248;
+  MODIFY `id_gasto` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=307;
 
 --
 -- AUTO_INCREMENT de la tabla `gastos_dmc_items`
 --
 ALTER TABLE `gastos_dmc_items`
-  MODIFY `id_item` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=495;
+  MODIFY `id_item` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=577;
 
 --
 -- AUTO_INCREMENT de la tabla `marcaciones`
 --
 ALTER TABLE `marcaciones`
-  MODIFY `id_marcacion` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=110;
+  MODIFY `id_marcacion` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=706;
 
 --
 -- AUTO_INCREMENT de la tabla `materiales`
@@ -4641,7 +6088,7 @@ ALTER TABLE `materiales`
 -- AUTO_INCREMENT de la tabla `movimientos`
 --
 ALTER TABLE `movimientos`
-  MODIFY `id_movimiento` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=198;
+  MODIFY `id_movimiento` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=263;
 
 --
 -- AUTO_INCREMENT de la tabla `movimientos_inventario`
@@ -4653,7 +6100,7 @@ ALTER TABLE `movimientos_inventario`
 -- AUTO_INCREMENT de la tabla `ordenes_trabajo`
 --
 ALTER TABLE `ordenes_trabajo`
-  MODIFY `id_orden` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id_orden` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
 
 --
 -- AUTO_INCREMENT de la tabla `orden_fotos`
@@ -4665,43 +6112,43 @@ ALTER TABLE `orden_fotos`
 -- AUTO_INCREMENT de la tabla `orden_tecnicos`
 --
 ALTER TABLE `orden_tecnicos`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT de la tabla `pagos_clientes`
 --
 ALTER TABLE `pagos_clientes`
-  MODIFY `id_pago` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
+  MODIFY `id_pago` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
 
 --
 -- AUTO_INCREMENT de la tabla `permisos`
 --
 ALTER TABLE `permisos`
-  MODIFY `id_permiso` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1649;
+  MODIFY `id_permiso` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1969;
 
 --
 -- AUTO_INCREMENT de la tabla `planillas`
 --
 ALTER TABLE `planillas`
-  MODIFY `id_planilla` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=219;
+  MODIFY `id_planilla` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=236;
 
 --
 -- AUTO_INCREMENT de la tabla `proveedores`
 --
 ALTER TABLE `proveedores`
-  MODIFY `id_proveedor` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id_proveedor` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- AUTO_INCREMENT de la tabla `recibos`
 --
 ALTER TABLE `recibos`
-  MODIFY `id_recibo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id_recibo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
 
 --
 -- AUTO_INCREMENT de la tabla `recibos_detalle`
 --
 ALTER TABLE `recibos_detalle`
-  MODIFY `id_detalle` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id_detalle` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=70;
 
 --
 -- AUTO_INCREMENT de la tabla `recibos_serie`
@@ -4731,13 +6178,19 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT de la tabla `sesiones_admin`
 --
 ALTER TABLE `sesiones_admin`
-  MODIFY `id_sesion` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=677;
+  MODIFY `id_sesion` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=803;
+
+--
+-- AUTO_INCREMENT de la tabla `solicitudes`
+--
+ALTER TABLE `solicitudes`
+  MODIFY `id_solicitud` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT de la tabla `tipos_vehiculo`
 --
 ALTER TABLE `tipos_vehiculo`
-  MODIFY `id_tipo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id_tipo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
@@ -4749,13 +6202,13 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `vacaciones`
 --
 ALTER TABLE `vacaciones`
-  MODIFY `id_vacacion` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id_vacacion` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT de la tabla `vehiculos`
 --
 ALTER TABLE `vehiculos`
-  MODIFY `id_vehiculo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=73;
+  MODIFY `id_vehiculo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=90;
 
 --
 -- Restricciones para tablas volcadas

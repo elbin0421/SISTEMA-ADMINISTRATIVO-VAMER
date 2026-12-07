@@ -149,6 +149,18 @@ async function solCargarVehiculos(clienteId, sel = null) {
   if (sel) el.value = sel;
 }
 
+async function solNuevoVehiculo() {
+  const clienteId = +document.getElementById('solClienteId').value;
+  const clienteNombre = document.getElementById('solClienteBuscar').value.trim();
+  if (!clienteId) { toast('Selecciona primero el cliente de la solicitud.', 'warn'); return; }
+  await abrirModalVehiculo();
+  vehiculoRapidoCallback  = 'sol';
+  vehiculoRapidoClienteId = clienteId;
+  document.getElementById('vClienteId').value     = clienteId;
+  document.getElementById('vClienteBuscar').value = clienteNombre;
+  document.getElementById('modalVehiculo').classList.add('sobre-modal');
+}
+
 async function guardarSolicitud() {
   const err = document.getElementById('errSolicitud'), id = document.getElementById('solId').value, tipo = document.getElementById('solTipo').value;
   const body = { id, cliente_id: +document.getElementById('solClienteId').value, vehiculo_id: +document.getElementById('solVehiculoSel').value || null,

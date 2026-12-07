@@ -34,13 +34,41 @@ class UsuarioModel {
         $cols = $pdo->query("SHOW COLUMNS FROM empleados LIKE 'nombres'")->fetchAll();
         if ($cols) {
             $sql = "SELECT id_empleado, CONCAT(nombres, ' ', apellidos) AS nombre
-                    FROM empleados WHERE estado = 'activo' ORDER BY apellidos, nombres";
+                    FROM empleados WHERE estado = 'activo' AND " . whereEmpresa() . " ORDER BY apellidos, nombres";
         } else {
             $sql = "SELECT id_empleado, nombre
-                    FROM empleados WHERE estado = 'activo' ORDER BY nombre";
+                    FROM empleados WHERE estado = 'activo' AND " . whereEmpresa() . " ORDER BY nombre";
         }
         $stmt = $pdo->query($sql);
         return $stmt->fetchAll();
+    }
+
+    // ── Empresas por usuario (tabla usuario_empresas, migración v1) ──
+    /** Empresas (ids) que el usuario puede ver. Sin v1 aplicada, ambas. */
+    public static function listarEmpresas(int $usuario_id): array {
+        try {
+            $stmt = getDB()->prepare("SELECT empresa_id FROM usuario_empresas WHERE usuario_id = ? ORDER BY empresa_id");
+            $stmt->execute([$usuario_id]);
+            return array_map('intval', array_column($stmt->fetchAll(), 'empresa_id'));
+        } catch (Throwable $e) {
+            return array_keys(empresasDisponibles());
+        }
+    }
+
+    /** Reemplaza las empresas permitidas de un usuario (solo ids válidos 1/2). */
+    public static function guardarEmpresas(int $usuario_id, array $empresas): void {
+        $validas = array_values(array_intersect(
+            array_map('intval', $empresas),
+            array_keys(empresasDisponibles())
+        ));
+        $pdo = getDB();
+        $pdo->beginTransaction();
+        try {
+            $pdo->prepare("DELETE FROM usuario_empresas WHERE usuario_id = ?")->execute([$usuario_id]);
+            $ins = $pdo->prepare("INSERT INTO usuario_empresas (usuario_id, empresa_id) VALUES (?, ?)");
+            foreach ($validas as $eid) $ins->execute([$usuario_id, $eid]);
+            $pdo->commit();
+        } catch (Throwable $e) { $pdo->rollBack(); throw $e; }
     }
 
     public static function existeUsuario(string $usuario): bool {
@@ -61,7 +89,10 @@ class UsuarioModel {
             (int)$d['rol_id'],
             ($d['empleado_id'] ?? null) ?: null,
         ]);
-        return (int)$pdo->lastInsertId();
+        $id = (int)$pdo->lastInsertId();
+        // Por defecto el usuario nuevo ve ambas empresas (se ajusta en Usuarios > editar).
+        try { self::guardarEmpresas($id, array_keys(empresasDisponibles())); } catch (Throwable $e) { /* v1 sin aplicar */ }
+        return $id;
     }
 
     public static function editar(array $d): bool {

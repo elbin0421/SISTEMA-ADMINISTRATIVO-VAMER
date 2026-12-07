@@ -1,14 +1,18 @@
 <?php
 // ============================================================
 //  SOLDYMEG — OrdenModel
+//  MULTIEMPRESA: todas las consultas filtran por empresa activa
+//  (config/empresa.php). Nunca se lee empresa_id de la petición.
 // ============================================================
 require_once __DIR__ . '/../config/db.php';
 
 class OrdenModel {
 
     public static function listar(string $estado = ''): array {
-        $where  = $estado ? "WHERE ot.estado = ?" : "WHERE ot.estado != 'anulada'";
-        $params = $estado ? [$estado] : [];
+        $where  = "WHERE " . filtroEmpresa('ot');
+        $params = [];
+        if ($estado) { $where .= " AND ot.estado = ?"; $params[] = $estado; }
+        else         { $where .= " AND ot.estado != 'anulada'"; }
         $stmt   = getDB()->prepare("
             SELECT ot.id_orden, ot.numero_orden, ot.fecha_apertura, ot.fecha_cierre,
                    ot.placa, ot.marca, ot.modelo, ot.anio, ot.estado,
@@ -38,7 +42,7 @@ class OrdenModel {
             FROM ordenes_trabajo ot
             JOIN clientes cl ON cl.id_cliente = ot.cliente_id
             JOIN usuarios u  ON u.id_usuario  = ot.usuario_id
-            WHERE ot.id_orden = ?
+            WHERE ot.id_orden = ? AND " . filtroEmpresa('ot') . "
         ");
         $stmt->execute([$id]);
         $ot = $stmt->fetch();
@@ -60,16 +64,16 @@ class OrdenModel {
                    COALESCE(m.unidad_medida, d.unidad_medida) AS unidad_medida
             FROM detalle_orden_materiales d
             LEFT JOIN materiales m ON m.id_material = d.material_id
-            WHERE d.orden_id = ?
+            WHERE d.orden_id = ? AND " . filtroEmpresa('d') . "
         ");
         $s->execute([$id]);
         $ot['materiales'] = $s->fetchAll();
 
-        $s = $pdo->prepare("SELECT * FROM detalle_orden_mano_obra WHERE orden_id = ?");
+        $s = $pdo->prepare("SELECT * FROM detalle_orden_mano_obra WHERE orden_id = ? AND " . filtroEmpresa());
         $s->execute([$id]);
         $ot['mano_obra'] = $s->fetchAll();
 
-        $s = $pdo->prepare("SELECT id_foto, ruta, nombre_original, fecha_subida FROM orden_fotos WHERE orden_id = ? ORDER BY fecha_subida");
+        $s = $pdo->prepare("SELECT id_foto, ruta, nombre_original, fecha_subida FROM orden_fotos WHERE orden_id = ? AND " . filtroEmpresa() . " ORDER BY fecha_subida");
         $s->execute([$id]);
         $ot['fotos'] = $s->fetchAll();
 
@@ -85,12 +89,12 @@ class OrdenModel {
             ? date('Y-m-d') : null;
         if ($fecha_cierre) {
             return getDB()->prepare(
-                "UPDATE ordenes_trabajo SET estado=?, fecha_cierre=? WHERE id_orden=?"
-            )->execute([$estado, $fecha_cierre, $id]);
+                "UPDATE ordenes_trabajo SET estado=?, fecha_cierre=? WHERE id_orden=? AND " . filtroEmpresa() . "
+            ")->execute([$estado, $fecha_cierre, $id]);
         }
         return getDB()->prepare(
-            "UPDATE ordenes_trabajo SET estado=? WHERE id_orden=?"
-        )->execute([$estado, $id]);
+            "UPDATE ordenes_trabajo SET estado=? WHERE id_orden=? AND " . filtroEmpresa() . "
+        ")->execute([$estado, $id]);
     }
 
     public static function tecnicos(): array {
@@ -101,7 +105,7 @@ class OrdenModel {
              FROM empleados e
              LEFT JOIN departamentos d ON d.id_departamento = e.departamento_id
              WHERE e.estado = 'activo'
-               AND (e.ubicacion = 'SOLDYMEG' OR e.ubicacion IS NULL)
+               AND " . filtroEmpresa('e') . "
                AND (d.nombre IS NULL OR LOWER(d.nombre) NOT IN ('administración','administracion','motoristas','motorista','operaciones'))
              ORDER BY e.apellidos, e.nombres"
         );
@@ -112,45 +116,45 @@ class OrdenModel {
     public static function agregarFoto(int $orden_id, string $ruta, string $nombreOriginal, int $usuario_id): int {
         $pdo = getDB();
         $pdo->prepare("
-            INSERT INTO orden_fotos (orden_id, ruta, nombre_original, usuario_id)
-            VALUES (?,?,?,?)
-        ")->execute([$orden_id, $ruta, $nombreOriginal, $usuario_id]);
+            INSERT INTO orden_fotos (empresa_id, orden_id, ruta, nombre_original, usuario_id)
+            VALUES (?,?,?,?,?)
+        ")->execute([empresaActiva(), $orden_id, $ruta, $nombreOriginal, $usuario_id]);
         return (int)$pdo->lastInsertId();
     }
 
     public static function obtenerFoto(int $id_foto): ?array {
-        $stmt = getDB()->prepare("SELECT * FROM orden_fotos WHERE id_foto = ?");
+        $stmt = getDB()->prepare("SELECT * FROM orden_fotos WHERE id_foto = ? AND " . filtroEmpresa());
         $stmt->execute([$id_foto]);
         return $stmt->fetch() ?: null;
     }
 
     public static function listarFotos(int $orden_id): array {
-        $stmt = getDB()->prepare("SELECT id_foto, ruta, nombre_original, fecha_subida FROM orden_fotos WHERE orden_id = ? ORDER BY fecha_subida");
+        $stmt = getDB()->prepare("SELECT id_foto, ruta, nombre_original, fecha_subida FROM orden_fotos WHERE orden_id = ? AND " . filtroEmpresa() . " ORDER BY fecha_subida");
         $stmt->execute([$orden_id]);
         return $stmt->fetchAll();
     }
 
     public static function eliminarFoto(int $id_foto): bool {
-        return (bool) getDB()->prepare("DELETE FROM orden_fotos WHERE id_foto = ?")->execute([$id_foto]);
+        return (bool) getDB()->prepare("DELETE FROM orden_fotos WHERE id_foto = ? AND " . filtroEmpresa())->execute([$id_foto]);
     }
 
     public static function quitarMaterial(int $detalle_id): bool {
         return getDB()->prepare(
-            "DELETE FROM detalle_orden_materiales WHERE id_detalle_om=?"
-        )->execute([$detalle_id]);
+            "DELETE FROM detalle_orden_materiales WHERE id_detalle_om=? AND " . filtroEmpresa() . "
+        ")->execute([$detalle_id]);
     }
 
     public static function quitarManoObra(int $mo_id): bool {
         return getDB()->prepare(
-            "DELETE FROM detalle_orden_mano_obra WHERE id_mano_obra=?"
-        )->execute([$mo_id]);
+            "DELETE FROM detalle_orden_mano_obra WHERE id_mano_obra=? AND " . filtroEmpresa() . "
+        ")->execute([$mo_id]);
     }
 
     public static function agregarManoObra(int $orden_id, string $desc, float $dias, float $tarifa, float $subtotal): int {
         $pdo = getDB();
         $pdo->prepare(
-            "INSERT INTO detalle_orden_mano_obra (orden_id, descripcion, dias, tarifa_dia, subtotal) VALUES (?,?,?,?,?)"
-        )->execute([$orden_id, $desc, $dias, $tarifa, $subtotal]);
+            "INSERT INTO detalle_orden_mano_obra (empresa_id, orden_id, descripcion, dias, tarifa_dia, subtotal) VALUES (?,?,?,?,?,?)"
+        )->execute([empresaActiva(), $orden_id, $desc, $dias, $tarifa, $subtotal]);
         return (int)$pdo->lastInsertId();
     }
 }

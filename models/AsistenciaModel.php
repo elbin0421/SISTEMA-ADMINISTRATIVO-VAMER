@@ -11,14 +11,19 @@ class AsistenciaModel {
     const TIPOS = ['horas_extra', 'dia_faltado'];
 
     public static function empleados(): array {
-        return getDB()->query("
+        // MULTIEMPRESA: solo empleados de la empresa activa.
+        $st = getDB()->prepare("
             SELECT id_empleado, CONCAT(nombres,' ',apellidos) AS nombre, empresa_id
-            FROM empleados WHERE estado='activo' ORDER BY nombres, apellidos
-        ")->fetchAll();
+            FROM empleados WHERE estado='activo' AND empresa_id = ? ORDER BY nombres, apellidos
+        ");
+        $st->execute([empresaActiva()]);
+        return $st->fetchAll();
     }
 
     public static function listar(array $f): array {
         $w = []; $p = [];
+        // MULTIEMPRESA: solo registros de empleados de la empresa activa.
+        $w[] = 'e.empresa_id = ?'; $p[] = empresaActiva();
         if (!empty($f['desde']))       { $w[] = 'a.fecha >= ?'; $p[] = $f['desde']; }
         if (!empty($f['hasta']))       { $w[] = 'a.fecha <= ?'; $p[] = $f['hasta']; }
         if (!empty($f['tipo']))        { $w[] = 'a.tipo = ?'; $p[] = $f['tipo']; }
@@ -41,16 +46,19 @@ class AsistenciaModel {
     }
 
     public static function obtener(int $id) {
-        $st = getDB()->prepare("SELECT * FROM asistencia_registros WHERE id_registro=?");
-        $st->execute([$id]);
+        // MULTIEMPRESA: solo un registro de un empleado de la empresa activa.
+        $st = getDB()->prepare("SELECT a.* FROM asistencia_registros a
+            JOIN empleados e ON e.id_empleado = a.empleado_id
+            WHERE a.id_registro=? AND e.empresa_id=?");
+        $st->execute([$id, empresaActiva()]);
         return $st->fetch();
     }
 
     private static function validar(array $d): array {
         $emp = (int)($d['empleado_id'] ?? 0);
         if (!$emp) throw new Exception('Selecciona el empleado.');
-        $chk = getDB()->prepare("SELECT 1 FROM empleados WHERE id_empleado=?");
-        $chk->execute([$emp]);
+        $chk = getDB()->prepare("SELECT 1 FROM empleados WHERE id_empleado=? AND empresa_id=?");
+        $chk->execute([$emp, empresaActiva()]);
         if (!$chk->fetch()) throw new Exception('Empleado no encontrado.');
         $fecha = trim($d['fecha'] ?? '');
         if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha)) throw new Exception('Fecha inválida.');
@@ -92,19 +100,24 @@ class AsistenciaModel {
 
     // ── Integración con planilla ──────────────────────────
     public static function pendientesPlanilla(string $hasta, int $empresa_id = 0): array {
+        // MULTIEMPRESA: 0 nunca significa "todas"; siempre la empresa activa.
+        $empresa_id = $empresa_id ?: empresaActiva();
         $sql = "SELECT a.id_registro, a.fecha, a.empleado_id, a.tipo, a.cantidad,
                        CONCAT(e.nombres,' ',e.apellidos) AS empleado
                 FROM asistencia_registros a
                 JOIN empleados e ON e.id_empleado = a.empleado_id
-                WHERE a.planilla_id IS NULL AND a.fecha <= ?";
-        $p = [$hasta];
-        if ($empresa_id) { $sql .= ' AND e.empresa_id = ?'; $p[] = $empresa_id; }
+                WHERE a.planilla_id IS NULL AND a.fecha <= ? AND e.empresa_id = ?";
+        $p = [$hasta, $empresa_id];
         $st = getDB()->prepare($sql . ' ORDER BY a.fecha, a.id_registro');
         $st->execute($p);
         return $st->fetchAll();
     }
 
     public static function dePlanilla(int $planilla_id): array {
+        // MULTIEMPRESA: solo si la planilla es de la empresa activa.
+        $chk = getDB()->prepare("SELECT 1 FROM planillas WHERE id_planilla=? AND empresa_id=?");
+        $chk->execute([$planilla_id, empresaActiva()]);
+        if (!$chk->fetch()) return [];
         $st = getDB()->prepare("
             SELECT a.id_registro, a.fecha, a.empleado_id, a.tipo, a.cantidad,
                    CONCAT(e.nombres,' ',e.apellidos) AS empleado

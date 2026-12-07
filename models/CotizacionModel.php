@@ -11,8 +11,9 @@ require_once __DIR__ . '/../helpers/Calculos.php';
 class CotizacionModel {
 
     public static function listar(string $estado = ''): array {
-        $where  = $estado ? "WHERE cot.estado = ?" : "";
-        $params = $estado ? [$estado] : [];
+        $where  = "WHERE " . filtroEmpresa('cot');
+        $params = [];
+        if ($estado) { $where .= " AND cot.estado = ?"; $params[] = $estado; }
         $stmt   = getDB()->prepare("
             SELECT cot.id_cotizacion, cot.numero_cotizacion, cot.fecha,
                    cot.cliente_id,
@@ -23,8 +24,8 @@ class CotizacionModel {
                    cot.elaborado_por, cot.telefono_elaborado,
                    cl.nombre AS cliente,
                    ot.numero_orden,
-                   (SELECT o2.numero_orden FROM ordenes_trabajo o2 WHERE o2.cotizacion_origen_id = cot.id_cotizacion AND o2.estado <> 'anulada' ORDER BY o2.id_orden DESC LIMIT 1) AS ot_origen_numero,
-                   (SELECT o2.estado       FROM ordenes_trabajo o2 WHERE o2.cotizacion_origen_id = cot.id_cotizacion AND o2.estado <> 'anulada' ORDER BY o2.id_orden DESC LIMIT 1) AS ot_origen_estado
+                   (SELECT o2.numero_orden FROM ordenes_trabajo o2 WHERE o2.cotizacion_origen_id = cot.id_cotizacion AND o2.empresa_id = " . empresaActiva() . " AND o2.estado <> 'anulada' ORDER BY o2.id_orden DESC LIMIT 1) AS ot_origen_numero,
+                   (SELECT o2.estado       FROM ordenes_trabajo o2 WHERE o2.cotizacion_origen_id = cot.id_cotizacion AND o2.empresa_id = " . empresaActiva() . " AND o2.estado <> 'anulada' ORDER BY o2.id_orden DESC LIMIT 1) AS ot_origen_estado
             FROM cotizaciones cot
             JOIN clientes cl ON cl.id_cliente = cot.cliente_id
             LEFT JOIN ordenes_trabajo ot ON ot.id_orden = cot.orden_id
@@ -45,20 +46,20 @@ class CotizacionModel {
             FROM cotizaciones cot
             JOIN clientes cl ON cl.id_cliente = cot.cliente_id
             LEFT JOIN ordenes_trabajo ot ON ot.id_orden = cot.orden_id
-            WHERE cot.id_cotizacion = ?
+            WHERE cot.id_cotizacion = ? AND " . filtroEmpresa('cot') . "
         ");
         $stmt->execute([$id]);
         $cot = $stmt->fetch();
         if (!$cot) return null;
 
-        $o = $pdo->prepare("SELECT id_orden, numero_orden, estado FROM ordenes_trabajo WHERE cotizacion_origen_id = ? AND estado <> 'anulada' ORDER BY id_orden DESC LIMIT 1");
+        $o = $pdo->prepare("SELECT id_orden, numero_orden, estado FROM ordenes_trabajo WHERE cotizacion_origen_id = ? AND estado <> 'anulada' AND " . filtroEmpresa() . " ORDER BY id_orden DESC LIMIT 1");
         $o->execute([$id]);
         $ot = $o->fetch();
         $cot['ot_origen_id']     = $ot['id_orden']     ?? null;
         $cot['ot_origen_numero'] = $ot['numero_orden'] ?? null;
         $cot['ot_origen_estado'] = $ot['estado']       ?? null;
 
-        $s = $pdo->prepare("SELECT * FROM detalle_cotizacion WHERE cotizacion_id = ?");
+        $s = $pdo->prepare("SELECT * FROM detalle_cotizacion WHERE cotizacion_id = ? AND " . filtroEmpresa());
         $s->execute([$id]);
         $cot['detalle'] = $s->fetchAll();
 
@@ -125,13 +126,13 @@ class CotizacionModel {
         try {
             $stmt = $pdo->prepare("
                 INSERT INTO cotizaciones
-                  (numero_cotizacion, cliente_id, orden_id, usuario_id, fecha,
+                  (empresa_id, numero_cotizacion, cliente_id, orden_id, usuario_id, fecha,
                    vigencia_dias, modo,
                    subtotal_materiales, subtotal_mano_obra, costo_base,
                    subtotal_con_soldymeg, subtotal_comercial, isv, total,
                    observaciones, ot_cliente, orden_compra,
                    elaborado_por, telefono_elaborado, estado)
-                VALUES (?,?,?,?,CURDATE(),?,?,?,?,?,?,?,?,?,?,?,?,?,?,'borrador')
+                VALUES (" . empresaActiva() . ",?,?,?,?,CURDATE(),?,?,?,?,?,?,?,?,?,?,?,?,?,?,'borrador')
             ");
             $stmt->execute([
                 $numero,
@@ -160,9 +161,9 @@ class CotizacionModel {
             foreach ($ot['materiales'] as $m) {
                 $pdo->prepare("
                     INSERT INTO detalle_cotizacion
-                      (cotizacion_id, tipo, descripcion, cantidad, precio_unitario,
+                      (empresa_id, cotizacion_id, tipo, descripcion, cantidad, precio_unitario,
                        subtotal_base, subtotal_final)
-                    VALUES (?,?,?,?,?,?,?)
+                    VALUES (" . empresaActiva() . ",?,?,?,?,?,?,?)
                 ")->execute([
                     $cot_id, 'material',
                     $m['material'],
@@ -174,13 +175,13 @@ class CotizacionModel {
             }
 
             // Copiar mano de obra
-            // subtotal en OT = dias × tarifa × 1.35 (margen ya aplicado)
+            // subtotal en OT = dias × tarifa
             foreach ($ot['mano_obra'] as $mo) {
                 $pdo->prepare("
                     INSERT INTO detalle_cotizacion
-                      (cotizacion_id, tipo, descripcion, cantidad, precio_unitario,
+                      (empresa_id, cotizacion_id, tipo, descripcion, cantidad, precio_unitario,
                        subtotal_base, subtotal_final)
-                    VALUES (?,?,?,?,?,?,?)
+                    VALUES (" . empresaActiva() . ",?,?,?,?,?,?,?)
                 ")->execute([
                     $cot_id, 'mano_obra',
                     $mo['descripcion'],
@@ -211,6 +212,9 @@ class CotizacionModel {
         $pdo    = getDB();
         $items  = $d['items'] ?? [];
         if (empty($items)) throw new Exception('La cotización debe tener al menos un ítem.');
+        // El cliente debe existir en la empresa activa (no se acepta un cliente de la otra empresa)
+        require_once __DIR__ . '/ClienteModel.php';
+        if (!ClienteModel::obtener((int)$d['cliente_id'])) throw new Exception('Cliente no encontrado.');
 
         $total_materiales = 0;
         $total_mo         = 0;
@@ -245,14 +249,14 @@ class CotizacionModel {
         try {
             $stmt = $pdo->prepare("
                 INSERT INTO cotizaciones
-                  (numero_cotizacion, cliente_id, orden_id, usuario_id, fecha,
+                  (empresa_id, numero_cotizacion, cliente_id, orden_id, usuario_id, fecha,
                    vigencia_dias, modo,
                    subtotal_materiales, subtotal_mano_obra, costo_base,
                    subtotal_con_soldymeg, subtotal_comercial, isv, total,
                    descuento_porcentaje, descuento_monto, total_con_descuento,
                    observaciones, ot_cliente, orden_compra, unidad,
                    elaborado_por, telefono_elaborado, estado)
-                VALUES (?,?,NULL,?,CURDATE(),?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'borrador')
+                VALUES (" . empresaActiva() . ",?,?,NULL,?,CURDATE(),?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'borrador')
             ");
             $stmt->execute([
                 $numero,
@@ -289,10 +293,10 @@ class CotizacionModel {
                 $sub_desc  = max(0, round($sub - $dmto, 2));
                 $pdo->prepare("
                     INSERT INTO detalle_cotizacion
-                      (cotizacion_id, tipo, descripcion, cantidad, precio_unitario,
+                      (empresa_id, cotizacion_id, tipo, descripcion, cantidad, precio_unitario,
                        subtotal_base, subtotal_final,
                        descuento_porcentaje, descuento_monto, subtotal_con_descuento)
-                    VALUES (?,?,?,?,?,?,?,?,?,?)
+                    VALUES (" . empresaActiva() . ",?,?,?,?,?,?,?,?,?,?)
                 ")->execute([
                     $cot_id, $tipo,
                     $it['descripcion'],
@@ -347,13 +351,13 @@ class CotizacionModel {
         $pdo = getDB(); $pdo->beginTransaction();
         try {
             $pdo->prepare("UPDATE cotizaciones SET vigencia_dias=?, subtotal_materiales=?, subtotal_mano_obra=?, costo_base=?, subtotal_con_soldymeg=?, subtotal_comercial=?, isv=?, total=?,
-                           descuento_porcentaje=?, descuento_monto=?, total_con_descuento=?, observaciones=?, ot_cliente=?, orden_compra=?, unidad=? WHERE id_cotizacion=?")
+                           descuento_porcentaje=?, descuento_monto=?, total_con_descuento=?, observaciones=?, ot_cliente=?, orden_compra=?, unidad=? WHERE id_cotizacion=? AND " . filtroEmpresa())
                 ->execute([max(1, min(90, (int)($d['vigencia_dias'] ?? $cot['vigencia_dias']))), $calc['subtotal_materiales'], $calc['subtotal_mano_obra'], $calc['costo_base'], $calc['subtotal_con_soldymeg'],
                            $calc['subtotal_comercial'], $calc['isv'], $calc['total'], $gPct, round($totDescItems + $gMto, 2), $totalDesc,
                            trim((string)($d['observaciones'] ?? '')), trim((string)($d['ot_cliente'] ?? '')) ?: null, trim((string)($d['orden_compra'] ?? '')) ?: null,
                            trim((string)($d['unidad'] ?? '')) ?: null, $id]);
-            $pdo->prepare("DELETE FROM detalle_cotizacion WHERE cotizacion_id=?")->execute([$id]);
-            $ins = $pdo->prepare("INSERT INTO detalle_cotizacion (cotizacion_id, tipo, descripcion, cantidad, precio_unitario, subtotal_base, subtotal_final, descuento_porcentaje, descuento_monto, subtotal_con_descuento) VALUES (?,?,?,?,?,?,?,?,?,?)");
+            $pdo->prepare("DELETE FROM detalle_cotizacion WHERE cotizacion_id=? AND " . filtroEmpresa())->execute([$id]);
+            $ins = $pdo->prepare("INSERT INTO detalle_cotizacion (empresa_id, cotizacion_id, tipo, descripcion, cantidad, precio_unitario, subtotal_base, subtotal_final, descuento_porcentaje, descuento_monto, subtotal_con_descuento) VALUES (" . empresaActiva() . ",?,?,?,?,?,?,?,?,?,?)");
             foreach ($filas as $f) $ins->execute([$id, $f[0], $f[1], $f[2], $f[3], $f[4], $f[4], $f[5], $f[6], $f[7]]);
             $pdo->commit();
         } catch (Throwable $e) { $pdo->rollBack(); throw $e; }
@@ -370,8 +374,8 @@ class CotizacionModel {
         $lineas = array_map(fn($d) => $d['descripcion'], $cot['detalle']);
         $pdo->beginTransaction();
         try {
-            $pdo->prepare("INSERT INTO ordenes_trabajo (numero_orden, fecha_apertura, cliente_id, usuario_id, placa, descripcion_trabajo, estado, cotizacion_origen_id, observaciones)
-                           VALUES ('TEMP', CURDATE(), ?, ?, ?, ?, 'en_proceso', ?, ?)")
+            $pdo->prepare("INSERT INTO ordenes_trabajo (empresa_id, numero_orden, fecha_apertura, cliente_id, usuario_id, placa, descripcion_trabajo, estado, cotizacion_origen_id, observaciones)
+                           VALUES (" . empresaActiva() . ", 'TEMP', CURDATE(), ?, ?, ?, ?, 'en_proceso', ?, ?)")
                 ->execute([$cot['cliente_id'], $usuarioId, $cot['unidad'] ?: null, implode("\n", $lineas) ?: 'Trabajo según cotización ' . $cot['numero_cotizacion'], $cotId,
                            'Activada por aprobación de la cotización ' . $cot['numero_cotizacion'] . ($cot['ot_cliente'] ? ' · OT cliente: ' . $cot['ot_cliente'] : '') . ($cot['orden_compra'] ? ' · OC: ' . $cot['orden_compra'] : '')]);
             $ordenId = (int)$pdo->lastInsertId();
@@ -385,7 +389,7 @@ class CotizacionModel {
 
     /** Motivo por el que NO se puede facturar todavía (O.T. de origen sin finalizar) o null si está libre. */
     public static function bloqueoFacturacion(int $cotId): ?string {
-        $st = getDB()->prepare("SELECT numero_orden, estado FROM ordenes_trabajo WHERE cotizacion_origen_id=? AND estado <> 'anulada' ORDER BY id_orden DESC LIMIT 1");
+        $st = getDB()->prepare("SELECT numero_orden, estado FROM ordenes_trabajo WHERE cotizacion_origen_id=? AND estado <> 'anulada' AND " . filtroEmpresa() . " ORDER BY id_orden DESC LIMIT 1");
         $st->execute([$cotId]);
         $ot = $st->fetch();
         if ($ot && !in_array($ot['estado'], ['finalizada', 'cotizado', 'facturada'], true))
@@ -395,16 +399,16 @@ class CotizacionModel {
 
     public static function cambiarEstado(int $id, string $estado, ?string $motivo_rechazo = null): bool {
         if ($estado === 'rechazada' && $motivo_rechazo !== null) {
-            $stmt = getDB()->prepare("UPDATE cotizaciones SET estado=?, motivo_rechazo=? WHERE id_cotizacion=?");
+            $stmt = getDB()->prepare("UPDATE cotizaciones SET estado=?, motivo_rechazo=? WHERE id_cotizacion=? AND " . filtroEmpresa());
             return $stmt->execute([$estado, strtoupper(trim($motivo_rechazo)), $id]);
         }
-        $stmt = getDB()->prepare("UPDATE cotizaciones SET estado=?, motivo_rechazo=NULL WHERE id_cotizacion=?");
+        $stmt = getDB()->prepare("UPDATE cotizaciones SET estado=?, motivo_rechazo=NULL WHERE id_cotizacion=? AND " . filtroEmpresa());
         return $stmt->execute([$estado, $id]);
     }
 
     public static function actualizarReferencias(int $id, string $ot_cliente, string $orden_compra): bool {
         $stmt = getDB()->prepare(
-            "UPDATE cotizaciones SET ot_cliente=?, orden_compra=? WHERE id_cotizacion=?"
+            "UPDATE cotizaciones SET ot_cliente=?, orden_compra=? WHERE id_cotizacion=? AND " . filtroEmpresa()
         );
         return $stmt->execute([
             trim($ot_cliente)   ?: null,
@@ -421,7 +425,7 @@ class CotizacionModel {
         // para evitar problemas de CAST en MySQL con valores vacíos
         $stmt = $pdo->prepare(
             "SELECT numero_cotizacion FROM cotizaciones
-             WHERE numero_cotizacion LIKE ? ORDER BY id_cotizacion DESC"
+             WHERE numero_cotizacion LIKE ? AND " . filtroEmpresa() . " ORDER BY id_cotizacion DESC"
         );
         $stmt->execute(["COT-$year-%"]);
         $rows = $stmt->fetchAll(\PDO::FETCH_COLUMN);
@@ -438,7 +442,7 @@ class CotizacionModel {
         // Verificar unicidad en caso de concurrencia
         $numero = "COT-$year-" . str_pad($seq, 3, '0', STR_PAD_LEFT);
         while (true) {
-            $chk = $pdo->prepare("SELECT id_cotizacion FROM cotizaciones WHERE numero_cotizacion = ?");
+            $chk = $pdo->prepare("SELECT id_cotizacion FROM cotizaciones WHERE numero_cotizacion = ? AND " . filtroEmpresa());
             $chk->execute([$numero]);
             if (!$chk->fetch()) break;
             $seq++;
