@@ -9,7 +9,7 @@
   </div>-->
 
   <!-- KPIs -->
-  <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px;margin-bottom:20px">
+  <div class="kpi-grid" style="gap:14px;margin-bottom:20px">
     <div class="kpi-card" style="border-left:4px solid var(--accent)">
       <div class="kpi-label">💰 Ventas del día</div>
       <div class="kpi-val" id="kpiVentasDia">—</div>
@@ -38,7 +38,7 @@
   </div>
 
   <!-- Gráfico + Cotizaciones -->
-  <div style="display:grid;grid-template-columns:1fr 370px;gap:16px;margin-bottom:16px" id="inicioFila2">
+  <div id="inicioFila2">
     <div class="card" style="margin-bottom:0;display:flex;flex-direction:column">
       <div class="card-header">
         <h4>📈 Ingresos mensuales</h4>

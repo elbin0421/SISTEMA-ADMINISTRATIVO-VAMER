@@ -65,6 +65,7 @@ function renderTablaCotizaciones(rows) {
       <td><div class="td-actions">
         <button class="btn btn-sm btn-secondary" onclick="verDetalleCot(${c.id_cotizacion})">Ver</button>
         <a href="controllers/CotizacionPDFController.php?action=pdf&id=${c.id_cotizacion}" target="_blank" class="btn btn-sm btn-secondary">📄 PDF</a>
+        <a href="controllers/CotizacionPDFController.php?action=pdf_resumido&id=${c.id_cotizacion}" target="_blank" class="btn btn-sm btn-secondary" title="PDF resumido 60% mano de obra / 40% materiales">📄 Resumido</a>
         <button class="btn btn-sm btn-secondary" onclick="exportarCotizacionExcel(${c.id_cotizacion})">⬇️ Excel</button>
         ${estadosBtns.join('')}
       </div></td>
@@ -172,6 +173,13 @@ async function verDetalleCot(id) {
     lnkPDF.target = '_blank';
     footerCot.prepend(lnkPDF);
 
+    const lnkRes = document.createElement('a');
+    lnkRes.id = 'btnCotPDFRes';
+    lnkRes.className = 'btn btn-secondary';
+    lnkRes.textContent = '📄 PDF Resumido';
+    lnkRes.target = '_blank';
+    footerCot.prepend(lnkRes);
+
     const lnkXLS = document.createElement('a');
     lnkXLS.id = 'btnCotExcel';
     lnkXLS.className = 'btn btn-secondary';
@@ -179,6 +187,7 @@ async function verDetalleCot(id) {
     footerCot.prepend(lnkXLS);
   }
   document.getElementById('btnCotPDF').href   = 'controllers/CotizacionPDFController.php?action=pdf&id='   + c.id_cotizacion;
+  document.getElementById('btnCotPDFRes').href = 'controllers/CotizacionPDFController.php?action=pdf_resumido&id=' + c.id_cotizacion;
   document.getElementById('btnCotExcel').onclick = () => exportarCotizacionExcel(c.id_cotizacion);
   document.getElementById('btnCotExcel').removeAttribute('href');
 }
@@ -219,7 +228,7 @@ async function cambiarEstadoCot(id, estado) {
   const r=await api('controllers/CotizacionesController.php?action=cambiar_estado',{method:'POST',body:JSON.stringify({id,estado})});
   if(r.ok){
     toast(r.data.orden ? `Cotización aprobada. Se activó la ${r.data.orden.numero_orden} (en proceso).` : 'Estado actualizado.','success');
-    cargarCotizaciones();
+    cargarCotizaciones(); if (typeof cargarNotifSolicitudes === 'function') cargarNotifSolicitudes();
   } else toast(r.data.error||'Error.','error');
 }
 
@@ -263,7 +272,7 @@ async function generarCotizacionDesdeOT(orden_id) {
   });
   if (r.ok) {
     toast(`Cotización ${r.data.cotizacion.numero_cotizacion} generada correctamente.`, 'success');
-    cerrarModal('modalDetalleOT');
+    cerrarModal('modalDetalleOT'); if (typeof cargarNotifSolicitudes === 'function') cargarNotifSolicitudes();
     // Navegar al módulo cotizaciones
     document.querySelector('.nav-item[data-module="cotizaciones"]').click();
   } else toast(r.data.error || 'Error.', 'error');
@@ -347,6 +356,7 @@ function selClienteCotDir(id, nombre) {
   document.getElementById('cotDirClienteBuscar').value = nombre;
   document.getElementById('sugerenciasClienteCotDir').style.display = 'none';
   cargarVehiculosCotDir(id);
+  recalcCotDir();
 }
 
 async function cargarVehiculosCotDir(clienteId) {
@@ -443,7 +453,8 @@ function renderItemsCotDir() {
 
 function recalcCotDir() {
   const subtotalNeto = itemsCotDir.reduce((a, it) => a + itemNetoCotDir(it), 0);
-  const isv          = round2(subtotalNeto * 0.15);
+  const exento       = +document.getElementById('cotDirClienteId')?.value === 1; // CARGILL: sin ISV
+  const isv          = exento ? 0 : round2(subtotalNeto * 0.15);
   const totalPreDesc = round2(subtotalNeto + isv);
 
   const descGlobalPct = parseFloat(document.getElementById('cotDirDescPct')?.value) || 0;

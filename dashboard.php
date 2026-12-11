@@ -54,7 +54,10 @@ function puedeVerModulo(string $dataModule) {
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="manifest" href="/admin/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/admin/assets/img/icons/icon-192.png">
   <title><?= (defined('ENTORNO') && ENTORNO === 'pruebas') ? '[PRUEBAS] ' : '' ?><?= htmlspecialchars($sesion['empresa_nombre'] ?? 'VAMER') ?> — Dashboard</title>
   <link rel="stylesheet" href="assets/css/dashboard.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -228,13 +231,20 @@ function puedeVerModulo(string $dataModule) {
     <h3 id="topbarTitle">Inicio</h3>
   </div>
 
-  <!-- Contenedor derecho: agrupa Solicitudes y la Fecha -->
-  <div class="topbar-right" style="display:flex; align-items:center; gap:14px; margin-left:auto;">
-    
+  <!-- Contenedor derecho: agrupa empresa, Solicitudes y la Fecha -->
+  <div class="topbar-right" style="display:flex; align-items:center; gap:10px; margin-left:auto;">
+
+    <!-- Selector de empresa en el topbar: solo se ve en móvil (en escritorio está en el sidebar) -->
+    <select id="selEmpresaTop" class="topbar-empresa" title="Empresa activa">
+      <?php foreach (($sesion['empresas_permitidas'] ?? [EMPRESA_VAMER]) as $eid): ?>
+        <option value="<?= (int)$eid ?>" <?= (int)$eid === (int)($sesion['empresa_activa'] ?? EMPRESA_VAMER) ? 'selected' : '' ?>><?= htmlspecialchars(empresaNombre((int)$eid)) ?></option>
+      <?php endforeach; ?>
+    </select>
+
     <!-- Notificaciones: solicitudes pendientes -->
     <div id="notifSolWrap" style="display:none; position:relative;">
       <button class="btn btn-secondary" id="notifSolBtn" onclick="toggleNotifSol()" style="position:relative">
-        🔔 Solicitudes <span id="notifSolBadge" class="badge badge-red" style="margin-left:6px;display:none">0</span>
+        🔔 <span class="notif-txt">Solicitudes</span> <span id="notifSolBadge" class="badge badge-red" style="margin-left:6px;display:none">0</span>
       </button>
       <div id="notifSolPanel" style="display:none;position:absolute;right:0;top:100%;margin-top:6px;z-index:60;width:380px;max-width:92vw;max-height:420px;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.4)"></div>
     </div>

@@ -69,6 +69,52 @@ mueven a mano (Empleados > editar > empresa). Los demás quedan en VAMER.
 En Usuarios > editar > "Empresas que puede ver" se quitan empresas a los
 usuarios que no deban ver las dos. Por defecto todos ven ambas.
 
+## Instalar el sistema como aplicación (en la computadora o el celular)
+
+El sistema ya se puede instalar como aplicación (PWA), sin Play Store:
+
+1. Abre el sistema en **Google Chrome** (en la computadora o en el celular).
+2. En la barra de direcciones aparece el ícono de instalar (un monitor con
+   una flecha, como el de la imagen). Tócalo y confirma "Instalar".
+3. Queda el ícono **VAMER Admin** en el escritorio / pantalla principal y
+   abre a pantalla completa, como una app normal. Para desinstalarla se
+   hace desde el mismo ícono (clic derecho > Desinstalar).
+
+Condiciones para que aparezca el ícono de instalar:
+
+- **En la computadora:** abre el sistema como siempre (`http://localhost/admin`
+  o la dirección de tu servidor local). `localhost` sí vale para instalar.
+- **En el celular:** tiene que abrirse con **HTTPS**. Como tu servidor es
+  local y no tienes hosting, usa **Tailscale** (gratis): instala Tailscale
+  en tu PC y en el celular, y abre el sistema por su dirección de Tailscale
+  con `https://`. Por la dirección IP de tu Wi-Fi (`http://192.168.1.x`)
+  el sistema abre y funciona, pero Chrome no ofrece instalarlo.
+- El ícono puede tardar unos segundos en aparecer la primera vez; recarga
+  la página si no lo ves. La app instalada sigue necesitando que tu PC
+  esté encendida y con el servidor corriendo, porque la base de datos vive
+  ahí, no en el teléfono.
+
+## Uso en el celular (adaptación móvil, diciembre 2026)
+
+El sistema está adaptado para usarse desde el teléfono. El detalle
+completo está en `README_MOVIL.md`. Resumen:
+
+- Selector de empresa también en la barra superior (solo en el
+  celular), para cambiar entre VAMER y SOLDYMEG sin abrir el menú.
+- Botones y campos más grandes para el dedo; al tocar un campo en
+  iPhone la pantalla ya no hace zoom sola.
+- Formularios apilados a una columna; buscadores y filtros a ancho
+  completo; modales casi a pantalla completa.
+- Tablas con desplazamiento lateral dentro de su tarjeta.
+- El menú lateral se abre con ☰ y al girar el teléfono sigue al
+  tamaño nuevo.
+
+**Esta actualización es solo de código: NO hay que correr migraciones.**
+La v1 y la v2 ya están aplicadas en producción; solo sube el código
+nuevo encima del anterior, sin borrar tus archivos de `uploads/` ni
+de `backups/`. La app instalada en el teléfono descarga el CSS nuevo
+sola (service worker v2); si algo se ve viejo, cierra y reabre la app.
+
 ## Si da "Forbidden / 403" al abrirlo
 
 - Entra por la carpeta, no por un archivo viejo: `tu-dominio.com/admin/`

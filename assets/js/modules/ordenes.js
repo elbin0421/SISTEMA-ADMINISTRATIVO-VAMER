@@ -47,14 +47,14 @@ function filtrarOrdenes() {
 
 function renderTablaOrdenes(rows) {
   const pag = paginar('ordenes', rows);
-  let h = '<table><thead><tr><th>OT</th><th>Cliente</th><th>Vehículo</th><th>Técnicos</th><th>Apertura</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>';
+  let h = '<table><thead><tr><th>OT</th><th>Cliente</th><th>Vehículo</th><th>Valor</th><th>Apertura</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>';
   if (!pag.slice.length) h += '<tr><td colspan="7" class="empty-state">Sin órdenes</td></tr>';
   pag.slice.forEach(o => {
     const veh = [o.placa ? 'Unidad '+o.placa : '', o.modelo, o.marca ? '('+o.marca+')' : ''].filter(Boolean).join(' ') || '—';
     h += `<tr>
       <td><strong>${o.numero_orden}</strong></td>
       <td>${o.cliente}</td><td>${veh}</td>
-      <td>${o.tecnicos||'—'}</td><td>${o.fecha_apertura}</td>
+      <td><strong>${fmtMoneda(o.valor || 0)}</strong></td><td>${o.fecha_apertura}</td>
       <td>${badgeEstado(o.estado)}</td>
       <td><div class="td-actions">
         <button class="btn btn-sm btn-secondary" onclick="verDetalleOT(${o.id_orden})">Ver</button>
@@ -655,7 +655,7 @@ async function cambiarEstadoOT(id, estado) {
   const r = await api('controllers/OrdenesController.php?action=cambiar_estado', { method:'POST', body:JSON.stringify({id, estado}) });
   if (r.ok) {
     toast(r.data.cotizacion_lista ? `OT finalizada. La cotización ${r.data.cotizacion_lista} ya está lista para facturar.` : 'Estado actualizado.','success');
-    cargarOrdenes();
+    cargarOrdenes(); if (typeof cargarNotifSolicitudes === 'function') cargarNotifSolicitudes();
   } else toast(r.data.error||'Error.','error');
 }
 

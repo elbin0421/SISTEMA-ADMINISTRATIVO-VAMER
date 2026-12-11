@@ -122,9 +122,20 @@ class FacturacionService {
         // El siguiente se calculará al actualizar el CAI
 
         // Sumar totales de todas las cotizaciones
-        $subtotal = array_sum(array_column($cotizaciones, 'subtotal_comercial'));
-        $isv      = array_sum(array_column($cotizaciones, 'isv'));
-        $total    = array_sum(array_column($cotizaciones, 'total'));
+        // La factura SIEMPRE calcula ISV 15%, aunque la cotización (cliente exento, p.ej. CARGILL) no lo lleve
+        $subtotal = 0; $isv = 0; $total = 0;
+        foreach ($cotizaciones as $ct) {
+            $sub_c = (float)$ct['subtotal_comercial'];
+            $subtotal += $sub_c;
+            if (Calculos::clienteAplicaISV((int)$ct['cliente_id'])) {
+                $isv   += (float)$ct['isv'];
+                $total += (float)$ct['total'];
+            } else {
+                $isv_c  = round($sub_c * Calculos::ISV, 2);
+                $isv   += $isv_c;
+                $total += round($sub_c + $isv_c, 2);
+            }
+        }
 
         $orden_id = $cotizaciones[0]['orden_id'] ?? null;
 

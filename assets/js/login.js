@@ -1,3 +1,11 @@
+// Instalar como aplicación (PWA): registra el Service Worker.
+// Solo funciona en contexto seguro: localhost o HTTPS (Tailscale).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/admin/sw.js', { scope: '/admin/' }).catch(() => {});
+  });
+}
+
 // Redirigir si ya tiene sesión activa
     const tk = document.cookie.split(';').find(c => c.trim().startsWith('sm_token='));
     if (tk) {

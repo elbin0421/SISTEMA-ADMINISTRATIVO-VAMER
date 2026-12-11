@@ -13,20 +13,23 @@ class OrdenModel {
         $params = [];
         if ($estado) { $where .= " AND ot.estado = ?"; $params[] = $estado; }
         else         { $where .= " AND ot.estado != 'anulada'"; }
+        // Sin JOIN a técnicos ni GROUP BY: así ninguna suma se multiplica por el número de técnicos.
         $stmt   = getDB()->prepare("
             SELECT ot.id_orden, ot.numero_orden, ot.fecha_apertura, ot.fecha_cierre,
                    ot.placa, ot.marca, ot.modelo, ot.anio, ot.estado,
                    ot.descripcion_trabajo,
                    cl.nombre AS cliente,
                    u.nombre  AS usuario,
-                   GROUP_CONCAT(CONCAT(e.nombres, ' ', e.apellidos) ORDER BY e.apellidos SEPARATOR ', ') AS tecnicos
+                   (SELECT GROUP_CONCAT(CONCAT(e.nombres, ' ', e.apellidos) ORDER BY e.apellidos SEPARATOR ', ')
+                      FROM orden_tecnicos ott
+                      JOIN empleados e ON e.id_empleado = ott.empleado_id
+                     WHERE ott.orden_id = ot.id_orden) AS tecnicos,
+                   (COALESCE((SELECT SUM(dm.subtotal) FROM detalle_orden_materiales dm WHERE dm.orden_id = ot.id_orden), 0)
+                  + COALESCE((SELECT SUM(mo.subtotal) FROM detalle_orden_mano_obra mo WHERE mo.orden_id = ot.id_orden), 0)) AS valor
             FROM ordenes_trabajo ot
             JOIN clientes cl  ON cl.id_cliente  = ot.cliente_id
             JOIN usuarios u   ON u.id_usuario   = ot.usuario_id
-            LEFT JOIN orden_tecnicos ott ON ott.orden_id   = ot.id_orden
-            LEFT JOIN empleados      e   ON e.id_empleado = ott.empleado_id
             $where
-            GROUP BY ot.id_orden
             ORDER BY ot.fecha_apertura DESC, ot.id_orden DESC
             LIMIT 300
         ");

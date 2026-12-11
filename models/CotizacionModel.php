@@ -117,7 +117,8 @@ class CotizacionModel {
 
         $calc   = Calculos::calcularCotizacion(
             (float)$ot['total_materiales'],
-            (float)$ot['total_mano_obra']
+            (float)$ot['total_mano_obra'],
+            Calculos::clienteAplicaISV((int)$ot['cliente_id'])
         );
         $numero = self::generarNumero();
         [$elaboradoPor, $telElaborado] = self::resolverElaborado($usuario_id);
@@ -130,9 +131,9 @@ class CotizacionModel {
                    vigencia_dias, modo,
                    subtotal_materiales, subtotal_mano_obra, costo_base,
                    subtotal_con_soldymeg, subtotal_comercial, isv, total,
-                   observaciones, ot_cliente, orden_compra,
+                   observaciones, ot_cliente, orden_compra, unidad,
                    elaborado_por, telefono_elaborado, estado)
-                VALUES (" . empresaActiva() . ",?,?,?,?,CURDATE(),?,?,?,?,?,?,?,?,?,?,?,?,?,?,'borrador')
+                VALUES (" . empresaActiva() . ",?,?,?,?,CURDATE(),?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'borrador')
             ");
             $stmt->execute([
                 $numero,
@@ -151,6 +152,7 @@ class CotizacionModel {
                 $ot['observaciones'] ?? '',
                 null,
                 null,
+                trim((string)($ot['placa'] ?? '')) ?: null,   // unidad/placa de la OT
                 $elaboradoPor ?: null,
                 $telElaborado ?: null,
             ]);
@@ -229,7 +231,7 @@ class CotizacionModel {
             else $total_materiales += $sub_neto;
         }
 
-        $calc   = Calculos::calcularCotizacion($total_materiales, $total_mo);
+        $calc   = Calculos::calcularCotizacion($total_materiales, $total_mo, Calculos::clienteAplicaISV((int)$d['cliente_id']));
         $numero = self::generarNumero();
         [$elaboradoPor, $telElaborado] = self::resolverElaborado($usuario_id);
 
@@ -343,7 +345,7 @@ class CotizacionModel {
             if ($tipo === 'mano_obra') $totMO += $neto; else $totMat += $neto;
             $filas[] = [$tipo, $desc, $cant, $pu, $sub, $dpct, $dmto, $neto];
         }
-        $calc = Calculos::calcularCotizacion($totMat, $totMO);
+        $calc = Calculos::calcularCotizacion($totMat, $totMO, Calculos::clienteAplicaISV((int)($d['cliente_id'] ?? $cot['cliente_id'])));
         $gPct = (float)($d['descuento_porcentaje'] ?? 0);
         $gMto = $gPct > 0 ? round($calc['total'] * $gPct / 100, 2) : (float)($d['descuento_monto'] ?? 0);
         $totalDesc = max(0, round($calc['total'] - $gMto, 2));

@@ -53,7 +53,7 @@ class PagoModel {
               (empresa_id, factura_id, cliente_id, usuario_id, fecha, monto,
                retencion_isr, retencion_isv, monto_neto,
                metodo_pago, referencia, concepto, estado)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'aplicado')
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'aplicado')
         ")->execute([
             empresaActiva(),
             (int)$d['factura_id'],

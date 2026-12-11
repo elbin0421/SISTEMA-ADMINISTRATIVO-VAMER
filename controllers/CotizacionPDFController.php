@@ -20,6 +20,7 @@ if (!$cot) { http_response_code(404); echo 'Cotización no encontrada'; exit; }
 
 match($action) {
     'pdf'   => generarPDF($cot, $sesion),
+    'pdf_resumido' => generarPDF($cot, $sesion, true),
     'excel' => generarExcel($cot, $sesion),
     default => responder(400, 'Acción no válida'),
 };
@@ -50,7 +51,7 @@ function resolverElaborado(array $c, array $sesion): array {
 }
 
 // ── PDF ───────────────────────────────────────────────────────
-function generarPDF(array $c, array $sesion): void {
+function generarPDF(array $c, array $sesion, bool $resumido = false): void {
     header('Content-Type: text/html; charset=UTF-8');
 
     $f     = fn($n) => number_format((float)$n, 2, '.', ',');
@@ -66,6 +67,19 @@ function generarPDF(array $c, array $sesion): void {
     $motivoRec = htmlspecialchars(strtoupper($c['motivo_rechazo'] ?? ''));
     $detalle   = $c['detalle'] ?? [];
 
+    // PDF RESUMIDO: el SUB-TOTAL se divide 60% mano de obra / 40% suministro de materiales
+    if ($resumido) {
+        $subRes = 0.0;
+        foreach ($detalle as $dit) $subRes += (float)$dit['cantidad'] * (float)$dit['precio_unitario'];
+        $subRes = round($subRes, 2);
+        $montoMO  = round($subRes * 0.60, 2);
+        $montoMat = round($subRes - $montoMO, 2);
+        $detalle = [
+            ['descripcion' => 'MANO DE OBRA',             'cantidad' => 1, 'precio_unitario' => $montoMO,  'subtotal_final' => $montoMO],
+            ['descripcion' => 'SUMINISTRO DE MATERIALES', 'cantidad' => 1, 'precio_unitario' => $montoMat, 'subtotal_final' => $montoMat],
+        ];
+    }
+
     // Encabezado de LA EMPRESA DEL DOCUMENTO (no la activa).
     $empresa    = EmpresaModel::paraDocumento((int)($c['empresa_id'] ?? EMPRESA_VAMER));
     $empNombre  = htmlspecialchars(strtoupper($empresa['nombre_comercial'] ?? $empresa['nombre']));
@@ -79,7 +93,7 @@ function generarPDF(array $c, array $sesion): void {
     $telElaborado = htmlspecialchars($telElaborado);
 
     $autorizadoPor = 'HENRY JOSUE GUDIEL DIAZ';
-    $minRows = 20;
+    $minRows = $resumido ? 8 : 20;
     $empty   = max(0, $minRows - count($detalle));
     ?>
 <!DOCTYPE html>
@@ -285,7 +299,7 @@ function generarPDF(array $c, array $sesion): void {
           }
 
           $base_isv    = max(0, $sub_bruto - $desc_mto_pdf);
-          $isv_final   = round($base_isv * 0.15, 2);
+          $isv_final   = round($base_isv * (Calculos::clienteAplicaISV((int)($c['cliente_id'] ?? 0)) ? 0.15 : 0), 2);
           $total_final = round($base_isv + $isv_final, 2);
         ?>
         <div class="subtotal-row">
@@ -497,7 +511,7 @@ function generarExcel(array $c, array $sesion): void {
         $desc_mto_pdf2 = round($desc_mto_pdf2, 2);
     }
     $base_isv2    = max(0, $sub_bruto2 - $desc_mto_pdf2);
-    $isv_final2   = round($base_isv2 * 0.15, 2);
+    $isv_final2   = round($base_isv2 * (Calculos::clienteAplicaISV((int)($c['cliente_id'] ?? 0)) ? 0.15 : 0), 2);
     $total_final2 = round($base_isv2 + $isv_final2, 2);
   ?>
   <tr>

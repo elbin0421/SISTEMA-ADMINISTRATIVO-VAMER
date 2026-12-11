@@ -235,20 +235,45 @@ async function solicitudVincularCot(cotId) {
 let solNotifTimer = null;
 async function cargarNotifSolicitudes() {
   const wrap = document.getElementById('notifSolWrap'); if (!wrap) return;
-  const r = await api(`${SOL_URL}?action=listar&estado=pendiente`);
-  if (!r.ok) { wrap.style.display = 'none'; return; }
-  const rows = r.data.data;
+  const [rs, rn] = await Promise.all([
+    api(`${SOL_URL}?action=listar&estado=pendiente`),
+    api('controllers/NotificacionesController.php')
+  ]);
+  const sols = rs.ok ? rs.data.data : [];
+  const ots  = rn.ok ? (rn.data.ots_por_cotizar  || []) : [];
+  const cots = rn.ok ? (rn.data.cots_por_facturar || []) : [];
+  if (!rs.ok && !rn.ok) { wrap.style.display = 'none'; return; }
   wrap.style.display = 'flex';
+  const total = sols.length + ots.length + cots.length;
   const badge = document.getElementById('notifSolBadge');
-  badge.textContent = rows.length; badge.style.display = rows.length ? '' : 'none';
-  document.getElementById('notifSolPanel').innerHTML = !rows.length
-    ? '<div style="padding:16px;font-size:13px;color:var(--muted);text-align:center">No hay solicitudes pendientes</div>'
-    : rows.map(s => `<div onclick="abrirSolicitud(${s.id_solicitud})" style="padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer">
-        <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><strong>${solEsc(s.numero_solicitud)}</strong>
-          <span>${s.decision === 'ot' ? '🔩 O.T.' : '📑 Cotización'}${s.prioridad === 'urgente' ? ' <span class="badge badge-red">Urgente</span>' : ''}</span></div>
-        <div style="font-size:12px">${solEsc(s.cliente)}</div>
-        <div style="font-size:11px;color:var(--muted)">Solicitó: ${solEsc(s.solicitante || '—')} · ${s.fecha}</div></div>`).join('');
+  badge.textContent = total; badge.style.display = total ? '' : 'none';
+
+  const titulo = t => `<div style="padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:var(--surface2,rgba(255,255,255,.04));color:var(--muted)">${t}</div>`;
+  const fila = (click, l1, tag, l2, l3) => `<div onclick="${click}" style="padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer">
+      <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><strong>${l1}</strong><span>${tag}</span></div>
+      <div style="font-size:12px">${l2}</div><div style="font-size:11px;color:var(--muted)">${l3}</div></div>`;
+  let h = '';
+  if (sols.length) h += titulo('Solicitudes pendientes') + sols.map(s => fila(`abrirSolicitud(${s.id_solicitud})`,
+      solEsc(s.numero_solicitud), (s.decision === 'ot' ? '🔩 O.T.' : '📑 Cotización') + (s.prioridad === 'urgente' ? ' <span class="badge badge-red">Urgente</span>' : ''),
+      solEsc(s.cliente), `Solicitó: ${solEsc(s.solicitante || '—')} · ${s.fecha}`)).join('');
+  if (ots.length) h += titulo('O.T. finalizadas · crear cotización') + ots.map(o => fila(`notifIrOT(${o.id_orden})`,
+      solEsc(o.numero_orden), '✅ Finalizada', solEsc(o.cliente),
+      `${o.placa ? 'Unidad ' + solEsc(o.placa) + ' · ' : ''}Cerrada: ${o.fecha_cierre || '—'}`)).join('');
+  if (cots.length) h += titulo('Cotizaciones aprobadas · facturar') + cots.map(c => fila(`notifIrCot(${c.id_cotizacion})`,
+      solEsc(c.numero_cotizacion), '👍 Aprobada por cliente', solEsc(c.cliente),
+      `${c.unidad ? 'Unidad ' + solEsc(c.unidad) + ' · ' : ''}Total: ${fmtMoneda(c.total)}`)).join('');
+  document.getElementById('notifSolPanel').innerHTML = h || '<div style="padding:16px;font-size:13px;color:var(--muted);text-align:center">No hay notificaciones pendientes</div>';
   if (!solNotifTimer) solNotifTimer = setInterval(() => { if (document.getElementById('notifSolWrap')) cargarNotifSolicitudes(); }, 60000);
+}
+async function notifIrOT(id) {
+  document.getElementById('notifSolPanel').style.display = 'none';
+  navegarModulo('ordenes');
+  if (typeof verDetalleOT === 'function') await verDetalleOT(id);
+}
+async function notifIrCot(id) {
+  document.getElementById('notifSolPanel').style.display = 'none';
+  navegarModulo('cotizaciones');
+  if (typeof verDetalleCot === 'function') await verDetalleCot(id);
 }
 function toggleNotifSol() { const p = document.getElementById('notifSolPanel'); p.style.display = p.style.display === 'none' ? 'block' : 'none'; }
 document.addEventListener('click', e => { const p = document.getElementById('notifSolPanel'); if (p && p.style.display !== 'none' && !e.target.closest('#notifSolWrap')) p.style.display = 'none'; });

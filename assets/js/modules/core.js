@@ -5,6 +5,14 @@
 
 // ── GLOBALES ─────────────────────────────────────────────────
 
+// Instalar como aplicación (PWA): registra el Service Worker.
+// Solo funciona en contexto seguro: localhost o HTTPS (Tailscale).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/admin/sw.js', { scope: '/admin/' }).catch(() => {});
+  });
+}
+
 // ── MAPA MÓDULO → GRUPO ──────────────────────────────────────
 const MODULE_GROUP = {
   usuarios: 'admin', roles: 'admin', backups: 'admin',
@@ -93,11 +101,17 @@ async function cambiarEmpresa(empresaId) {
     window.location.reload();
   } else {
     toast(r.data?.error || 'No se pudo cambiar de empresa.', 'error');
+    // Devolver AMBOS selectores a la empresa activa real.
+    const guardada = localStorage.getItem('sm_empresa_activa');
     const sel = document.getElementById('selEmpresa');
-    if (sel) sel.value = localStorage.getItem('sm_empresa_activa') || sel.value;
+    if (sel && guardada) sel.value = guardada;
+    const selTop = document.getElementById('selEmpresaTop');
+    if (selTop && guardada) selTop.value = guardada;
   }
 }
 document.getElementById('selEmpresa')?.addEventListener('change', function() { cambiarEmpresa(this.value); });
+// Selector del topbar (móvil): mismo cambio de empresa que el del sidebar.
+document.getElementById('selEmpresaTop')?.addEventListener('change', function() { cambiarEmpresa(this.value); });
 
 // ── MENÚ MÓVIL ───────────────────────────────────────────────
 const sidebar = document.getElementById('sidebar');
@@ -114,6 +128,18 @@ document.getElementById('overlay')?.addEventListener('click', () => document.bod
 
 // En mobile arranca colapsado
 if (isMobile()) document.body.classList.add('sb-mini');
+
+// Al cruzar el punto de corte (768px) al cambiar tamaño o girar el
+// teléfono, el menú debe seguir al tamaño nuevo: cerrado como
+// cajón en móvil, abierto en escritorio. Sin esto, achicar la
+// ventana dejaba el sidebar de 240px tapando el contenido.
+let wasMobile = isMobile();
+window.addEventListener('resize', () => {
+  const m = isMobile();
+  if (m === wasMobile) return;
+  wasMobile = m;
+  document.body.classList.toggle('sb-mini', m);
+});
 
 // ── RELOJ ────────────────────────────────────────────────────
 function updateClock() {

@@ -21,8 +21,10 @@
       justify-content:space-between; background:var(--sidebar);
       position:sticky; top:0; z-index:50; gap:12px;
     }
-    .topbar-left { display:flex; align-items:center; gap:12px; }
-    .topbar h3   { font-size:15px; font-weight:600; }
+    .topbar-left { display:flex; align-items:center; gap:12px; min-width:0; flex:1; }
+    .topbar h3   { font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+    /* Selector de empresa en el topbar: solo móvil (en escritorio vive en el sidebar) */
+    .topbar-empresa { display:none; flex-shrink:0; max-width:132px; padding:7px 6px; background:var(--surface); border:1px solid var(--border); border-radius:6px; color:var(--text); font-size:13px; font-weight:600; outline:none; }
     .topbar .clock { color:var(--muted); font-size:12px; white-space:nowrap; flex-shrink:0; }
     .content { padding:20px; flex:1; }
 
@@ -163,6 +165,9 @@
       body:not(.sb-mini) #sidebar { width:var(--sb-w) !important; }
       body:not(.sb-mini) #main    { margin-left:0 !important; }
       #main { margin-left:0; }
+      /* El modo mini de escritorio deja #main con 58px (body.sb-mini #main),
+         que tiene más especificidad que #main; en móvil debe ser 0. */
+      body.sb-mini #main { margin-left:0 !important; }
       body:not(.sb-mini) #overlay { display:block; }
       .topbar { padding:0 12px; }
       .topbar .clock { display:none; }
@@ -334,3 +339,82 @@ body.sb-mini #btnLogout:hover { background:rgba(224,80,80,.1); border-radius:6px
     .badge-blue{background:rgba(33,150,243,.15);color:#2196f3;border:1px solid rgba(33,150,243,.3);}
     .badge-gray{background:rgba(122,143,166,.15);color:var(--muted);border:1px solid rgba(122,143,166,.3);}
     .btn-warning{background:rgba(245,158,11,.15);color:#f59e0b;border:1px solid rgba(245,158,11,.4);}
+
+/* ══════════════════════════════════════════════════════════
+   MÓVIL 100% — añadido 2026-12-09 sobre el ZIP de producción
+   admin-fb2f72e6.zip. Todo lo de abajo solo actúa en pantallas
+   angostas; en escritorio no cambia nada. La idea: nada debe
+   desbordar el ancho del teléfono, los botones deben tocarse
+   con el dedo y los formularios no deben hacer zoom en iOS.
+   ══════════════════════════════════════════════════════════ */
+html, body { overflow-x:hidden; }
+img, svg, canvas, video { max-width:100%; height:auto; }
+#sidebar { height:100vh; height:100dvh; }
+#main { min-height:100vh; min-height:100dvh; }
+
+@media(max-width:768px) {
+  /* Sidebar: al abrir ocupa como máximo el 85% del ancho */
+  body:not(.sb-mini) #sidebar { width:min(280px, 85vw) !important; }
+  /* Topbar: título con puntos suspensivos, botón de solicitudes compacto */
+  .topbar { gap:8px; }
+  .topbar h3 { font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:30vw; }
+  .topbar-right { gap:8px !important; }
+  /* Selector de empresa visible en el topbar (móvil); "Solicitudes" queda solo la campana */
+  .topbar-empresa { display:block; }
+  .notif-txt { display:none; }
+  #notifSolBtn { padding:7px 10px; font-size:12px; }
+  #notifSolPanel { width:340px; }
+  /* Tarjetas y cabeceras: apilar, botones a lo ancho */
+  .card { padding:14px 12px; }
+  .card-header { flex-direction:column; align-items:stretch; }
+  .card-header > div { width:100%; }
+  .btn-group { width:100%; }
+  .btn-group .btn { flex:1 1 auto; }
+  .mov-stat-card { flex:1 1 45%; min-width:0; }
+  /* Buscadores y filtros con ancho fijo (200-220px) en ~15 módulos:
+     en móvil ocupan todo el ancho y se apilan, no desbordan la tarjeta */
+  .card input[type="text"], .card input[type="date"], .card input[type="number"],
+  .card select {
+    width:100% !important; max-width:none !important; flex:1 1 100% !important; min-width:0 !important;
+  }
+  /* Botones y menú táctiles (mínimo ~44px de alto) */
+  .btn { min-height:40px; padding:9px 14px; }
+  .btn-sm { min-height:36px; padding:8px 12px; }
+  .nav-item { padding:12px 12px 12px 16px; min-height:44px; }
+  .nav-group-header { padding:12px 10px 12px 16px; min-height:44px; }
+  /* Formularios: 16px evita el zoom automático de iOS al tocar un campo */
+  .form-group input, .form-group select, .form-group textarea,
+  .modal input, .modal select, .modal textarea { font-size:16px; }
+  .modal { padding:18px 14px; max-height:92vh; max-height:92dvh; }
+  .modal-lg { max-width:100%; }
+  .modal-footer .btn { flex:1 1 45%; }
+  /* Tablas: letra un poco menor, celdas más compactas; el scroll
+     horizontal dentro de .table-wrap se mantiene para no perder columnas */
+  table { font-size:12px; }
+  th, td { padding:8px 6px; }
+  .kpi-val { font-size:20px; }
+  .kpi-card { padding:12px; }
+  /* Todas las rejillas dentro de un modal se apilan a 1 columna:
+     filas de ítems de facturación/cotización/solicitudes/órdenes,
+     formularios de 2-3 columnas y totales. En móvil, apilado se lee mejor. */
+  .modal [style*="grid-template-columns"] { grid-template-columns:1fr !important; }
+  .modal [style*="grid-template-columns"] > * { min-width:0; }
+  /* Resúmenes con ancho fijo dentro de modales (ej. cotización 320px,
+     gastos 300px): que no desborden el modal */
+  .modal [style*="width:320px"], .modal [style*="width:300px"] { width:100% !important; }
+  /* Marcaciones: KPIs a 1 columna y celdas de la cuadrícula más angostas */
+  .mc-kpis { grid-template-columns:1fr 1fr !important; }
+  .mc-grid th, .mc-grid td { min-width:38px; }
+  /* Carnets: el escenario ya no necesita 470px de alto en móvil */
+  .cr-stage { min-height:0; padding:12px; }
+  .cr-tools { grid-template-columns:repeat(3,1fr) !important; }
+  /* Toasts y confirmación respetan el área segura del teléfono */
+  #toast-container { bottom:calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .sidebar-footer { padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px)); }
+}
+@media(max-width:400px) {
+  .mc-kpis { grid-template-columns:1fr !important; }
+  .topbar h3 { max-width:26vw; }
+  #notifSolBtn { font-size:0; }
+  #notifSolBtn::before { content:"🔔"; font-size:16px; }
+}

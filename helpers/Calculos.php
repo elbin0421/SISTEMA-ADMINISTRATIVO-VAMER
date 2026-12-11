@@ -16,6 +16,12 @@ class Calculos {
     const MARGEN_SOLDYMEG  = 0.35;   // 35%
     const MARGEN_COMERCIAL = 0.15;   // 15%
     const ISV              = 0.15;   // 15%
+    /** Clientes exentos de ISV (id_cliente): 1 = CARGILL DE HONDURAS S DE R.L. */
+    const CLIENTES_EXENTOS_ISV = [1];
+
+    public static function clienteAplicaISV(int $cliente_id): bool {
+        return !in_array($cliente_id, self::CLIENTES_EXENTOS_ISV, true);
+    }
 
     /**
      * Calcula el precio de venta de un material desde su costo de compra.
