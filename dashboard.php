@@ -60,6 +60,7 @@ function puedeVerModulo(string $dataModule) {
   <link rel="apple-touch-icon" href="/admin/assets/img/icons/icon-192.png">
   <title><?= (defined('ENTORNO') && ENTORNO === 'pruebas') ? '[PRUEBAS] ' : '' ?><?= htmlspecialchars($sesion['empresa_nombre'] ?? 'VAMER') ?> — Dashboard</title>
   <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="icon" type="image" href="assets/img/VAMER1.png">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
 <body>

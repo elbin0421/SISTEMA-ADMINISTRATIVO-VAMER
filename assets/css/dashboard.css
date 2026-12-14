@@ -418,3 +418,85 @@ img, svg, canvas, video { max-width:100%; height:auto; }
   #notifSolBtn { font-size:0; }
   #notifSolBtn::before { content:"🔔"; font-size:16px; }
 }
+
+/* === CONTENEDOR PRINCIPAL === */
+.topbar {
+    position: relative;
+    /* IMPORTANTE: No pongas overflow: hidden aquí porque cortaría las luces de abajo */
+}
+
+/* === 1. LUCES DE NAVIDAD (Usando ::after) === */
+.topbar::after {
+    content: "";
+    position: absolute;
+    bottom: -16px;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    pointer-events: none;
+    z-index: 50;
+
+    background-image: 
+        /* Casquillos */
+        radial-gradient(ellipse 3px 2.5px at 12px 2px, #2b2b2b 90%, transparent 100%),
+        radial-gradient(ellipse 3px 2.5px at 37px 2px, #2b2b2b 90%, transparent 100%),
+        radial-gradient(ellipse 3px 2.5px at 62px 2px, #2b2b2b 90%, transparent 100%),
+        radial-gradient(ellipse 3px 2.5px at 87px 2px, #2b2b2b 90%, transparent 100%),
+        /* Bombillas (Rojo, Verde, Amarillo, Azul) */
+        radial-gradient(ellipse 4.5px 7px at 12px 10px, #ff3b30 85%, transparent 100%),
+        radial-gradient(ellipse 4.5px 7px at 37px 10px, #34c759 85%, transparent 100%),
+        radial-gradient(ellipse 4.5px 7px at 62px 10px, #ffcc00 85%, transparent 100%),
+        radial-gradient(ellipse 4.5px 7px at 87px 10px, #007aff 85%, transparent 100%);
+    
+    background-size: 100px 18px;
+    background-repeat: repeat-x;
+    animation: parpadeo-navidad 1.8s infinite alternate;
+}
+
+/* === 2. TRÁILER NAVIDEÑO CIRCULANDO (Usando ::before) === */
+.topbar::before {
+    content: "";
+    position: absolute;
+    bottom: -4px; /* Apoya las llantas justo encima de las luces */
+    left: 0;
+    width: 90px;
+    height: 55px;
+    
+    /* Asegúrate de que esta ruta apunte bien a tu imagen PNG transparente */
+    background-image: url('../img/camion-navidad.png'); 
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    
+    pointer-events: none;
+    z-index: 55; /* Va por encima de las luces (50) y debajo de notificaciones (60) */
+    
+    animation: recorrer-topbar 40s linear infinite;
+}
+
+/* === ANIMACIONES === */
+@keyframes parpadeo-navidad {
+    0% {
+        opacity: 0.6;
+        filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.2));
+    }
+    50% {
+        opacity: 1;
+        filter: drop-shadow(0 3px 6px rgba(255, 215, 0, 0.85));
+    }
+    100% {
+        opacity: 0.75;
+        filter: drop-shadow(0 2px 5px rgba(255, 59, 48, 0.65));
+    }
+}
+
+@keyframes recorrer-topbar {
+    0% {
+        left: -95px;
+        transform: scaleX(-1);
+    }
+    100% {
+        left: 100%;
+        transform: scaleX(-1);
+    }
+}
