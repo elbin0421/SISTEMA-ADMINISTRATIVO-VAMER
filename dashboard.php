@@ -157,7 +157,7 @@ function puedeVerModulo(string $dataModule) {
         <?php if (puedeVerModulo('cai')): ?><a class="nav-item" data-module="cai"           title="CAI"><span class="nav-icon">🏷️</span><span class="nav-text">CAI</span></a><?php endif; ?>
         <?php if (puedeVerModulo('libro_ventas')): ?><a class="nav-item" data-module="libro_ventas"  title="Libro de Ventas"><span class="nav-icon">📒</span><span class="nav-text">Libro de Ventas</span></a><?php endif; ?>
         <?php if (puedeVerModulo('pagos')): ?><a class="nav-item" data-module="pagos"         title="Pagos"><span class="nav-icon">💵</span><span class="nav-text">Pagos</span></a><?php endif; ?>
-        <?php if (puedeVerModulo('gastos')): ?><a class="nav-item" data-module="gastos"        title="Gastos DMC"><span class="nav-icon">🧾</span><span class="nav-text">Gastos DMC</span></a><?php endif; ?>
+        <?php if (puedeVerModulo('gastos')): ?><a class="nav-item" data-module="gastos"        title="Gastos DMC"><span class="nav-icon">🧾</span><span class="nav-text">Gastos</span></a><?php endif; ?>
       </div>
     </div>
     <?php endif; ?>

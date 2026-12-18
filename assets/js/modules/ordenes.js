@@ -123,7 +123,7 @@ async function abrirModalOT() {
   document.getElementById('otId').value='';
   lineasTrabajo = [];
   renderLineasTrabajo();
-  ['otPlaca','otMarca','otColor','otMotor','otChasis','otObs','otClienteBuscar'].forEach(id => document.getElementById(id).value='');
+  ['otPlaca','otMarca','otColor','otMotor','otChasis','otObs','otOtCliente','otClienteBuscar'].forEach(id => document.getElementById(id).value='');
   ['otAnio','otKm'].forEach(id => document.getElementById(id).value='');
   document.getElementById('otClienteId').value='';
   document.getElementById('otFecha').value = new Date().toISOString().slice(0,10);
@@ -168,6 +168,7 @@ async function editarOT(id) {
   lineasTrabajo = o.descripcion_trabajo ? o.descripcion_trabajo.split('\n').filter(l => l.trim()) : [];
   renderLineasTrabajo();
   document.getElementById('otObs').value=o.observaciones||'';
+  document.getElementById('otOtCliente').value=o.ot_cliente||'';
   document.getElementById('tituloOT').textContent='Editar OT - '+o.numero_orden;
   document.getElementById('errOT').style.display='none';
   const tecnosAsig = (o.tecnicos||[]).map(t => t.id_empleado);
@@ -268,6 +269,7 @@ async function guardarOT() {
     numero_motor:  document.getElementById('otMotor').value.trim(),
     numero_chasis: document.getElementById('otChasis').value.trim(),
     descripcion_trabajo: desc,
+    ot_cliente: document.getElementById('otOtCliente').value.trim(),
     observaciones: document.getElementById('otObs').value.trim() };
   const r = await api('controllers/OrdenesController.php?action='+(id?'editar':'crear'), { method:'POST', body:JSON.stringify(body) });
   if (r.ok) {
@@ -439,6 +441,7 @@ async function verDetalleOT(id) {
   <ul style="margin:0 0 10px 0;padding-left:18px">
     ${(o.descripcion_trabajo||'').split('\n').filter(l=>l.trim()).map(l=>`<li style="font-size:13px;line-height:1.8">${l}</li>`).join('')}
   </ul>`;
+  if (o.ot_cliente) h += `<p style="font-size:13px;margin-bottom:8px"><strong>OT Cliente:</strong> <span style="font-family:monospace">${o.ot_cliente}</span></p>`;
   if (o.observaciones) h += `<p style="font-size:12px;color:var(--muted);margin-bottom:14px">${o.observaciones}</p>`;
 
   // Materiales

@@ -62,6 +62,7 @@
       <button type="button" onclick="agregarLineaTrabajo()" class="btn btn-sm btn-secondary" style="margin-top:8px">+ Trabajo</button>
       <input type="hidden" id="otDesc">
     </div>
+    <div class="form-group"><label>OT Cliente</label><input type="text" id="otOtCliente" placeholder="Ej: 4007731855" maxlength="60"></div>
     <div class="form-group"><label>Observaciones</label><textarea id="otObs" placeholder="Notas adicionales..."></textarea></div>
     <div class="modal-footer">
       <button class="btn btn-secondary" onclick="cerrarModal('modalOT')">Cancelar</button>

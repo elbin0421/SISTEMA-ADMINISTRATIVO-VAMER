@@ -150,7 +150,7 @@ class CotizacionModel {
                 $calc['isv'],
                 $calc['total'],
                 $ot['observaciones'] ?? '',
-                null,
+                trim((string)($ot['ot_cliente'] ?? '')) ?: null,   // OT del cliente
                 null,
                 trim((string)($ot['placa'] ?? '')) ?: null,   // unidad/placa de la OT
                 $elaboradoPor ?: null,
@@ -235,17 +235,22 @@ class CotizacionModel {
         $numero = self::generarNumero();
         [$elaboradoPor, $telElaborado] = self::resolverElaborado($usuario_id);
 
-        // Descuento global sobre el total (después de ISV)
+        // Descuento global sobre el SUBTOTAL (antes de ISV); el ISV se calcula sobre el subtotal ya rebajado
+        $aplicaIsv = Calculos::clienteAplicaISV((int)$d['cliente_id']);
         $desc_global_pct = (float)($d['descuento_porcentaje'] ?? 0);
         $desc_global_mto_input = $desc_global_pct > 0
-            ? round($calc['total'] * $desc_global_pct / 100, 2)
+            ? round($calc['subtotal_comercial'] * $desc_global_pct / 100, 2)
             : (float)($d['descuento_monto'] ?? 0);
+        $desc_global_mto_input = min($desc_global_mto_input, $calc['subtotal_comercial']);
+        $base_isv_cot    = max(0, round($calc['subtotal_comercial'] - $desc_global_mto_input, 2));
+        $calc['isv']     = $aplicaIsv ? round($base_isv_cot * Calculos::ISV, 2) : 0.00;
+        $calc['total']   = round($base_isv_cot + $calc['isv'], 2);
 
         // Descuento total = rebajas por ítem + descuento global
         $desc_total_mto  = round($total_desc_items + $desc_global_mto_input, 2);
         // Porcentaje representativo (solo del global si lo hay)
         $desc_total_pct  = $desc_global_pct;
-        $total_con_desc  = max(0, round($calc['total'] - $desc_global_mto_input, 2));
+        $total_con_desc  = $calc['total'];
 
         $pdo->beginTransaction();
         try {
@@ -347,8 +352,14 @@ class CotizacionModel {
         }
         $calc = Calculos::calcularCotizacion($totMat, $totMO, Calculos::clienteAplicaISV((int)($d['cliente_id'] ?? $cot['cliente_id'])));
         $gPct = (float)($d['descuento_porcentaje'] ?? 0);
-        $gMto = $gPct > 0 ? round($calc['total'] * $gPct / 100, 2) : (float)($d['descuento_monto'] ?? 0);
-        $totalDesc = max(0, round($calc['total'] - $gMto, 2));
+        $gMto = $gPct > 0 ? round($calc['subtotal_comercial'] * $gPct / 100, 2) : (float)($d['descuento_monto'] ?? 0);
+        $gMto = min($gMto, $calc['subtotal_comercial']);
+        // ISV sobre el subtotal ya rebajado
+        $baseIsvU = max(0, round($calc['subtotal_comercial'] - $gMto, 2));
+        $aplicaU  = Calculos::clienteAplicaISV((int)($d['cliente_id'] ?? $cot['cliente_id']));
+        $calc['isv']   = $aplicaU ? round($baseIsvU * Calculos::ISV, 2) : 0.00;
+        $calc['total'] = round($baseIsvU + $calc['isv'], 2);
+        $totalDesc = $calc['total'];
 
         $pdo = getDB(); $pdo->beginTransaction();
         try {
@@ -376,10 +387,11 @@ class CotizacionModel {
         $lineas = array_map(fn($d) => $d['descripcion'], $cot['detalle']);
         $pdo->beginTransaction();
         try {
-            $pdo->prepare("INSERT INTO ordenes_trabajo (empresa_id, numero_orden, fecha_apertura, cliente_id, usuario_id, placa, descripcion_trabajo, estado, cotizacion_origen_id, observaciones)
-                           VALUES (" . empresaActiva() . ", 'TEMP', CURDATE(), ?, ?, ?, ?, 'en_proceso', ?, ?)")
+            $pdo->prepare("INSERT INTO ordenes_trabajo (empresa_id, numero_orden, fecha_apertura, cliente_id, usuario_id, placa, descripcion_trabajo, estado, cotizacion_origen_id, observaciones, ot_cliente)
+                           VALUES (" . empresaActiva() . ", 'TEMP', CURDATE(), ?, ?, ?, ?, 'en_proceso', ?, ?, ?)")
                 ->execute([$cot['cliente_id'], $usuarioId, $cot['unidad'] ?: null, implode("\n", $lineas) ?: 'Trabajo según cotización ' . $cot['numero_cotizacion'], $cotId,
-                           'Activada por aprobación de la cotización ' . $cot['numero_cotizacion'] . ($cot['ot_cliente'] ? ' · OT cliente: ' . $cot['ot_cliente'] : '') . ($cot['orden_compra'] ? ' · OC: ' . $cot['orden_compra'] : '')]);
+                           'Activada por aprobación de la cotización ' . $cot['numero_cotizacion'] . ($cot['ot_cliente'] ? ' · OT cliente: ' . $cot['ot_cliente'] : '') . ($cot['orden_compra'] ? ' · OC: ' . $cot['orden_compra'] : ''),
+                           $cot['ot_cliente'] ?: null]);
             $ordenId = (int)$pdo->lastInsertId();
             // Si la cotización vino de una Solicitud, la solicitud también apunta a la O.T.
             try { $pdo->prepare("UPDATE solicitudes SET orden_id=? WHERE cotizacion_id=?")->execute([$ordenId, $cotId]); } catch (Throwable $e) {}

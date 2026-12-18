@@ -452,16 +452,18 @@ function renderItemsCotDir() {
 }
 
 function recalcCotDir() {
-  const subtotalNeto = itemsCotDir.reduce((a, it) => a + itemNetoCotDir(it), 0);
+  const subtotalNeto = round2(itemsCotDir.reduce((a, it) => a + itemNetoCotDir(it), 0));
   const exento       = +document.getElementById('cotDirClienteId')?.value === 1; // CARGILL: sin ISV
-  const isv          = exento ? 0 : round2(subtotalNeto * 0.15);
-  const totalPreDesc = round2(subtotalNeto + isv);
 
+  // Descuento global sobre el SUBTOTAL; el ISV se calcula sobre el subtotal ya rebajado
   const descGlobalPct = parseFloat(document.getElementById('cotDirDescPct')?.value) || 0;
-  const descGlobalMto = descGlobalPct > 0
-    ? round2(totalPreDesc * descGlobalPct / 100)
+  let descGlobalMto = descGlobalPct > 0
+    ? round2(subtotalNeto * descGlobalPct / 100)
     : (parseFloat(document.getElementById('cotDirDescMto')?.value) || 0);
-  const totalFinal = Math.max(0, round2(totalPreDesc - descGlobalMto));
+  descGlobalMto = Math.min(descGlobalMto, subtotalNeto);
+  const baseIsv    = Math.max(0, round2(subtotalNeto - descGlobalMto));
+  const isv        = exento ? 0 : round2(baseIsv * 0.15);
+  const totalFinal = round2(baseIsv + isv);
 
   document.getElementById('cotDirSubtotalMostrar').textContent = fmtMoneda(subtotalNeto);
   document.getElementById('cotDirISVMostrar').textContent      = fmtMoneda(isv);

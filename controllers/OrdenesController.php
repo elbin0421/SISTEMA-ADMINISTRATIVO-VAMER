@@ -70,8 +70,8 @@ function crear(array $sesion): void {
             INSERT INTO ordenes_trabajo
               (empresa_id, numero_orden, fecha_apertura, cliente_id, usuario_id,
                placa, marca, modelo, anio, color, kilometraje,
-               numero_motor, numero_chasis, descripcion_trabajo, estado, observaciones)
-            VALUES (" . empresaActiva() . ",'TEMP',?,?,?,?,?,?,?,?,?,?,?,?,'borrador',?)
+               numero_motor, numero_chasis, descripcion_trabajo, estado, observaciones, ot_cliente)
+            VALUES (" . empresaActiva() . ",'TEMP',?,?,?,?,?,?,?,?,?,?,?,?,'borrador',?,?)
         ")->execute([
             $d['fecha_apertura']     ?? date('Y-m-d'),
             $clienteId,
@@ -86,6 +86,7 @@ function crear(array $sesion): void {
             trim($d['numero_chasis'] ?? ''),
             $desc,
             trim($d['observaciones'] ?? ''),
+            trim($d['ot_cliente'] ?? '') ?: null,
         ]);
         $newId    = (int)$pdo->lastInsertId();
         $tecnicos = $d['tecnicos'] ?? [];
@@ -123,7 +124,7 @@ function editar(array $sesion): void {
             UPDATE ordenes_trabajo SET
               cliente_id=?, fecha_apertura=?,
               placa=?, marca=?, modelo=?, anio=?, color=?, kilometraje=?,
-              numero_motor=?, numero_chasis=?, descripcion_trabajo=?, observaciones=?
+              numero_motor=?, numero_chasis=?, descripcion_trabajo=?, observaciones=?, ot_cliente=?
             WHERE id_orden=? AND " . filtroEmpresa() . "
         ")->execute([
             (int)($d['cliente_id']       ?? 0),
@@ -138,6 +139,7 @@ function editar(array $sesion): void {
             trim($d['numero_chasis']     ?? ''),
             trim($d['descripcion_trabajo'] ?? ''),
             trim($d['observaciones']     ?? ''),
+            trim($d['ot_cliente']        ?? '') ?: null,
             $id,
         ]);
         // Técnicos: borrar y reinsertar
